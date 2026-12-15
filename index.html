@@ -599,7 +599,7 @@
   var usoKeys = null;      // lista decodificada, só enquanto a seção está aberta
   var usoFilter = "all";
 
-  function normalize(k){ return String(k || "").trim().toUpperCase().replace(/\s+/g, ""); }
+  function normalize(k){ return String(k || "").trim().toUpperCase().replace(/[‐-―]/g, "-").replace(/[^A-Z0-9-]/g, ""); }
   function sha256(text){
     return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
       return Array.prototype.map.call(new Uint8Array(buf), function(b){

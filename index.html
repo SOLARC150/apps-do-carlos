@@ -91,43 +91,41 @@
   .key-msg{display:none; margin-top:14px; padding:12px 15px; border-radius:12px; font-size:15px; font-weight:600}
   .key-msg.ok{display:block; background:rgba(0,200,83,.13); border:1px solid rgba(0,230,118,.4); color:#8ff5b8}
   .key-msg.err{display:block; background:rgba(255,82,82,.11); border:1px solid rgba(255,82,82,.4); color:#ffb3b3}
-  .admin-open{display:none; width:100%; min-height:50px; margin-top:12px; border-radius:14px;
+  .uso-open{display:none; width:100%; min-height:50px; margin-top:12px; border-radius:14px;
     border:1.5px solid rgba(255,214,10,.55); background:rgba(255,214,10,.1); color:var(--yellow);
     font-weight:800; font-size:15.5px}
-  .admin-open.show{display:block}
+  .uso-open.show{display:block}
   .key-help{margin:14px 0 0 !important; font-size:14px !important; color:var(--faint) !important}
   @media(max-width:560px){ .key-fields{grid-template-columns:1fr} .keybox{padding:20px} }
 
-  /* ---------- ADMIN ---------- */
+  /* ---------- CHAVES E USO ---------- */
   [hidden]{display:none !important}
-  .admin{padding:56px 0 6px}
-  .admin-panel{background:linear-gradient(180deg,#141c10,#0e1828 130px); border:1.5px solid rgba(255,214,10,.4);
+  .uso{padding:56px 0 6px}
+  .uso-panel{background:linear-gradient(180deg,#141c10,#0e1828 130px); border:1.5px solid rgba(255,214,10,.4);
     border-radius:26px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,.45)}
-  .admin-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap}
-  .admin-head h2{font-size:clamp(24px,4.5vw,32px); font-weight:800; display:flex; align-items:center; gap:11px}
-  .admin-head h2 svg{width:27px;height:27px;color:var(--yellow);flex:none}
-  .admin-head p{color:var(--muted); margin:8px 0 0; max-width:640px; font-size:15.5px}
-  .admin-badge{flex:none; background:var(--yellow); color:#1a1400; font-weight:800; font-size:13px;
-    padding:6px 13px; border-radius:999px; letter-spacing:.04em}
-  .admin-note{margin-top:18px; border:1px solid rgba(255,214,10,.35); background:rgba(255,214,10,.07);
+  .uso-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .uso-head h2{font-size:clamp(24px,4.5vw,32px); font-weight:800; display:flex; align-items:center; gap:11px}
+  .uso-head h2 svg{width:27px;height:27px;color:var(--yellow);flex:none}
+  .uso-head p{color:var(--muted); margin:8px 0 0; max-width:640px; font-size:15.5px}
+  .uso-note{margin-top:18px; border:1px solid rgba(255,214,10,.35); background:rgba(255,214,10,.07);
     border-radius:14px; padding:13px 16px; color:#e8d98a; font-size:14.5px}
-  .admin-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:18px}
-  .admin-stat{background:rgba(8,17,32,.6); border:1px solid var(--line); border-radius:16px; padding:16px}
-  .admin-stat b{display:block; font-family:"Sora",sans-serif; font-size:28px; line-height:1.1}
-  .admin-stat span{color:var(--muted); font-size:13.5px; font-weight:600}
-  .admin-tools{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:20px}
-  .admin-filters{display:flex; gap:8px; flex-wrap:wrap}
-  .admin-filters button{min-height:44px; padding:0 16px; border-radius:999px; border:1px solid var(--line);
+  .uso-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:18px}
+  .uso-stat{background:rgba(8,17,32,.6); border:1px solid var(--line); border-radius:16px; padding:16px}
+  .uso-stat b{display:block; font-family:"Sora",sans-serif; font-size:28px; line-height:1.1}
+  .uso-stat span{color:var(--muted); font-size:13.5px; font-weight:600}
+  .uso-tools{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:20px}
+  .uso-filters{display:flex; gap:8px; flex-wrap:wrap}
+  .uso-filters button{min-height:44px; padding:0 16px; border-radius:999px; border:1px solid var(--line);
     background:rgba(8,17,32,.6); color:var(--muted); font-weight:700; font-size:14.5px}
-  .admin-filters button.on{background:var(--yellow); border-color:transparent; color:#1a1400}
-  .admin-search{flex:1; min-width:180px; min-height:44px; padding:0 15px; border-radius:999px;
+  .uso-filters button.on{background:var(--yellow); border-color:transparent; color:#1a1400}
+  .uso-search{flex:1; min-width:180px; min-height:44px; padding:0 15px; border-radius:999px;
     border:1px solid var(--line); background:#081120; color:var(--text); font:600 15px "Archivo",sans-serif; outline:none}
-  .admin-search:focus{border-color:var(--yellow)}
-  .admin-search::placeholder{color:var(--faint); font-weight:500}
-  .admin-list{display:grid; gap:10px; margin-top:18px}
-  .admin-row{display:grid; grid-template-columns:1.55fr .75fr 1fr 1.05fr .6fr auto; gap:14px; align-items:center;
+  .uso-search:focus{border-color:var(--yellow)}
+  .uso-search::placeholder{color:var(--faint); font-weight:500}
+  .uso-list{display:grid; gap:10px; margin-top:18px}
+  .uso-row{display:grid; grid-template-columns:1.55fr .75fr 1fr 1.05fr .6fr auto; gap:14px; align-items:center;
     background:rgba(8,17,32,.6); border:1px solid var(--line); border-radius:16px; padding:15px 17px}
-  .admin-row small{display:block; color:var(--faint); font-size:11.5px; font-weight:800;
+  .uso-row small{display:block; color:var(--faint); font-size:11.5px; font-weight:800;
     letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px}
   .ar-key code{font:700 15.5px ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--text);
     overflow-wrap:anywhere}
@@ -143,18 +141,18 @@
   .ar-copy{min-height:44px; padding:0 16px; border-radius:12px; border:1px solid var(--line);
     background:var(--panel2); color:var(--text); font-weight:700; font-size:14px; white-space:nowrap}
   .ar-copy:hover{border-color:rgba(255,214,10,.6)}
-  .admin-empty{color:var(--muted); text-align:center; padding:26px 10px; font-weight:600}
-  .admin-clear{margin-top:18px; min-height:44px; padding:0 16px; border-radius:12px;
+  .uso-empty{color:var(--muted); text-align:center; padding:26px 10px; font-weight:600}
+  .uso-clear{margin-top:18px; min-height:44px; padding:0 16px; border-radius:12px;
     border:1px solid rgba(255,82,82,.45); background:transparent; color:#ffb3b3; font-weight:700; font-size:14px}
   @media(max-width:900px){
-    .admin-row{grid-template-columns:1fr 1fr}
+    .uso-row{grid-template-columns:1fr 1fr}
     .ar-key{grid-column:1/-1}
     .ar-copy{grid-column:1/-1; width:100%}
   }
   @media(max-width:560px){
-    .admin-panel{padding:20px 16px}
-    .admin-stats{grid-template-columns:1fr 1fr}
-    .admin-search{flex-basis:100%}
+    .uso-panel{padding:20px 16px}
+    .uso-stats{grid-template-columns:1fr 1fr}
+    .uso-search{flex-basis:100%}
   }
 
   /* ---------- APP SECTIONS ---------- */
@@ -328,7 +326,6 @@
       <ul class="key-rules">
         <li><span class="key-tag zap">ZAP</span><span>Libera <b>somente o Zap Livre</b>. Não baixa nem abre o Mapa de Paradas.</span></li>
         <li><span class="key-tag mapa">MAPA</span><span>Libera <b>somente o Mapa de Paradas</b>. Não baixa nem abre o Zap Livre.</span></li>
-        <li><span class="key-tag adm">CARLOS</span><span>Chave <b>admin do Carlos</b>: libera <b>os dois apps</b> e abre o painel Admin.</span></li>
       </ul>
       <p>Digite seu nome e cole sua chave. Ela fica guardada neste aparelho, sem precisar digitar de novo. <b>Na primeira vez que abrir o app, ele pede a chave pra ativar</b> — depois disso, abre direto.</p>
       <p><b>Vai trocar de aparelho?</b> No app antigo, use <b>“Transferir chave”</b> — isso desativa a chave lá. Depois ative com a mesma chave no aparelho novo. Se ativar em outro aparelho sem transferir, o antigo é desativado.</p>
@@ -344,42 +341,42 @@
         <button class="key-submit" type="submit">Liberar download</button>
       </form>
       <div class="key-msg" id="key-msg" role="status" aria-live="polite"></div>
-      <button class="admin-open" id="admin-open" type="button">Abrir painel Admin — ver chaves e quem usou</button>
+      <button class="uso-open" id="uso-open" type="button">Ver chaves e quem usou</button>
       <p class="key-help">Não tem chave? Peça a sua com o Carlos.</p>
     </section>
   </div>
 </header>
 
 <main>
-  <!-- ============ ADMIN (só com chave CARLOS) ============ -->
-  <section class="admin" id="admin" hidden aria-labelledby="admin-title">
+  <!-- ============ CHAVES E USO ============ -->
+  <section class="uso" id="uso" hidden aria-labelledby="uso-title">
     <div class="wrap">
-      <div class="admin-panel">
-        <div class="admin-head">
+      <div class="uso-panel">
+        <div class="uso-head">
           <div>
-            <h2 id="admin-title">
+            <h2 id="uso-title">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4.5"/></svg>
-              Painel Admin
+              Chaves e uso
             </h2>
             <p>Todas as chaves geradas, o app que cada uma libera e quem já usou.</p>
           </div>
-          <span class="admin-badge">ADMIN · CARLOS</span>
         </div>
-        <div class="admin-note">Nesta versão do site, o uso fica registrado <b>só neste navegador/aparelho</b>. Chave usada em outro celular não aparece aqui até existir um servidor validando as chaves.</div>
-        <div class="admin-stats" id="admin-stats"></div>
-        <div class="admin-tools">
-          <div class="admin-filters" id="admin-filters" role="group" aria-label="Filtrar chaves">
+        <div class="uso-note">Nesta versão do site, o uso fica registrado <b>só neste navegador/aparelho</b>. Chave usada em outro celular não aparece aqui até existir um servidor validando as chaves.</div>
+        <div class="uso-stats" id="uso-stats"></div>
+        <div class="uso-tools">
+          <div class="uso-filters" id="uso-filters" role="group" aria-label="Filtrar chaves">
             <button type="button" data-filter="all" class="on">Todas</button>
-            <button type="button" data-filter="CARLOS">Admin</button>
+            <button type="button" data-filter="CARLOS">Tipo 1</button>
+            <button type="button" data-filter="DOIS">Tipo 2</button>
             <button type="button" data-filter="ZAP">Zap Livre</button>
             <button type="button" data-filter="MAPA">Mapa</button>
             <button type="button" data-filter="used">Usadas</button>
             <button type="button" data-filter="free">Não usadas</button>
           </div>
-          <input class="admin-search" id="admin-search" type="search" placeholder="Buscar chave ou nome…" aria-label="Buscar chave ou nome">
+          <input class="uso-search" id="uso-search" type="search" placeholder="Buscar chave ou nome…" aria-label="Buscar chave ou nome">
         </div>
-        <div class="admin-list" id="admin-list"></div>
-        <button class="admin-clear" id="admin-clear" type="button">Limpar registro de uso deste aparelho</button>
+        <div class="uso-list" id="uso-list"></div>
+        <button class="uso-clear" id="uso-clear" type="button">Limpar registro de uso deste aparelho</button>
       </div>
     </div>
   </section>
@@ -542,7 +539,7 @@
         <div class="step">
           <div class="num">3</div>
           <h3>Pronto pra rota</h3>
-          <p>Na <b>primeira vez</b> que abrir o app, ele pede <b>a mesma chave</b> pra ativar — chave <b>ZAP</b> só abre o Zap Livre, <b>MAPA</b> só abre o Mapa e <b>CARLOS</b> (admin) abre os dois. Pra trocar de aparelho, use <b>“Transferir chave”</b> no app antigo (desativa lá) e ative no novo. No <b>Zap Livre</b>, defina ele como <b>discador padrão</b> quando o app pedir.</p>
+          <p>Na <b>primeira vez</b> que abrir o app, ele pede <b>a mesma chave</b> pra ativar — chave <b>ZAP</b> só abre o Zap Livre e <b>MAPA</b> só abre o Mapa. Pra trocar de aparelho, use <b>“Transferir chave”</b> no app antigo (desativa lá) e ative no novo. No <b>Zap Livre</b>, defina ele como <b>discador padrão</b> quando o app pedir.</p>
         </div>
       </div>
       <div class="tip">
@@ -567,17 +564,17 @@
 <script>
 (function(){
   "use strict";
-  // Links de download cifrados: cada um só abre com chave válida do app (ou admin).
-  var DL_BLOBS = {"zap": {"aaea9ffc5a2cf7aa736924d90bc52a62f55741c06c271e483233b54fe558d1da": "Sb8r7jYls4esO37dmdjBf5V/VZrgFUGBfO85M2/0KnJxZWaU0ElZZGBp", "2964e50f2a2ca025cef2e7eba766e28782f63ace2682f988995711ae73c28a11": "nKwdgwWVpqWTxT9b3vt2dyQj/FBPIvvMToI1LTmpBgaRJzAIot+NalWE", "9bc5d7c469ed2d6c3595cbb2ab1f26648721c4971b988548091838f650afd91e": "2LVreB4rh9VFLP5+5NzINmjhj0K+WADLdP87kZgJGDNGjQn8O79yZzKZ", "0a5ce4360404cfab70ea81fbf876fc7b60ee0a52ca13c2c117afd956a0751832": "/yIt3s8OG3mqxkKTRQVZqkm10vAyWQnX5dGNu2pauYiCOgtBg6WQYe33", "ad64ac5dbd3f79227f5da1e9b51dff71292dba9d1fc91a1fe95e9845268e8aa4": "JPoGo7I+FrHMRdzJwySD86T6TxaRHu6Hs94ExWW0hDqzM/mdpPDVAWJ8", "1f28d0814066365f5a6721a8ebca90ede1ccf9bb2557f70e323f591318907d8b": "B/r0z2j3kzqIZaU8xErjGS9N1HbCx4WDteisD+uIkSj8BJh7H9ZyFKEk", "71961e4ddab8dd51226a7df419ac026cccc42b16178e128fb5ca05803dbfcceb": "KqVF0AI/qM+bW5sU/+E+Vue6kvuxeMw1O3BMaKNrtc6wFSBeoy2OwFDv", "852105de33149b81430f7812f791c116714818b7ed30e88e9dc3ae53053a522b": "sd3KS8K0+2gNfKZ4JFenDXciMdpivvCfq397YtRwuB7+muDTUTWCWDw+", "9e0a05562a6adb3479fb877bd075783ae5d9b45d88eed3291b81a20480d1684d": "k1eX3yR0EgjRCMjhb2r4Fl5eJ/QWRp9zFkohwNN6mZqePqjR5UUhpvGw", "8cf84da8833c5cda39ee7683c20837795b9961db3a336e040769d2f9cb3fd41c": "R5Hu1m5p4hXQKewSz+rm0Du6PfPsfrI/1aBZtFQyKYBZDBLqv7juAsMZ", "fbe23106848c2b0a742c1c81d5bd93a584dc2c192173dffa4b0d97a5471d2a7f": "Tj7E20jYi5zICpki1tYwYeX/iIv0ch3ik4ZC+rMf33qu6AsvQThKZrm3", "bf3920532c802757a1ffb7bbac1fdc9399da171b277871fe044a607ef78dcb33": "LIrYtwMmHnp0JzBlFzmjTy4aKNoq6pd6ZfARQFcOTbSlqPEQlaM3Kzoz", "53461251c1eca1d0be425ec3b91b42e06ee8c0a5561835abffa961832c784893": "UNb4AGIroFg9PNwAsfyfpIeTLzzNGovGBxbnreI4IVbXmj4nazNLnX74", "e75b3bc50dd3a120c5caeccde58eb49edb4969c9b82b5a3e86c6f365423c0e7a": "MxaShuEU0goSNRJ3zCrgObglvXrQXM8EWLF3FU9gEYK408cJckNns7Jf", "0d260a3d82916591d7819447707b2a660cdefe9e1684fead3c78d001899ce60e": "vIOu47Zj0iTQiUXkX6BZLZTfDG8DgrH2Hj9MLjjmzE0XOxhoVPB3x/Uw"}, "mapa": {"aaea9ffc5a2cf7aa736924d90bc52a62f55741c06c271e483233b54fe558d1da": "Sb8r7jYls4esO37dmdjBf5V/VZrgFUGBfPg5M0LNPXJ1LHHV0wxHKyEy2bWhiA==", "2964e50f2a2ca025cef2e7eba766e28782f63ace2682f988995711ae73c28a11": "nKwdgwWVpqWTxT9b3vt2dyQj/FBPIvvMTpU1LRSQEQaVbidJoZqTJRTfj6I/rA==", "9bc5d7c469ed2d6c3595cbb2ab1f26648721c4971b988548091838f650afd91e": "2LVreB4rh9VFLP5+5NzINmjhj0K+WADLdOg7kbUwDzNCxB69OPpsKHPC+p42Pg==", "0a5ce4360404cfab70ea81fbf876fc7b60ee0a52ca13c2c117afd956a0751832": "/yIt3s8OG3mqxkKTRQVZqkm10vAyWQnX5caNu0djroiGcxwAgOCOLqys2G1CSw==", "ad64ac5dbd3f79227f5da1e9b51dff71292dba9d1fc91a1fe95e9845268e8aa4": "JPoGo7I+FrHMRdzJwySD86T6TxaRHu6Hs8kExUiNkzq3eu7cp7XLTiMnGXKP/A==", "62ffead5efdab521a11aabf35187906b6a1823a7882adb8096f80c9bad1f2225": "Mm8hUGLi1V7RqbZb0kAN+7ip9pDEik5AuoEjtKt1RnmcDsuIY/kiErUtsxLRwg==", "fe7bafd85221105e50d0b13a2203b39f1eecf62b0a1395a42a01df0042dd137b": "5AAIy+nkb3+XNafYcdFPcAH8g4w4RFF5/7MqxqNcD1K1Riqm8oDKxckJrpaKqA==", "31dcc6a96c54e156865e6a5330ff6e54c7a9cb79849971d007f270c292d39933": "kSDLO9ahayn/yJsig8jJx1WpmuzPdU9VRZIUxoOM6cLXTYZQRp0pMjWAti1fSQ==", "6d036917f76e969da9e084919fafc8addb0fdb7d4335d2deee142619491505d5": "RY4zi1CbG2erk/j9gp9mtDj/DzitL9WA4oWsVEqPgStPOcuYtwBHLj5gfP5ZQA==", "19d5ae26e26d68e48958f3adbb0d8fb037c01f1278c432408c3bb942e9c6bccd": "NupC7E5hS+1ADEbEELaUDb4OFv7W+HCHHTRTiTViyUYVKa4YgG+2AK8LMIGZhA==", "c1754c6e7c9bee766f4988a9141db2271243cb0b9ffe9be2ef3a540179896af4": "rwIE5GgtAbHw55FESs0cohacvQ110eqNsNg2wOGaUsw33l2dNYB1PJWYW/faNg==", "708230a16eebf44257431380651cdd48aaa3b1a87a11382a372a72a9e0098572": "CQJI40zBfshVbMhIQ3IonyMOpYiZ6KyEygqHtVvFLL1dMmkfWgAEfWawxypKUw==", "2eb7088439b13d537f221ccb2e8285f2ace2e1ae3d3d19f51176774c0eb8967d": "3uckx+iNf3IGfh0SbjAm4Ai21OupLA7JuDckQCfibfRPtxNYC6eVNw8Slx08wg==", "2496545bcbdda98db883981b2ec12e794d301eba0af6a5bc326f44186702358e": "tJdYrqqmmvbNnB6JdZm9CaXTvMGknk1qhalgM04XNDulafbuBAg8r2iq9a1RQA==", "52dd10d33ba96181a581db441296047454ce38c3106aaca35f70a3407dc1578b": "NYHgc8TQo5MnLKABosdUmarKYSeAYnNlaz1wcZB9/pajjYlnKmxh/6CpL/jTHA=="}};
+  // Links de download cifrados: cada um só abre com chave válida.
+  var DL_BLOBS = {"zap":{"aaea9ffc5a2cf7aa736924d90bc52a62f55741c06c271e483233b54fe558d1da":"Sb8r7jYls4esO37dmdjBf5V/VZrgFUGBfO85M2/0KnJxZWaU0ElZZGBp","2964e50f2a2ca025cef2e7eba766e28782f63ace2682f988995711ae73c28a11":"nKwdgwWVpqWTxT9b3vt2dyQj/FBPIvvMToI1LTmpBgaRJzAIot+NalWE","9bc5d7c469ed2d6c3595cbb2ab1f26648721c4971b988548091838f650afd91e":"2LVreB4rh9VFLP5+5NzINmjhj0K+WADLdP87kZgJGDNGjQn8O79yZzKZ","0a5ce4360404cfab70ea81fbf876fc7b60ee0a52ca13c2c117afd956a0751832":"/yIt3s8OG3mqxkKTRQVZqkm10vAyWQnX5dGNu2pauYiCOgtBg6WQYe33","ad64ac5dbd3f79227f5da1e9b51dff71292dba9d1fc91a1fe95e9845268e8aa4":"JPoGo7I+FrHMRdzJwySD86T6TxaRHu6Hs94ExWW0hDqzM/mdpPDVAWJ8","1f28d0814066365f5a6721a8ebca90ede1ccf9bb2557f70e323f591318907d8b":"B/r0z2j3kzqIZaU8xErjGS9N1HbCx4WDteisD+uIkSj8BJh7H9ZyFKEk","71961e4ddab8dd51226a7df419ac026cccc42b16178e128fb5ca05803dbfcceb":"KqVF0AI/qM+bW5sU/+E+Vue6kvuxeMw1O3BMaKNrtc6wFSBeoy2OwFDv","852105de33149b81430f7812f791c116714818b7ed30e88e9dc3ae53053a522b":"sd3KS8K0+2gNfKZ4JFenDXciMdpivvCfq397YtRwuB7+muDTUTWCWDw+","9e0a05562a6adb3479fb877bd075783ae5d9b45d88eed3291b81a20480d1684d":"k1eX3yR0EgjRCMjhb2r4Fl5eJ/QWRp9zFkohwNN6mZqePqjR5UUhpvGw","8cf84da8833c5cda39ee7683c20837795b9961db3a336e040769d2f9cb3fd41c":"R5Hu1m5p4hXQKewSz+rm0Du6PfPsfrI/1aBZtFQyKYBZDBLqv7juAsMZ","fbe23106848c2b0a742c1c81d5bd93a584dc2c192173dffa4b0d97a5471d2a7f":"Tj7E20jYi5zICpki1tYwYeX/iIv0ch3ik4ZC+rMf33qu6AsvQThKZrm3","bf3920532c802757a1ffb7bbac1fdc9399da171b277871fe044a607ef78dcb33":"LIrYtwMmHnp0JzBlFzmjTy4aKNoq6pd6ZfARQFcOTbSlqPEQlaM3Kzoz","53461251c1eca1d0be425ec3b91b42e06ee8c0a5561835abffa961832c784893":"UNb4AGIroFg9PNwAsfyfpIeTLzzNGovGBxbnreI4IVbXmj4nazNLnX74","e75b3bc50dd3a120c5caeccde58eb49edb4969c9b82b5a3e86c6f365423c0e7a":"MxaShuEU0goSNRJ3zCrgObglvXrQXM8EWLF3FU9gEYK408cJckNns7Jf","0d260a3d82916591d7819447707b2a660cdefe9e1684fead3c78d001899ce60e":"vIOu47Zj0iTQiUXkX6BZLZTfDG8DgrH2Hj9MLjjmzE0XOxhoVPB3x/Uw","2e8874838476e9acf485e54ca2394f316f33acc28639c65ed4b6d9b497592ea4":"3WdnejcUNDCOmxQAyWlwHdLENRFcDTNK6RgSIhT9l5MYz58DU0DsFJUH","df70742729e5b1c2effc07dfb2fa3f648bdaf70d3d7e29b02b8f3fb1fa88f343":"quq9axsrytpaW+bWhMhte8ZvL6nVsIryxYv4kKkZMejwNbKQzvxvvOw2"},"mapa":{"aaea9ffc5a2cf7aa736924d90bc52a62f55741c06c271e483233b54fe558d1da":"Sb8r7jYls4esO37dmdjBf5V/VZrgFUGBfPg5M0LNPXJ1LHHV0wxHKyEy2bWhiA==","2964e50f2a2ca025cef2e7eba766e28782f63ace2682f988995711ae73c28a11":"nKwdgwWVpqWTxT9b3vt2dyQj/FBPIvvMTpU1LRSQEQaVbidJoZqTJRTfj6I/rA==","9bc5d7c469ed2d6c3595cbb2ab1f26648721c4971b988548091838f650afd91e":"2LVreB4rh9VFLP5+5NzINmjhj0K+WADLdOg7kbUwDzNCxB69OPpsKHPC+p42Pg==","0a5ce4360404cfab70ea81fbf876fc7b60ee0a52ca13c2c117afd956a0751832":"/yIt3s8OG3mqxkKTRQVZqkm10vAyWQnX5caNu0djroiGcxwAgOCOLqys2G1CSw==","ad64ac5dbd3f79227f5da1e9b51dff71292dba9d1fc91a1fe95e9845268e8aa4":"JPoGo7I+FrHMRdzJwySD86T6TxaRHu6Hs8kExUiNkzq3eu7cp7XLTiMnGXKP/A==","62ffead5efdab521a11aabf35187906b6a1823a7882adb8096f80c9bad1f2225":"Mm8hUGLi1V7RqbZb0kAN+7ip9pDEik5AuoEjtKt1RnmcDsuIY/kiErUtsxLRwg==","fe7bafd85221105e50d0b13a2203b39f1eecf62b0a1395a42a01df0042dd137b":"5AAIy+nkb3+XNafYcdFPcAH8g4w4RFF5/7MqxqNcD1K1Riqm8oDKxckJrpaKqA==","31dcc6a96c54e156865e6a5330ff6e54c7a9cb79849971d007f270c292d39933":"kSDLO9ahayn/yJsig8jJx1WpmuzPdU9VRZIUxoOM6cLXTYZQRp0pMjWAti1fSQ==","6d036917f76e969da9e084919fafc8addb0fdb7d4335d2deee142619491505d5":"RY4zi1CbG2erk/j9gp9mtDj/DzitL9WA4oWsVEqPgStPOcuYtwBHLj5gfP5ZQA==","19d5ae26e26d68e48958f3adbb0d8fb037c01f1278c432408c3bb942e9c6bccd":"NupC7E5hS+1ADEbEELaUDb4OFv7W+HCHHTRTiTViyUYVKa4YgG+2AK8LMIGZhA==","c1754c6e7c9bee766f4988a9141db2271243cb0b9ffe9be2ef3a540179896af4":"rwIE5GgtAbHw55FESs0cohacvQ110eqNsNg2wOGaUsw33l2dNYB1PJWYW/faNg==","708230a16eebf44257431380651cdd48aaa3b1a87a11382a372a72a9e0098572":"CQJI40zBfshVbMhIQ3IonyMOpYiZ6KyEygqHtVvFLL1dMmkfWgAEfWawxypKUw==","2eb7088439b13d537f221ccb2e8285f2ace2e1ae3d3d19f51176774c0eb8967d":"3uckx+iNf3IGfh0SbjAm4Ai21OupLA7JuDckQCfibfRPtxNYC6eVNw8Slx08wg==","2496545bcbdda98db883981b2ec12e794d301eba0af6a5bc326f44186702358e":"tJdYrqqmmvbNnB6JdZm9CaXTvMGknk1qhalgM04XNDulafbuBAg8r2iq9a1RQA==","52dd10d33ba96181a581db441296047454ce38c3106aaca35f70a3407dc1578b":"NYHgc8TQo5MnLKABosdUmarKYSeAYnNlaz1wcZB9/pajjYlnKmxh/6CpL/jTHA==","2e8874838476e9acf485e54ca2394f316f33acc28639c65ed4b6d9b497592ea4":"3WdnejcUNDCOmxQAyWlwHdLENRFcDTNK6Q8SIjnEgJMchohCUAXyW9RcAQP7RA==","df70742729e5b1c2effc07dfb2fa3f648bdaf70d3d7e29b02b8f3fb1fa88f343":"quq9axsrytpaW+bWhMhte8ZvL6nVsIryxZz4kIQgJuj0fKXRzblx861tDQA9Gg=="}};
   // Só as impressões digitais (SHA-256) das chaves ficam na página — as chaves em si, não.
   var KEY_HASHES = {
     zap: ["1f28d0814066365f5a6721a8ebca90ede1ccf9bb2557f70e323f591318907d8b","71961e4ddab8dd51226a7df419ac026cccc42b16178e128fb5ca05803dbfcceb","852105de33149b81430f7812f791c116714818b7ed30e88e9dc3ae53053a522b","9e0a05562a6adb3479fb877bd075783ae5d9b45d88eed3291b81a20480d1684d","8cf84da8833c5cda39ee7683c20837795b9961db3a336e040769d2f9cb3fd41c","fbe23106848c2b0a742c1c81d5bd93a584dc2c192173dffa4b0d97a5471d2a7f","bf3920532c802757a1ffb7bbac1fdc9399da171b277871fe044a607ef78dcb33","53461251c1eca1d0be425ec3b91b42e06ee8c0a5561835abffa961832c784893","e75b3bc50dd3a120c5caeccde58eb49edb4969c9b82b5a3e86c6f365423c0e7a","0d260a3d82916591d7819447707b2a660cdefe9e1684fead3c78d001899ce60e"],
     mapa: ["62ffead5efdab521a11aabf35187906b6a1823a7882adb8096f80c9bad1f2225","fe7bafd85221105e50d0b13a2203b39f1eecf62b0a1395a42a01df0042dd137b","31dcc6a96c54e156865e6a5330ff6e54c7a9cb79849971d007f270c292d39933","6d036917f76e969da9e084919fafc8addb0fdb7d4335d2deee142619491505d5","19d5ae26e26d68e48958f3adbb0d8fb037c01f1278c432408c3bb942e9c6bccd","c1754c6e7c9bee766f4988a9141db2271243cb0b9ffe9be2ef3a540179896af4","708230a16eebf44257431380651cdd48aaa3b1a87a11382a372a72a9e0098572","2eb7088439b13d537f221ccb2e8285f2ace2e1ae3d3d19f51176774c0eb8967d","2496545bcbdda98db883981b2ec12e794d301eba0af6a5bc326f44186702358e","52dd10d33ba96181a581db441296047454ce38c3106aaca35f70a3407dc1578b"],
-    both: ["aaea9ffc5a2cf7aa736924d90bc52a62f55741c06c271e483233b54fe558d1da","2964e50f2a2ca025cef2e7eba766e28782f63ace2682f988995711ae73c28a11","9bc5d7c469ed2d6c3595cbb2ab1f26648721c4971b988548091838f650afd91e","0a5ce4360404cfab70ea81fbf876fc7b60ee0a52ca13c2c117afd956a0751832","ad64ac5dbd3f79227f5da1e9b51dff71292dba9d1fc91a1fe95e9845268e8aa4"]
+    both: ["aaea9ffc5a2cf7aa736924d90bc52a62f55741c06c271e483233b54fe558d1da","2964e50f2a2ca025cef2e7eba766e28782f63ace2682f988995711ae73c28a11","9bc5d7c469ed2d6c3595cbb2ab1f26648721c4971b988548091838f650afd91e","0a5ce4360404cfab70ea81fbf876fc7b60ee0a52ca13c2c117afd956a0751832","ad64ac5dbd3f79227f5da1e9b51dff71292dba9d1fc91a1fe95e9845268e8aa4","2e8874838476e9acf485e54ca2394f316f33acc28639c65ed4b6d9b497592ea4","df70742729e5b1c2effc07dfb2fa3f648bdaf70d3d7e29b02b8f3fb1fa88f343"]
   };
-  // Lista completa das chaves, codificada: só abre com uma chave CARLOS (admin) válida.
-  // Cada cópia é cifrada com uma das chaves admin; sem ela, a lista não aparece.
-  var ADMIN_BLOBS = {"aaea9ffc5a2cf7aa736924d90bc52a62f55741c06c271e483233b54fe558d1da": "Sb8r7jYls4esO37dnNDwUrR0YI2tHwfIcfYZEW/SDy0jDlro0089TikvpZrpp8yYL2NjYavHMfZnwPYRYlYVInTdbvZ8B1qhJfbBZ+5umo56lYRiezeXW93CqNnlUd7zdyljo9xENbvGftUAwoDl7sYarfG4TNBUnSshgXIVbjl7uybpbxhfRdCDZOMlBChHXvGPLeAtWno/Qur8pdQC8sMFD5mzW3nQ4iZ9h2NpAsTmx1QUBVYbgQm+21gjygfCBkz/jqtYHnr/YzKgfb22WDc4njGrDjl/K6eLfJmRX+VSfMtsUj+xYx0OQ/9MfZ8UlDz1PltGLB3ilMqy7RfZs9D+eEYAAVzk+ubyAGyjsR/lSq7lPJlxruZTOK17suHpyeDexqSbdLNgh8UstH0z24RGa/CxQ8v3q+IvzbDUc8Pze0AS7ndQa76o2gDIRu1lFgjptAWeSb8MJe7ALQdVGiGkCe+7Arlk4ESfwk3YkgrH8MkvltHDKyKSVwd+QAjJ8Gy1hTlROUN5CCMUtoZnf9MmI9F2tvZOohEHvLKnnUzrBbRu22CI3wNfv1GyQVwQkbr5AXyIKQdjEeVrxZKFNi5/iZZXad38Lx6JNy5JCb7a/ZT9BlSELdSBzY/g4kXfxbQXljGjz1WXCACQ29i7bRdVCiphbH7zSt4F4jmBrsQbd5IL3zquF7SkQU6me9hFQQcFFiABRxX8KyRbUnPOhsXdS3VPBAgOCH5UZcARPWq06YhuZWHR3A8wWabzJiJFVoku7D7sNIjuFbhSXagH2Fxu2rm/W2KJXaPsH6M2lUeUFpNquaq06FWlSxoUUnyhCKYTK6t24EtnBiF6T8PbHWnzLO5IwrUR1xHVcEuAZLULpKfA05RxlpaLxfqGy2WhYyPM8yuVE58jEt6rT6E41IU6/ebjTh2YOmvyEe5iNxwCNA1B68qeltA+45zWV2I3MqD1ZZSpLWqlmhzQgMH52mmHVTedxA1vHlukYXWa4UpPCOk1PumkRut4T2ZCujM27XtgmV6GKWwXilT5H+ozI85C5NVxrSIHORBkrfWuT5J37PRqrQoUD7hzO0m/wRXn/VYia76gXtrnuXpZaMxiascUiEeY+ijNDfwoRDxkQZKI2N9YNy3vFJ1cqTsyCfQwQf0qZpBNDZhqx+Ufaxs4HQ0B9xIq5japYn2z30ws41bkMOe1wmE5CxnY0fao6WyHwXlE0uh02QPF+DD2y6pbHAUuRZP13xYKY4KZkjWFVQI82gbLxpv6hh6H96Y5Y+lPGhHDLbR0DbOHhPToPjATm40BYB66AYdR5jNwMdsmSjUbRw==", "2964e50f2a2ca025cef2e7eba766e28782f63ace2682f988995711ae73c28a11": "nKwdgwWVpqWTxT9b2/NHWgUoyUcCKL2FQ5sVDzmPI1nDTAx0odnpQBzC8413g9c+C/QWzt20qKEMALId+USLFKeP/mpbOflPohdndyY+jc7AHzjPIxT8MQHZjdM0fD2PKFV4uvE8wbChzYAM1IAlJimIQui2xD3awKUm7eXnvPDxuwiIrbz/8/8q0cGJWPmPCy30eh2cpvenKaixA+9Cr72VPfpwzn49+Z3vWi/qRsmpNONfIDcu7/IamDqQ+Y6t67K6ANhlW8Qjre6E9PN/uPGFbdEQ1i4yZUAb2R9LDNvA3FJtAGLZqA+KlVjs1fhN+S1lupn9ZyJdJEu1q6R/u7BmiEUM4aPghgWDB9B3Qvr3FIsoJbfxwIO9YQulymQzh2HrWVN0sLzS5g5iw7z9m4W229AIEbw2sMiYkYpFrNJunS+XKQbzj32sDqyXMy5PSbtfessUo50hkb+1gdPrswwCAlA4KBgCUZRJy5h+tzmOc9ksm/Grvl77hYw7tmH+wXtwnQ6gLZX7Bve1agijgq65fpBuZzkAReZYUNGyD/we1zdqk8onC9khtbkrT4Fsutnrwe/tbOJEGEEW6G9t3RDoH0ueysnG5wRYD2snJPp2Gv49csVr391trtbKgsJPdSDOr9a+qwtAJH87GSz2apUEUxs1YmLjbwOLIJg8+y+H2WDFj2cbmH6Fmnp7pcZ5yZ1LwyJBeCORqw+9dykvJ0tjgaFEQ11KDysBLg4TA0tCdUxJoUobrF9te5pLKN8PFYyMmwdh9Y1AIoXkcA+u2FIqLr7r3g+2Tc7J8fQ5KRLBGCalLloCEbdJk4byc2a/74CLd+lT4vukS6Ez34IhOtHrw8XH8sJTnBzLLbgWF7hto0tXMmNPs143Csx4uOrPHsgaqQ9wMusa8klU9N3Qe817yn8UDbdZJf1tu37R52wBgSsRi7J0WEO6E6uVLJGAsOnhTg7HF/pILYAbJLI9oKEOMgNW92mDItYgKmZSLTgkwl03g55J4v/h4HL8WWFmqIG3KQ8LH32s15cUH39VU50x7nrIpAjVS481mUgIbCtYxhGDV2JYxezkqLSEr5CmM24odTBNdwe++SvPAZGelsrLrD16+cFQWa5HboxqTagXxvhbppHs/lIfD0fBr29IW7hy2nPOQQ49geh2utnKNNCjWsO3YpoDH0Lp08RYOc3ks5X+xBwezY76LB4HkldE+kqufO0osp+Q5ysIjgr4c77EYOcCOsDZGM2eQD7flGDBp+uBtTYeiflxAQbZ+2zXzy580mvBjFdlFJYgxsYnxAfQor+Oqk0hv6zMbmEelP0LCA==", "9bc5d7c469ed2d6c3595cbb2ab1f26648721c4971b988548091838f650afd91e": "2LVreB4rh9VFLP5+4dT5G0nqulXzUkaCeeYbs5gvPWwU5jWAOLkWTXvfhrF+EZRi/2mc6IOFKb0tnjx3Q2T06/jpKJvCQAiyxWR94jjVsjPRDuWaazkBPmoTXuP7GQiN27bWtO8Cn4PDVV1lTEnC/uZLgsSjNcH2yZttjEwrNlp0qjhjcIxeEbpryQqMXy4wxWFHiiNNMLE6kRgFlWK8jz/dtzEOH/sFsTPHrH3opFSB94Mrf8QN7WO10FLh3e2m2VZr2dk/3dolFoBTYzvyTNQMiq8jGq+1jo2bJnBte5UPTI/HVssuEZqCdYV6FLRjz03VMAGw+uinGZTbXTCz7Rh3pfH59Y2QbWyS/T5FTkqgec07SgccFpyYsPXCxWutVC/wcG7xplKjr32BP63ASDfQU2eVfOV3EE1KikC1zHqH5aPXZ7+1xtnpX/yzKSjpeOevU6gUURHjnONTJo0NuRNjQEOQxkm6K1PlKd+io9pM/ibTzhgzNNXQli1MLm9EFl1ef/b9XKjtHXa5+z3PqJ/D7TK1r++Dpt8JnpAbyJxF+5SPADg/ZyOfkQcDNRURIvQHmRh9hyo8XI6eJXGhU/j8LzpqXcUcpi0cOZ3dwlHchcUBboYU50AEihxIx8Fi2PrAiNiN2u5XzujE/PD+w83l2gfvYuB8TSyYNQZEq9Ma7pwCWikTaYHZY+MbePNKj24Y7viK57E6mDLaPKg868+587l2A48gsqQpnI9oEzhb8nvQWpjti7BwwE0AC6KnNuHmeddRvYD0A+fJJ6LNYuxlJDg0Ontd2HJ6cOX1byvROmbEbUFVapbjC/PUK1ysCyYIYG/pvbPRhqiKhsVpGvxDIsbEHTKURSKlWu6nBHZR98AF8K6KHSVg2htcVtxjm4h45TYHRDrQ1bfqIaqHokbi4vGFd+T6GVuD4K+ANbidE5yc9Ox3I3a4lFpsnF6RiBh3rpsao/WZOWZd8t4BMylJ9l6PqVpD45r5VxvYGYNjP55e8azbOUZAgl+Lq86I7j4NCzRQLErbSo7igIb9Gw6eQBO2o+GzilBHbTykhZgE6dxZUtvxfBJLtBtvjbF5v/OiG81MJjXrt2rugp416MpUXAEPf/LwxGOMCosRrQIRwkoxMflDjV/nqn5eTVHRC9ZfCT7MB0+8CFTpc82UlaubLbot0xGJMz+nwESudQgkSFXJebwcVIK21SRTVNrb+wlXn7IIH4xrIyVILWFoPT3+zaQGBqP5aIxOOVJ45z9dFcq+i9+vOfG7y4traYURAr1L+/6+xmsZTHSHE/RdKMJlVKe3F5DhxhICluE02/RwHg==", "0a5ce4360404cfab70ea81fbf876fc7b60ee0a52ca13c2c117afd956a0751832": "/yIt3s8OG3mqxkKTQA1oh2i+5+d/U0+e6MitmWp8nNfQUTc9gKP0S6SxpEIKZG/cjUefY3HJ96TSD8OS5BltcfKDubPjXICDwX3dFXpgaspkV8HWZ3Qx3UiqbMffzrpKyYoBL4STYTrFBOjMiQFnPHvXSM9MXOCvuiZw2/D15wBPQTzxstK0vXLIkUvKiQJpAvuS9TkB4xKmBe0FeBRcEhsXBgxVdPAXh97E4xrUAPdlYmfWP1KE4RJ0y/956QIzRvJarzU9G9/Zc/rsiWEdpQVgzF1Xvk8yKOf3oe8c8VS5QNSA4W2OA2Pzl+a2P6hum29eKyXrm+fZkDnJOYvgo3MfMvSB7TX/px/m/m0yePVNUUic0k7zfZsEoNHcKJJwaxhb6LzM9tIsciBVmCM0DBgCrvzNzr2Wgtyq9/gCYQ2kujANqD8Td8lTuIL1Lwf+p/Ci0OSwZXOa0CBqB2auiusZ43Yx4WOl5O+Ioyeg40GW8Nhm/7Jj3ayhlV3xtJiaGG6CskC5PH6wVuOsq/GwHALEN33cTuP/xJ6jf6ItQxKvtWyLBcr44QT8tACNCY3Op6CdreEdgnP8MoKMZYCzD+CwtQvHiGWVn+yli/EIImI3woIBWqfOLFh6iLiUci9hSexek3uSxW6FMEr+GqnfzSvJZTexYs8AJGAcxm85cGeGMt6XxYrqZJAsCXR16m2QVm+VTgLvtG8qjC4WhR5rmuMWeIs3Lv6OhivAV7BH1WoH29w007Oe9SpBFktAgGYLJH1qbyc3Uv92Yw+TLLPoGAaAXkqV8BwdqQxSkcvppHBrYURVOKkBSxTFUpzJr6e074hz961AyL6xwpciMtmlx/1uoypvhFKpdNtPJRw4XHdgMDqvZ0jJDeoLIcFt4Jrfg38egZC3Vu8xLdlifMK4qnb68V83RaGeNu/hkz38e4CZkO7WjlJfTQaPSXitgFRsNwhfH1Mb/YChRRPrzBk6Vb8EG53Up99BphDhmMQKwvYg7kmhgPFOa6I7gxrNzty3tsbhTMd2Ud5a0pGIgdy1p8vLehTt4btxerXUZN1ELuid9+L1abIEqjAjj2BQxBRwDd/h+x99xuBsofRZu3iF1XXoxvoTm7HPKBTxWLeIMVT5+KiYrZ9nIWCpQtJRGJZnxjfzeOvvMjh7Y1RisS2dfFNgekWqUeba6QcSOcR0semrsU1vvSnRIOqO7tPFEstR57Uodc01IQLX5d3xmvg8XNYuWfEj6kME6CnebLdAHpB8BnmkSylAo4mn9ufUxkt+usqG0kR8szoOVwXnAcoTsTzT01iPC44ZFfOXHJTSV/SYXw==", "ad64ac5dbd3f79227f5da1e9b51dff71292dba9d1fc91a1fe95e9845268e8aa4": "JPoGo7I+FrHMRdzJxiyy3oXxegHcFKjOvsck52WSoWXhWMXhp/axKys6ZV3H07WLlaZ97oSSN2+nwUSadKKcGsiAXHHQw4CCWN53SKFRdiI7KykWKUqtqSZ8krpSswLEW/kv1nsUqOG3h8r0rmIup+JlSKtims5xkUsAKUFp5lAn7A2ouzrbOPaLHg9/aMtVe7nPc522NYMPjdOHqok2JmfE8mFdAaVKkMVArWaG1yggBiSkdLThp7JhO2ocD0MN82iycvMQU3Icl9wYxTicoXnLZnjZjvouVL2IZ/TvRougx7qGvvIgKYMuP6hfIs3jbu3mnhPekEisAfzdu9Kr+IGZk8Ti3hg6+K/UXxbkVFG1fbEFDVpk/nO43T4qzPZIbbc+rlOCHUMXDkvnTvo0jn0l1blZgaxtUOep9kG2GcT7OC/IuHboqApwmgW82YUWB6Yd5k7HuDNRhglgPOV3z8tA9ZBpJyrT8/Y02F9sqX19LkQFUAIH0/kAR75YyNpaGb5vpBwJEHg5ZDR63zBhKe7FwkYpoY+ziWYbXqRc+T2YV3dMHeL1eC0HO/OK/ouFJAeMWFeMPY9IMbp4jkPdQ8ZhBZsNY205cjgLtyUbeAPUxcGEk0BoOhJzWvNjTvP2+Yjvi1to+ynDTJRH3LK9r1ytCXr7MXPGOZDEGnOf9G70wDs+wWTBeJMPKJzj7HwBUTqsl2Sxcz/DlEJX2x6jTn1WwSKs9FxHpvymNZLvdpf0q6YiXKgAX1qRRcQwt9bBq/ljf9l1OFsna3asqFPpIt19aj4754o9vTzSz/kzLiuU7kvKWdAFEodfzvi9st8PVj0R8K3jkrFRygKMN3DqU2T+YN3LSiBe8lWnyo2BOK+A00AHzyn3mTdaD+VNsGBztRmIJYNjRlhGH+E4KmJCuuBMb77M+oKdXd5L6Q1ldrU7HVxyHYZXB4T4LAVDSrAFMoreDL8fzSv32un92ZGl4o7hD1GnvI3mf25Fhghq2CFM7s7WCRX9xStAPSeREBWdJoLGc77sinuMLRe6tClNemPncxdGxzvvyfA7iXr6im4Ax6OJrqep89B+sMWr7SLLGhK0q69/SZFlwYPcdmIqtK4vzIIrCYg4TmjyEo2bcOTp9JkBSaLDuZhSNtHLvM5K18ovDyBWJvLNrgLsOm7e6p3iNVHGkQDtWw2gD9IO2WFBrEt6uDazFH6cyqpk9mI8tZV5zsXiJiTS8W1By/7zQROwcXxzm/0q0YMLTxU+SGXLVts4VeZcMd2tTyP1psAYa2J5zRYJUZRsPqtkhAeeUi22vpg+2BzxvrRWijvH9hzHmw=="};
+  // Lista completa das chaves, codificada.
+  // Sem a chave certa, a lista não aparece.
+  var USO_BLOBS = {"aaea9ffc5a2cf7aa736924d90bc52a62f55741c06c271e483233b54fe558d1da":"Sb8r7jYls4esO37dnNDwUrR0YI2tHwfIcfYZEW/SDy0jDlro0089TikvpZrpp8yYL2NjYavHMfZnwPYRYlYVInTdbvZ8B1qhJfbBZ+5umo56lYRiezeXW93CqNnlUd7zdyljo9xENbvGftUAwoDl7sYarfG4TNBUnSshgXIVbjl7uybpbxhfRdCDZOMlBChHXvGPLeAtWno/Qur8pdQC8sMFD5mzW3nQ4iZ9h2NpAsTmx1QUBVYbgQm+21gjygfCBkz/jqtYHnr/YzKgfb22WDc4njGrDjl/K6eLfJmRX+VSfMtsUj+xYx0OQ/9MfZ8UlDz1PltGLB3ilMqy7RfZs9D+eEYAAVzk+ubyAGyjsR/lSq7lPJlxruZTOK17suHpyeDexqSbdLNgh8UstH0z24RGa/CxQ8v3q+IvzbDUc8Pze0AS7ndQa76o2gDIRu1lFgjptAWeSb8MJe7ALQdVGiGkCe+7Arlk4ESfwk3YkgrH8MkvltHDKyKSVwd+QAjJ8Gy1hTlROUN5CCMUtoZnf9MmI9F2tvZOohEHvLKnnUzrBbRu22CI3wNfv1GyQVwQkbr5AXyIKQdjEeVrxZKFNi5/iZZXad38Lx6JNy5JCb7a/ZT9BlSELdSBzY/g4kXfxbQXljGjz1WXCACQ29i7bRdVCiphbH7zSt4F4jmBrsQbd5IL3zquF7SkQU6me9hFQQcFFiABRxX8KyRbUnPOhsXdS3VPBAgOCH5UZcARPWq06YhuZWHR3A8wWabzJiJFVoku7D7sNIjuFbhSXagH2Fxu2rm/W2KJXaPsH6M2lUeUFpNquaq06FWlSxoUUnyhCKYTK6t24EtnBiF6T8PbHWnzLO5IwrUR1xHVcEuAZLULpKfA05RxlpaLxfqGy2WhYyPM8yuVE58jEt6rT6E41IU6/ebjTh2YOmvyEe5iNxwCNA1B68qeltA+45zWV2I3MqD1ZZSpLWqlmhzQgMH52mmHVTedxA1vHlukYXWa4UpPCOk1PumkRut4T2ZCujM27XtgmV6GKWwXilT5H+ozI85C5NVxrSIHORBkrfWuT5J37PRqrQoUD7hzO0m/wRXn/VYia76gXtrnuXpZaMxiascUiEeY+ijNDfwoRDxkQZKI2N9YNy3vFJ1cqTsyCfQwQf0qZpBNDZhqx+Ufaxs4HQ0B9xIq5japYn2z30ws41bkMOe1wmE5CxnY0fao6WyHwXlE0uh02QPF+DD2y6pbHAUuRZP13xYKY4KZkjWFVQI82gbLxpv6hh6H96Y5Y+lPGhHDLbR0DbOHhPToPjATm40BYB66AYdR5jNwMdsmSjUbNqmpD2fafl0xNJlJ9E6SQax944gxZaCPH0F4xFBiU+tshbqc5/cB7rtveou2PLKDSgd5kwyydN4WzNkRG+uSZyc5r06hNCl75U8kpMCseA==","2964e50f2a2ca025cef2e7eba766e28782f63ace2682f988995711ae73c28a11":"nKwdgwWVpqWTxT9b2/NHWgUoyUcCKL2FQ5sVDzmPI1nDTAx0odnpQBzC8413g9c+C/QWzt20qKEMALId+USLFKeP/mpbOflPohdndyY+jc7AHzjPIxT8MQHZjdM0fD2PKFV4uvE8wbChzYAM1IAlJimIQui2xD3awKUm7eXnvPDxuwiIrbz/8/8q0cGJWPmPCy30eh2cpvenKaixA+9Cr72VPfpwzn49+Z3vWi/qRsmpNONfIDcu7/IamDqQ+Y6t67K6ANhlW8Qjre6E9PN/uPGFbdEQ1i4yZUAb2R9LDNvA3FJtAGLZqA+KlVjs1fhN+S1lupn9ZyJdJEu1q6R/u7BmiEUM4aPghgWDB9B3Qvr3FIsoJbfxwIO9YQulymQzh2HrWVN0sLzS5g5iw7z9m4W229AIEbw2sMiYkYpFrNJunS+XKQbzj32sDqyXMy5PSbtfessUo50hkb+1gdPrswwCAlA4KBgCUZRJy5h+tzmOc9ksm/Grvl77hYw7tmH+wXtwnQ6gLZX7Bve1agijgq65fpBuZzkAReZYUNGyD/we1zdqk8onC9khtbkrT4Fsutnrwe/tbOJEGEEW6G9t3RDoH0ueysnG5wRYD2snJPp2Gv49csVr391trtbKgsJPdSDOr9a+qwtAJH87GSz2apUEUxs1YmLjbwOLIJg8+y+H2WDFj2cbmH6Fmnp7pcZ5yZ1LwyJBeCORqw+9dykvJ0tjgaFEQ11KDysBLg4TA0tCdUxJoUobrF9te5pLKN8PFYyMmwdh9Y1AIoXkcA+u2FIqLr7r3g+2Tc7J8fQ5KRLBGCalLloCEbdJk4byc2a/74CLd+lT4vukS6Ez34IhOtHrw8XH8sJTnBzLLbgWF7hto0tXMmNPs143Csx4uOrPHsgaqQ9wMusa8klU9N3Qe817yn8UDbdZJf1tu37R52wBgSsRi7J0WEO6E6uVLJGAsOnhTg7HF/pILYAbJLI9oKEOMgNW92mDItYgKmZSLTgkwl03g55J4v/h4HL8WWFmqIG3KQ8LH32s15cUH39VU50x7nrIpAjVS481mUgIbCtYxhGDV2JYxezkqLSEr5CmM24odTBNdwe++SvPAZGelsrLrD16+cFQWa5HboxqTagXxvhbppHs/lIfD0fBr29IW7hy2nPOQQ49geh2utnKNNCjWsO3YpoDH0Lp08RYOc3ks5X+xBwezY76LB4HkldE+kqufO0osp+Q5ysIjgr4c77EYOcCOsDZGM2eQD7flGDBp+uBtTYeiflxAQbZ+2zXzy580mvBjFdlFJYgxsYnxAfQor+Oqk0hv6zMbmEelP0LeVSvO8XN6539IyHiA/b5F938p9AWyRAKr1UrbNlIbqpEiXBHejKgzrU/ejHwWpVoAB9bha1Kbr3shV2AsU/nv+tsILSXnojAoc6fAwg5rw==","9bc5d7c469ed2d6c3595cbb2ab1f26648721c4971b988548091838f650afd91e":"2LVreB4rh9VFLP5+4dT5G0nqulXzUkaCeeYbs5gvPWwU5jWAOLkWTXvfhrF+EZRi/2mc6IOFKb0tnjx3Q2T06/jpKJvCQAiyxWR94jjVsjPRDuWaazkBPmoTXuP7GQiN27bWtO8Cn4PDVV1lTEnC/uZLgsSjNcH2yZttjEwrNlp0qjhjcIxeEbpryQqMXy4wxWFHiiNNMLE6kRgFlWK8jz/dtzEOH/sFsTPHrH3opFSB94Mrf8QN7WO10FLh3e2m2VZr2dk/3dolFoBTYzvyTNQMiq8jGq+1jo2bJnBte5UPTI/HVssuEZqCdYV6FLRjz03VMAGw+uinGZTbXTCz7Rh3pfH59Y2QbWyS/T5FTkqgec07SgccFpyYsPXCxWutVC/wcG7xplKjr32BP63ASDfQU2eVfOV3EE1KikC1zHqH5aPXZ7+1xtnpX/yzKSjpeOevU6gUURHjnONTJo0NuRNjQEOQxkm6K1PlKd+io9pM/ibTzhgzNNXQli1MLm9EFl1ef/b9XKjtHXa5+z3PqJ/D7TK1r++Dpt8JnpAbyJxF+5SPADg/ZyOfkQcDNRURIvQHmRh9hyo8XI6eJXGhU/j8LzpqXcUcpi0cOZ3dwlHchcUBboYU50AEihxIx8Fi2PrAiNiN2u5XzujE/PD+w83l2gfvYuB8TSyYNQZEq9Ma7pwCWikTaYHZY+MbePNKj24Y7viK57E6mDLaPKg868+587l2A48gsqQpnI9oEzhb8nvQWpjti7BwwE0AC6KnNuHmeddRvYD0A+fJJ6LNYuxlJDg0Ontd2HJ6cOX1byvROmbEbUFVapbjC/PUK1ysCyYIYG/pvbPRhqiKhsVpGvxDIsbEHTKURSKlWu6nBHZR98AF8K6KHSVg2htcVtxjm4h45TYHRDrQ1bfqIaqHokbi4vGFd+T6GVuD4K+ANbidE5yc9Ox3I3a4lFpsnF6RiBh3rpsao/WZOWZd8t4BMylJ9l6PqVpD45r5VxvYGYNjP55e8azbOUZAgl+Lq86I7j4NCzRQLErbSo7igIb9Gw6eQBO2o+GzilBHbTykhZgE6dxZUtvxfBJLtBtvjbF5v/OiG81MJjXrt2rugp416MpUXAEPf/LwxGOMCosRrQIRwkoxMflDjV/nqn5eTVHRC9ZfCT7MB0+8CFTpc82UlaubLbot0xGJMz+nwESudQgkSFXJebwcVIK21SRTVNrb+wlXn7IIH4xrIyVILWFoPT3+zaQGBqP5aIxOOVJ45z9dFcq+i9+vOfG7y4traYURAr1L+/6+xmsZTHSHE/RdKMJlVKe3F5DhxhICluE02/Rwb9J/bTCPn3MoM1STgLNpP+CIb3dZjTFkXBcYB3REM98i3RVzVYgTDFa2kbp+YAA08OSerIHHQpfW0cQ8vLgVTBu4m7aan69s49eHejgitg==","0a5ce4360404cfab70ea81fbf876fc7b60ee0a52ca13c2c117afd956a0751832":"/yIt3s8OG3mqxkKTQA1oh2i+5+d/U0+e6MitmWp8nNfQUTc9gKP0S6SxpEIKZG/cjUefY3HJ96TSD8OS5BltcfKDubPjXICDwX3dFXpgaspkV8HWZ3Qx3UiqbMffzrpKyYoBL4STYTrFBOjMiQFnPHvXSM9MXOCvuiZw2/D15wBPQTzxstK0vXLIkUvKiQJpAvuS9TkB4xKmBe0FeBRcEhsXBgxVdPAXh97E4xrUAPdlYmfWP1KE4RJ0y/956QIzRvJarzU9G9/Zc/rsiWEdpQVgzF1Xvk8yKOf3oe8c8VS5QNSA4W2OA2Pzl+a2P6hum29eKyXrm+fZkDnJOYvgo3MfMvSB7TX/px/m/m0yePVNUUic0k7zfZsEoNHcKJJwaxhb6LzM9tIsciBVmCM0DBgCrvzNzr2Wgtyq9/gCYQ2kujANqD8Td8lTuIL1Lwf+p/Ci0OSwZXOa0CBqB2auiusZ43Yx4WOl5O+Ioyeg40GW8Nhm/7Jj3ayhlV3xtJiaGG6CskC5PH6wVuOsq/GwHALEN33cTuP/xJ6jf6ItQxKvtWyLBcr44QT8tACNCY3Op6CdreEdgnP8MoKMZYCzD+CwtQvHiGWVn+yli/EIImI3woIBWqfOLFh6iLiUci9hSexek3uSxW6FMEr+GqnfzSvJZTexYs8AJGAcxm85cGeGMt6XxYrqZJAsCXR16m2QVm+VTgLvtG8qjC4WhR5rmuMWeIs3Lv6OhivAV7BH1WoH29w007Oe9SpBFktAgGYLJH1qbyc3Uv92Yw+TLLPoGAaAXkqV8BwdqQxSkcvppHBrYURVOKkBSxTFUpzJr6e074hz961AyL6xwpciMtmlx/1uoypvhFKpdNtPJRw4XHdgMDqvZ0jJDeoLIcFt4Jrfg38egZC3Vu8xLdlifMK4qnb68V83RaGeNu/hkz38e4CZkO7WjlJfTQaPSXitgFRsNwhfH1Mb/YChRRPrzBk6Vb8EG53Up99BphDhmMQKwvYg7kmhgPFOa6I7gxrNzty3tsbhTMd2Ud5a0pGIgdy1p8vLehTt4btxerXUZN1ELuid9+L1abIEqjAjj2BQxBRwDd/h+x99xuBsofRZu3iF1XXoxvoTm7HPKBTxWLeIMVT5+KiYrZ9nIWCpQtJRGJZnxjfzeOvvMjh7Y1RisS2dfFNgekWqUeba6QcSOcR0semrsU1vvSnRIOqO7tPFEstR57Uodc01IQLX5d3xmvg8XNYuWfEj6kME6CnebLdAHpB8BnmkSylAo4mn9ufUxkt+usqG0kR8szoOVwXnAcoTsTzT01iPC44ZFfOXHJTSV/SYLqxaOvicY28cJt41Z5w4PST2aOC2DC/VOPCEVmn1qtWneqs5itoEggsa5k9VQ1yy1iUfTbVFcFE5fjhDCLa8/rz3V/PwCuP4lA6XNDkSDA==","ad64ac5dbd3f79227f5da1e9b51dff71292dba9d1fc91a1fe95e9845268e8aa4":"JPoGo7I+FrHMRdzJxiyy3oXxegHcFKjOvsck52WSoWXhWMXhp/axKys6ZV3H07WLlaZ97oSSN2+nwUSadKKcGsiAXHHQw4CCWN53SKFRdiI7KykWKUqtqSZ8krpSswLEW/kv1nsUqOG3h8r0rmIup+JlSKtims5xkUsAKUFp5lAn7A2ouzrbOPaLHg9/aMtVe7nPc522NYMPjdOHqok2JmfE8mFdAaVKkMVArWaG1yggBiSkdLThp7JhO2ocD0MN82iycvMQU3Icl9wYxTicoXnLZnjZjvouVL2IZ/TvRougx7qGvvIgKYMuP6hfIs3jbu3mnhPekEisAfzdu9Kr+IGZk8Ti3hg6+K/UXxbkVFG1fbEFDVpk/nO43T4qzPZIbbc+rlOCHUMXDkvnTvo0jn0l1blZgaxtUOep9kG2GcT7OC/IuHboqApwmgW82YUWB6Yd5k7HuDNRhglgPOV3z8tA9ZBpJyrT8/Y02F9sqX19LkQFUAIH0/kAR75YyNpaGb5vpBwJEHg5ZDR63zBhKe7FwkYpoY+ziWYbXqRc+T2YV3dMHeL1eC0HO/OK/ouFJAeMWFeMPY9IMbp4jkPdQ8ZhBZsNY205cjgLtyUbeAPUxcGEk0BoOhJzWvNjTvP2+Yjvi1to+ynDTJRH3LK9r1ytCXr7MXPGOZDEGnOf9G70wDs+wWTBeJMPKJzj7HwBUTqsl2Sxcz/DlEJX2x6jTn1WwSKs9FxHpvymNZLvdpf0q6YiXKgAX1qRRcQwt9bBq/ljf9l1OFsna3asqFPpIt19aj4754o9vTzSz/kzLiuU7kvKWdAFEodfzvi9st8PVj0R8K3jkrFRygKMN3DqU2T+YN3LSiBe8lWnyo2BOK+A00AHzyn3mTdaD+VNsGBztRmIJYNjRlhGH+E4KmJCuuBMb77M+oKdXd5L6Q1ldrU7HVxyHYZXB4T4LAVDSrAFMoreDL8fzSv32un92ZGl4o7hD1GnvI3mf25Fhghq2CFM7s7WCRX9xStAPSeREBWdJoLGc77sinuMLRe6tClNemPncxdGxzvvyfA7iXr6im4Ax6OJrqep89B+sMWr7SLLGhK0q69/SZFlwYPcdmIqtK4vzIIrCYg4TmjyEo2bcOTp9JkBSaLDuZhSNtHLvM5K18ovDyBWJvLNrgLsOm7e6p3iNVHGkQDtWw2gD9IO2WFBrEt6uDazFH6cyqpk9mI8tZV5zsXiJiTS8W1By/7zQROwcXxzm/0q0YMLTxU+SGXLVts4VeZcMd2tTyP1psAYa2J5zRYJUZRsPqtkhAeeUi22vpg+2BzxvrRWijvH9hzH6muNpXovbCybJJL/KAzqVBjsOvUAuwjyiIm6JTfOt2imeyp1sgYt20w4igjbaS/PLaHMy+bFV1+flJHATZKhUvqgyCjjKmh/9M4oxO8nbg=="};
   var STORE_KEY = "apps-do-carlos-chave";
   var STORE_NAME = "apps-do-carlos-nome";
   var STORE_USAGE = "apps-do-carlos-uso";
@@ -590,17 +587,17 @@
   var input = document.getElementById("key-input");
   var nameInput = document.getElementById("name-input");
   var msg = document.getElementById("key-msg");
-  var adminSection = document.getElementById("admin");
-  var adminList = document.getElementById("admin-list");
-  var adminStats = document.getElementById("admin-stats");
-  var adminOpenBtn = document.getElementById("admin-open");
-  var adminSearch = document.getElementById("admin-search");
+  var usoSection = document.getElementById("uso");
+  var usoList = document.getElementById("uso-list");
+  var usoStats = document.getElementById("uso-stats");
+  var usoOpenBtn = document.getElementById("uso-open");
+  var usoSearch = document.getElementById("uso-search");
 
-  var currentScope = null;   // "zap" | "mapa" | "both" (admin)
+  var currentScope = null;   // "zap" | "mapa" | "both"
   var currentKey = "";
   var unlockedUrls = {};     // links decodificados, só dos apps que a chave libera
-  var adminKeys = null;      // lista decodificada, só enquanto o Admin está aberto
-  var adminFilter = "all";
+  var usoKeys = null;      // lista decodificada, só enquanto a seção está aberta
+  var usoFilter = "all";
 
   function normalize(k){ return String(k || "").trim().toUpperCase().replace(/\s+/g, ""); }
   function sha256(text){
@@ -724,32 +721,32 @@
       setButton(scope, "unlocked");
       setButton(scope === "zap" ? "mapa" : "zap", "other");
     }
-    adminOpenBtn.classList.toggle("show", scope === "both");
-    if (scope !== "both") closeAdmin();
+    usoOpenBtn.classList.toggle("show", scope === "both" && currentKey.indexOf("CARLOS-") === 0);
+    if (scope !== "both") closeUso();
   }
   function showMsg(ok, text){
     msg.className = "key-msg " + (ok ? "ok" : "err");
     msg.textContent = text;
   }
   function successText(scope){
-    if (scope === "both") return "Chave ADMIN aceita! Zap Livre e Mapa de Paradas liberados — e o painel Admin está aberto logo abaixo.";
+    if (scope === "both") return "Chave aceita! Download liberado logo abaixo.";
     if (scope === "zap") return "Chave aceita! O Zap Livre está liberado logo abaixo. O Mapa de Paradas continua bloqueado: sua chave é só do Zap Livre.";
     return "Chave aceita! O Mapa de Paradas está liberado logo abaixo. O Zap Livre continua bloqueado: sua chave é só do Mapa.";
   }
 
-  /* ----- painel Admin ----- */
-  function closeAdmin(){
-    adminKeys = null;
-    adminList.innerHTML = "";
-    adminStats.innerHTML = "";
-    adminSection.hidden = true;
+  /* ----- chaves e uso ----- */
+  function closeUso(){
+    usoKeys = null;
+    usoList.innerHTML = "";
+    usoStats.innerHTML = "";
+    usoSection.hidden = true;
   }
-  function openAdmin(key, hash){
-    decryptBlob(key, ADMIN_BLOBS[hash], "APPS-CARLOS-ADMIN|").then(function(text){
-      if (!text) { closeAdmin(); return; }
-      try { adminKeys = JSON.parse(text); } catch (e) { closeAdmin(); return; }
-      adminSection.hidden = false;
-      renderAdmin();
+  function openUso(key, hash){
+    decryptBlob(key, USO_BLOBS[hash], "APPS-CARLOS-ADMIN|").then(function(text){
+      if (!text) { closeUso(); return; }
+      try { usoKeys = JSON.parse(text); } catch (e) { closeUso(); return; }
+      usoSection.hidden = false;
+      renderUso();
     });
   }
   function fmtWhen(iso){
@@ -764,15 +761,15 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
-  function renderAdmin(){
-    if (!adminKeys) return;
+  function renderUso(){
+    if (!usoKeys) return;
     var usage = getUsage();
     var byId = {};
     usage.forEach(function(ev){
       if (!byId[ev.id]) byId[ev.id] = [];
       byId[ev.id].push(ev);
     });
-    var rows = adminKeys.map(function(item){
+    var rows = usoKeys.map(function(item){
       var evs = byId[keyId(item.k)] || [];
       var names = [];
       var downloads = 0;
@@ -788,29 +785,29 @@
     });
     var usedCount = rows.filter(function(r){ return r.used; }).length;
     var dlCount = rows.reduce(function(sum, r){ return sum + r.downloads; }, 0);
-    adminStats.innerHTML =
-      '<div class="admin-stat"><b>' + rows.length + '</b><span>chaves geradas</span></div>' +
-      '<div class="admin-stat"><b>' + usedCount + '</b><span>usadas neste aparelho</span></div>' +
-      '<div class="admin-stat"><b>' + (rows.length - usedCount) + '</b><span>ainda não usadas aqui</span></div>' +
-      '<div class="admin-stat"><b>' + dlCount + '</b><span>downloads neste aparelho</span></div>';
+    usoStats.innerHTML =
+      '<div class="uso-stat"><b>' + rows.length + '</b><span>chaves geradas</span></div>' +
+      '<div class="uso-stat"><b>' + usedCount + '</b><span>usadas neste aparelho</span></div>' +
+      '<div class="uso-stat"><b>' + (rows.length - usedCount) + '</b><span>ainda não usadas aqui</span></div>' +
+      '<div class="uso-stat"><b>' + dlCount + '</b><span>downloads neste aparelho</span></div>';
 
-    var q = adminSearch.value.trim().toUpperCase();
+    var q = usoSearch.value.trim().toUpperCase();
     var visible = rows.filter(function(r){
-      if (adminFilter === "used" && !r.used) return false;
-      if (adminFilter === "free" && r.used) return false;
-      if (["CARLOS", "ZAP", "MAPA"].indexOf(adminFilter) !== -1 && r.prefix !== adminFilter) return false;
+      if (usoFilter === "used" && !r.used) return false;
+      if (usoFilter === "free" && r.used) return false;
+      if (["CARLOS", "DOIS", "ZAP", "MAPA"].indexOf(usoFilter) !== -1 && r.prefix !== usoFilter) return false;
       if (q && r.key.indexOf(q) === -1 &&
           r.names.join(" ").toUpperCase().indexOf(q) === -1) return false;
       return true;
     });
     if (!visible.length){
-      adminList.innerHTML = '<div class="admin-empty">Nenhuma chave encontrada com esse filtro.</div>';
+      usoList.innerHTML = '<div class="uso-empty">Nenhuma chave encontrada com esse filtro.</div>';
       return;
     }
-    var appLabel = { CARLOS: "Admin · os dois apps", ZAP: "Só Zap Livre", MAPA: "Só Mapa de Paradas" };
-    var appClass = { CARLOS: "adm", ZAP: "zap", MAPA: "mapa" };
-    adminList.innerHTML = visible.map(function(r){
-      return '<div class="admin-row">' +
+    var appLabel = { CARLOS: "Tipo 1", DOIS: "Tipo 2", ZAP: "Só Zap Livre", MAPA: "Só Mapa de Paradas" };
+    var appClass = { CARLOS: "adm", DOIS: "adm", ZAP: "zap", MAPA: "mapa" };
+    usoList.innerHTML = visible.map(function(r){
+      return '<div class="uso-row">' +
         '<div class="ar-key"><small>Chave</small><code>' + esc(r.key) + '</code><br>' +
           '<span class="ar-app ' + appClass[r.prefix] + '">' + appLabel[r.prefix] + '</span></div>' +
         '<div><small>Status</small><span class="pill ' + (r.used ? "used" : "free") + '">' +
@@ -824,7 +821,7 @@
       '</div>';
     }).join("");
   }
-  adminList.addEventListener("click", function(ev){
+  usoList.addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest("[data-copy]") : null;
     if (!btn) return;
     var key = btn.getAttribute("data-copy");
@@ -843,16 +840,16 @@
       document.body.removeChild(ta);
     }
   });
-  document.getElementById("admin-filters").addEventListener("click", function(ev){
+  document.getElementById("uso-filters").addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest("[data-filter]") : null;
     if (!btn) return;
-    adminFilter = btn.getAttribute("data-filter");
+    usoFilter = btn.getAttribute("data-filter");
     var all = this.querySelectorAll("[data-filter]");
     all.forEach(function(b){ b.classList.toggle("on", b === btn); });
-    renderAdmin();
+    renderUso();
   });
-  adminSearch.addEventListener("input", renderAdmin);
-  var clearBtn = document.getElementById("admin-clear");
+  usoSearch.addEventListener("input", renderUso);
+  var clearBtn = document.getElementById("uso-clear");
   var clearArmed = false;
   clearBtn.addEventListener("click", function(){
     if (!clearArmed){
@@ -867,10 +864,10 @@
     clearArmed = false;
     clearBtn.textContent = "Limpar registro de uso deste aparelho";
     try { window.localStorage.removeItem(STORE_USAGE); } catch (e) {}
-    renderAdmin();
+    renderUso();
   });
-  adminOpenBtn.addEventListener("click", function(){
-    adminSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  usoOpenBtn.addEventListener("click", function(){
+    usoSection.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   /* ----- liberar / restaurar ----- */
@@ -884,7 +881,7 @@
         input.value = currentKey;
         decryptDownloads(currentKey, found.scope, found.hash).then(function(urls){
           apply(found.scope, urls);
-          if (found.scope === "both") openAdmin(currentKey, found.hash);
+          if (found.scope === "both" && currentKey.indexOf("CARLOS-") === 0) openUso(currentKey, found.hash);
           showMsg(true, successText(found.scope) + " (chave guardada neste aparelho)");
         });
       }
@@ -921,7 +918,7 @@
       recordUse("unlock", found.scope);
       decryptDownloads(currentKey, found.scope, found.hash).then(function(urls){
         apply(found.scope, urls);
-        if (found.scope === "both") openAdmin(currentKey, found.hash);
+        if (found.scope === "both" && currentKey.indexOf("CARLOS-") === 0) openUso(currentKey, found.hash);
         showMsg(true, successText(found.scope));
       });
     });
@@ -936,7 +933,7 @@
         setTimeout(function(){ input.focus({ preventScroll: true }); }, 450);
       } else {
         recordUse("download", app);
-        if (adminKeys) renderAdmin();
+        if (usoKeys) renderUso();
       }
     });
   });

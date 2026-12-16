@@ -1,8 +1,8 @@
 {
   "public": true,
-  "latest_version_code": 14,
-  "latest_version_name": "0.14",
-  "update_url": "https://solarc150.github.io/apps-do-carlos/downloads/MapaParadas-v0.14.apk",
+  "latest_version_code": 15,
+  "latest_version_name": "0.15",
+  "update_url": "https://solarc150.github.io/apps-do-carlos/downloads/MapaParadas-v0.15.apk",
   "message": "Nova versão do Mapa de Paradas disponível.",
   "force_update": false
 }

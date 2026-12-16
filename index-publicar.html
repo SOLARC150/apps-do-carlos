@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060b14">
+<link rel="icon" type="image/webp" href="assets/apps-carlos-icon.webp">
+<link rel="apple-touch-icon" href="assets/apps-carlos-icon.webp">
+<title>Apps do Carlos — Zap Livre e Mapa de Paradas</title>
+<meta name="description" content="Baixe o Zap Livre e o Mapa de Paradas, os apps de entrega do Carlos, de Primavera do Leste/MT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060b14; --bg2:#0a1220; --panel:#0e1828; --panel2:#111f33;
+    --line:rgba(148,184,230,.16); --text:#eef4fc; --muted:#9db2c9; --faint:#6d8299;
+    --green:#00c853; --green2:#00e676; --yellow:#ffd60a; --blue:#2f9bff; --blue2:#59b8ff;
+    --red:#ff5252; --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif; line-height:1.12; margin:0}
+  a{color:inherit}
+  button{font:inherit; cursor:pointer}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  .glow{position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; padding:64px 0 54px; overflow:hidden;
+    background:radial-gradient(900px 480px at 85% -10%, rgba(47,155,255,.20), transparent 60%),
+               radial-gradient(800px 460px at 5% 0%, rgba(0,200,83,.16), transparent 60%),
+               linear-gradient(180deg,#081120, var(--bg));}
+  .hero .glow.a{width:340px;height:340px;background:rgba(0,200,83,.18);top:-140px;left:-90px}
+  .hero .glow.b{width:380px;height:380px;background:rgba(47,155,255,.16);top:-160px;right:-110px}
+  .hero-inner{position:relative; text-align:center; max-width:760px; margin:0 auto}
+  .badge{display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border:1px solid var(--line);
+    border-radius:999px; background:rgba(14,24,40,.7); color:var(--muted); font-size:13.5px; font-weight:600; letter-spacing:.02em}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green2);box-shadow:0 0 0 0 rgba(0,230,118,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,230,118,.55)}70%{box-shadow:0 0 0 9px rgba(0,230,118,0)}100%{box-shadow:0 0 0 0 rgba(0,230,118,0)}}
+  .hero h1{font-size:clamp(38px,7vw,64px); font-weight:800; letter-spacing:-.02em; margin:22px 0 14px}
+  .hero h1 .g{color:var(--green2)} .hero h1 .b{color:var(--blue2)}
+  .hero p.lead{color:var(--muted); font-size:clamp(17px,2.6vw,20px); margin:0 auto; max-width:620px}
+  .hero-apps{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:28px}
+  .hero-chip{display:flex; align-items:center; gap:11px; padding:10px 18px 10px 10px; border:1px solid var(--line);
+    border-radius:16px; background:rgba(14,24,40,.75); text-decoration:none; font-weight:700; min-height:52px; transition:border-color .2s, transform .2s}
+  .hero-chip:hover{border-color:rgba(148,184,230,.45); transform:translateY(-2px)}
+  .hero-chip small{display:block; color:var(--faint); font-weight:600; font-size:12.5px; text-align:left}
+  .hero-chip span{text-align:left; line-height:1.25}
+  .app-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;overflow:hidden}
+  .app-icon.zap{background:linear-gradient(145deg,#00b248,#00873a)}
+  .app-icon.zap img{width:100%;height:100%;object-fit:cover}
+  .app-icon.mapa{background:linear-gradient(145deg,#1c7fe0,#0d4f96)}
+  .app-icon svg{width:26px;height:26px}
+
+  /* ---------- CHAVE ---------- */
+  .keybox{position:relative; max-width:620px; margin:38px auto 0; text-align:left;
+    background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:24px; box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .keybox h2{font-size:20px; display:flex; align-items:center; gap:10px}
+  .keybox h2 svg{width:22px;height:22px;color:var(--yellow);flex:none}
+  .keybox p{color:var(--muted); margin:8px 0 16px; font-size:15.5px}
+  .key-rules{list-style:none; margin:0 0 18px; padding:0; display:grid; gap:9px}
+  .key-rules li{display:flex; align-items:center; gap:11px; font-size:15px; color:var(--muted);
+    background:rgba(8,17,32,.55); border:1px solid var(--line); border-radius:12px; padding:10px 13px}
+  .key-rules b{color:var(--text)}
+  .key-tag{flex:none; align-self:center; white-space:nowrap; line-height:1.2;
+    font-family:"Sora",sans-serif; font-weight:800; font-size:12.5px; letter-spacing:.05em;
+    padding:5px 10px; border-radius:8px}
+  .key-tag.zap{background:rgba(0,200,83,.18); color:var(--green2)}
+  .key-tag.mapa{background:rgba(47,155,255,.18); color:var(--blue2)}
+  .key-tag.adm{background:rgba(255,214,10,.18); color:var(--yellow)}
+  .key-fields{display:grid; grid-template-columns:.85fr 1.35fr; gap:10px}
+  .key-fields label{display:block; font-size:13px; font-weight:700; color:var(--muted)}
+  .key-fields input{display:block; width:100%; margin-top:6px; min-height:54px; padding:0 16px; border-radius:14px;
+    border:1.5px solid var(--line); background:#081120; color:var(--text);
+    font:600 16px "Archivo",sans-serif; outline:none}
+  .key-fields input#key-input{letter-spacing:.06em; text-transform:uppercase}
+  .key-fields input::placeholder{color:var(--faint); letter-spacing:.02em; text-transform:none; font-weight:500}
+  .key-fields input:focus{border-color:var(--blue)}
+  .key-submit{width:100%; min-height:54px; margin-top:12px; padding:0 22px; border:0; border-radius:14px;
+    background:linear-gradient(145deg,var(--yellow),#f5b800); color:#1a1400; font-weight:800; font-size:16px;
+    transition:transform .15s, filter .15s}
+  .key-submit:hover{filter:brightness(1.07)} .key-submit:active{transform:scale(.98)}
+  .key-msg{display:none; margin-top:14px; padding:12px 15px; border-radius:12px; font-size:15px; font-weight:600}
+  .key-msg.ok{display:block; background:rgba(0,200,83,.13); border:1px solid rgba(0,230,118,.4); color:#8ff5b8}
+  .key-msg.err{display:block; background:rgba(255,82,82,.11); border:1px solid rgba(255,82,82,.4); color:#ffb3b3}
+  .uso-open{display:none; width:100%; min-height:50px; margin-top:12px; border-radius:14px;
+    border:1.5px solid rgba(255,214,10,.55); background:rgba(255,214,10,.1); color:var(--yellow);
+    font-weight:800; font-size:15.5px}
+  .uso-open.show{display:block}
+  .key-help{margin:14px 0 0 !important; font-size:14px !important; color:var(--faint) !important}
+  @media(max-width:560px){ .key-fields{grid-template-columns:1fr} .keybox{padding:20px} }
+
+  /* ---------- CHAVES E USO ---------- */
+  [hidden]{display:none !important}
+  .uso{padding:56px 0 6px}
+  .uso-panel{background:linear-gradient(180deg,#141c10,#0e1828 130px); border:1.5px solid rgba(255,214,10,.4);
+    border-radius:26px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .uso-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .uso-head h2{font-size:clamp(24px,4.5vw,32px); font-weight:800; display:flex; align-items:center; gap:11px}
+  .uso-head h2 svg{width:27px;height:27px;color:var(--yellow);flex:none}
+  .uso-head p{color:var(--muted); margin:8px 0 0; max-width:640px; font-size:15.5px}
+  .uso-note{margin-top:18px; border:1px solid rgba(255,214,10,.35); background:rgba(255,214,10,.07);
+    border-radius:14px; padding:13px 16px; color:#e8d98a; font-size:14.5px}
+  .uso-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:18px}
+  .uso-stat{background:rgba(8,17,32,.6); border:1px solid var(--line); border-radius:16px; padding:16px}
+  .uso-stat b{display:block; font-family:"Sora",sans-serif; font-size:28px; line-height:1.1}
+  .uso-stat span{color:var(--muted); font-size:13.5px; font-weight:600}
+  .uso-tools{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:20px}
+  .uso-filters{display:flex; gap:8px; flex-wrap:wrap}
+  .uso-filters button{min-height:44px; padding:0 16px; border-radius:999px; border:1px solid var(--line);
+    background:rgba(8,17,32,.6); color:var(--muted); font-weight:700; font-size:14.5px}
+  .uso-filters button.on{background:var(--yellow); border-color:transparent; color:#1a1400}
+  .uso-search{flex:1; min-width:180px; min-height:44px; padding:0 15px; border-radius:999px;
+    border:1px solid var(--line); background:#081120; color:var(--text); font:600 15px "Archivo",sans-serif; outline:none}
+  .uso-search:focus{border-color:var(--yellow)}
+  .uso-search::placeholder{color:var(--faint); font-weight:500}
+  .uso-list{display:grid; gap:10px; margin-top:18px}
+  .uso-row{display:grid; grid-template-columns:1.55fr .75fr 1fr 1.05fr .6fr auto; gap:14px; align-items:center;
+    background:rgba(8,17,32,.6); border:1px solid var(--line); border-radius:16px; padding:15px 17px}
+  .uso-row small{display:block; color:var(--faint); font-size:11.5px; font-weight:800;
+    letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px}
+  .ar-key code{font:700 15.5px ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--text);
+    overflow-wrap:anywhere}
+  .ar-app{display:inline-block; margin-top:6px; font-size:12.5px; font-weight:800; padding:3px 10px; border-radius:999px}
+  .ar-app.adm{background:rgba(255,214,10,.18); color:var(--yellow)}
+  .ar-app.zap{background:rgba(0,200,83,.18); color:var(--green2)}
+  .ar-app.mapa{background:rgba(47,155,255,.18); color:var(--blue2)}
+  .pill{display:inline-block; font-size:13px; font-weight:800; padding:4px 11px; border-radius:999px}
+  .pill.used{background:rgba(0,200,83,.18); color:#8ff5b8}
+  .pill.free{background:rgba(148,184,230,.14); color:var(--muted)}
+  .ar-who,.ar-when,.ar-dl{font-weight:600; font-size:15px; overflow-wrap:anywhere}
+  .ar-when{color:var(--muted)} .ar-dl{font-family:"Sora",sans-serif; font-size:19px}
+  .ar-copy{min-height:44px; padding:0 16px; border-radius:12px; border:1px solid var(--line);
+    background:var(--panel2); color:var(--text); font-weight:700; font-size:14px; white-space:nowrap}
+  .ar-copy:hover{border-color:rgba(255,214,10,.6)}
+  .ar-actions{display:flex; flex-direction:column; gap:8px}
+  .ar-remove{min-height:44px; padding:0 16px; border-radius:12px; border:1px solid rgba(255,82,82,.5);
+    background:transparent; color:#ffb3b3; font-weight:700; font-size:14px; white-space:nowrap}
+  .ar-remove:hover{background:rgba(255,82,82,.12)}
+  .ar-remove:disabled{opacity:.45; cursor:not-allowed}
+  .uso-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+  .uso-actions .uso-clear{margin-top:0}
+  .uso-show-removed{min-height:44px; padding:0 16px; border-radius:12px;
+    border:1px solid var(--line); background:transparent; color:var(--muted); font-weight:700; font-size:14px}
+  .uso-empty{color:var(--muted); text-align:center; padding:26px 10px; font-weight:600}
+  .uso-clear{margin-top:18px; min-height:44px; padding:0 16px; border-radius:12px;
+    border:1px solid rgba(255,82,82,.45); background:transparent; color:#ffb3b3; font-weight:700; font-size:14px}
+  @media(max-width:900px){
+    .uso-row{grid-template-columns:1fr 1fr}
+    .ar-key{grid-column:1/-1}
+    .ar-actions{grid-column:1/-1; flex-direction:row}
+    .ar-actions button{flex:1}
+  }
+  @media(max-width:560px){
+    .uso-panel{padding:20px 16px}
+    .uso-stats{grid-template-columns:1fr 1fr}
+    .uso-search{flex-basis:100%}
+  }
+
+  /* ---------- APP SECTIONS ---------- */
+  .app{padding:74px 0 10px; position:relative}
+  .app-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:52px; align-items:center}
+  .app.reverse .app-copy{order:2} .app.reverse .phone-zone{order:1}
+  @media(max-width:860px){ .app-grid{grid-template-columns:1fr; gap:38px}
+    .app.reverse .app-copy{order:1} .app.reverse .phone-zone{order:2} .app{padding-top:56px} }
+  .app-head{display:flex; align-items:center; gap:16px; margin-bottom:18px}
+  .app-head .app-icon{width:68px;height:68px;border-radius:18px; box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .app-head .app-icon svg{width:38px;height:38px}
+  .app-head h2{font-size:clamp(30px,5vw,42px); font-weight:800; letter-spacing:-.01em}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:7px}
+  .meta span{font-size:13px; font-weight:700; color:var(--muted); border:1px solid var(--line);
+    padding:4px 11px; border-radius:999px; background:rgba(14,24,40,.6)}
+  .meta span.hot{color:#0b1408; background:var(--green2); border-color:transparent}
+  .meta span.hot.blue{color:#04182e; background:var(--blue2)}
+  .app-copy>p{color:var(--muted); font-size:18px; margin:0 0 22px; max-width:540px}
+  .feats{list-style:none; margin:0 0 30px; padding:0; display:grid; gap:13px}
+  .feats li{display:flex; gap:12px; align-items:flex-start; font-size:16.5px}
+  .feats .ck{flex:none; width:24px;height:24px;border-radius:50%; display:grid;place-items:center; margin-top:1px}
+  .feats .ck svg{width:13px;height:13px}
+  .zap-theme .ck{background:rgba(0,200,83,.16); color:var(--green2)}
+  .mapa-theme .ck{background:rgba(47,155,255,.16); color:var(--blue2)}
+  .feats b{font-weight:700} .feats span{color:var(--muted)}
+
+  .dl-btn{display:inline-flex; align-items:center; justify-content:center; gap:11px; min-height:60px;
+    padding:0 32px; border-radius:16px; text-decoration:none; font-weight:800; font-size:18px;
+    transition:transform .15s, filter .15s, box-shadow .15s}
+  .dl-btn svg{width:22px;height:22px;flex:none}
+  .dl-btn.green{background:linear-gradient(145deg,#00d95e,#00a344); color:#04150a; box-shadow:0 16px 38px rgba(0,200,83,.32)}
+  .dl-btn.blue{background:linear-gradient(145deg,#3da9ff,#1673d6); color:#03182e; box-shadow:0 16px 38px rgba(47,155,255,.32)}
+  .dl-btn:not(.locked):hover{filter:brightness(1.08); transform:translateY(-2px)}
+  .dl-btn:not(.locked):active{transform:scale(.98)}
+  .dl-btn.locked{background:#16233a; color:var(--faint); box-shadow:none; border:1.5px dashed rgba(148,184,230,.35); cursor:not-allowed}
+  .dl-note{color:var(--faint); font-size:14px; margin:12px 0 0}
+  .dl-note.unlocked{color:#8ff5b8; font-weight:600}
+
+  /* ---------- PHONE MOCK ---------- */
+  .phone-zone{display:flex; justify-content:center; position:relative}
+  .phone-zone::before{content:""; position:absolute; width:320px;height:320px;border-radius:50%;
+    filter:blur(80px); top:50%; left:50%; transform:translate(-50%,-50%)}
+  .zap-theme .phone-zone::before{background:rgba(0,200,83,.20)}
+  .mapa-theme .phone-zone::before{background:rgba(47,155,255,.22)}
+  .phone{position:relative; width:min(300px,86vw); aspect-ratio:9/18.6; border-radius:40px;
+    background:#0a0f18; border:1px solid rgba(148,184,230,.28); padding:11px;
+    box-shadow:0 40px 80px rgba(0,0,0,.6), inset 0 0 0 2px #000}
+  .screen{height:100%; border-radius:31px; overflow:hidden; position:relative; display:flex; flex-direction:column;
+    transition:background .45s}
+  .notch{position:absolute; top:9px; left:50%; transform:translateX(-50%); width:82px; height:20px;
+    background:#0a0f18; border-radius:999px; z-index:5}
+  /* Zap screen */
+  .screen.zap-screen{background:linear-gradient(180deg,#2b2403,#171204 55%,#0d0a02)}
+  .screen.zap-screen.magalog{background:linear-gradient(180deg,#06233f,#04182c 55%,#030f1c)}
+  .zs-top{padding:44px 18px 0; display:flex; align-items:center; justify-content:space-between}
+  .zs-title{font-family:"Sora",sans-serif; font-weight:800; font-size:19px}
+  .led{display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#cfe8d4}
+  .led i{width:9px;height:9px;border-radius:50%;background:var(--green2);animation:pulse 1.8s infinite}
+  .mode-switch{margin:18px 18px 0; display:grid; grid-template-columns:1fr 1fr; gap:5px;
+    background:rgba(0,0,0,.38); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:5px}
+  .mode-switch button{min-height:44px; border:0; border-radius:10px; background:transparent; color:#b9c6d4;
+    font-weight:800; font-size:14.5px; transition:background .25s,color .25s}
+  .mode-switch button.on-ml{background:var(--yellow); color:#241b00}
+  .mode-switch button.on-mg{background:var(--blue); color:#fff}
+  .zs-card{margin:16px 18px 0; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+    border-radius:16px; padding:15px}
+  .zs-card label{font-size:11.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:#a9bccd}
+  .zs-msg{margin-top:8px; font-size:14.5px; line-height:1.5; color:#f2f6fb; min-height:66px}
+  .zs-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 18px 0}
+  .zs-actions div{min-height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; gap:8px;
+    font-weight:800; font-size:15px}
+  .zs-actions svg{width:18px;height:18px}
+  .zs-call{background:var(--green); color:#04150a}
+  .zs-send{background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.16)}
+  .zs-search{margin:12px 18px 0; min-height:50px; border-radius:14px; display:flex; align-items:center; justify-content:center; gap:8px;
+    font-weight:700; font-size:14.5px; background:rgba(255,255,255,.06); border:1px dashed rgba(255,255,255,.25); color:#e8f0f8}
+  .zs-search svg{width:17px;height:17px}
+  .zs-nav{margin-top:auto; display:grid; grid-template-columns:repeat(4,1fr); padding:12px 8px 16px;
+    border-top:1px solid rgba(255,255,255,.09); background:rgba(0,0,0,.3)}
+  .zs-nav span{text-align:center; font-size:11px; font-weight:700; color:#93a7ba}
+  .zs-nav span.on{color:#fff}
+  .zs-nav svg{display:block; margin:0 auto 3px; width:19px;height:19px}
+  /* Mapa screen */
+  .screen.mapa-screen{background:#0d1b2c}
+  .map-svg{position:absolute; inset:0; width:100%; height:100%}
+  .pin{position:absolute; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50% 50% 50% 4px;
+    transform:rotate(-45deg); display:grid; place-items:center; border:2.5px solid #fff;
+    box-shadow:0 8px 18px rgba(0,0,0,.5); cursor:pointer; padding:0; z-index:3; transition:transform .18s}
+  .pin:hover,.pin.sel{transform:rotate(-45deg) scale(1.18)}
+  .pin b{transform:rotate(45deg); font-size:14px; font-weight:800; color:#fff}
+  .pin.green{background:#00b248}.pin.red{background:#e53935}.pin.amber{background:#f9a825}
+  .pin.amber b{color:#2a1c00}
+  .gps{position:absolute; left:58%; top:56%; width:18px;height:18px;margin:-9px;border-radius:50%;
+    background:var(--blue); border:3.5px solid #fff; box-shadow:0 0 0 0 rgba(47,155,255,.55); animation:pulse 2s infinite; z-index:3}
+  .map-top{position:relative; z-index:4; margin:42px 14px 0; display:flex; gap:9px; align-items:center}
+  .burger{width:44px;height:44px;border-radius:13px;background:rgba(8,18,32,.92);border:1px solid var(--line);
+    display:grid;place-items:center;color:#fff;flex:none}
+  .burger svg{width:20px;height:20px}
+  .map-route{flex:1; background:rgba(8,18,32,.92); border:1px solid var(--line); border-radius:13px;
+    padding:8px 13px; font-size:13.5px; font-weight:700; line-height:1.3}
+  .map-route small{display:block; color:var(--muted); font-weight:600; font-size:11.5px}
+  .map-bottom{position:relative; z-index:4; margin-top:auto; padding:14px}
+  .map-status{background:rgba(8,18,32,.94); border:1px solid var(--line); border-radius:16px; padding:13px 15px;
+    font-size:14.5px; font-weight:700; display:flex; align-items:center; gap:10px; min-height:52px}
+  .map-status i{width:12px;height:12px;border-radius:50%;flex:none}
+  .map-status small{display:block; color:var(--muted); font-weight:600; font-size:12.5px}
+  .legend{display:flex; gap:14px; justify-content:center; margin-top:26px; flex-wrap:wrap; position:relative}
+  .legend span{display:flex; align-items:center; gap:7px; font-size:14px; font-weight:600; color:var(--muted)}
+  .legend i{width:13px;height:13px;border-radius:50%}
+  .phone-caption{text-align:center; color:var(--faint); font-size:13.5px; margin-top:14px; position:relative}
+
+  /* ---------- INSTALL ---------- */
+  .install{padding:84px 0 20px}
+  .install h2{font-size:clamp(28px,5vw,38px); font-weight:800; text-align:center}
+  .install .sub{text-align:center; color:var(--muted); margin:12px auto 40px; max-width:560px}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  @media(max-width:820px){ .steps{grid-template-columns:1fr} }
+  .step{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:26px 24px}
+  .step .num{width:44px;height:44px;border-radius:14px; display:grid;place-items:center;
+    font-family:"Sora",sans-serif; font-weight:800; font-size:19px; margin-bottom:16px}
+  .step:nth-child(1) .num{background:rgba(255,214,10,.15); color:var(--yellow)}
+  .step:nth-child(2) .num{background:rgba(0,200,83,.15); color:var(--green2)}
+  .step:nth-child(3) .num{background:rgba(47,155,255,.15); color:var(--blue2)}
+  .step h3{font-size:19px; margin-bottom:8px}
+  .step p{color:var(--muted); margin:0; font-size:15.5px}
+  .tip{margin-top:18px; border:1px solid rgba(255,214,10,.35); background:rgba(255,214,10,.07);
+    border-radius:var(--radius); padding:22px 24px; display:flex; gap:16px; max-width:100%}
+  .tip>div{min-width:0}
+  .tip svg{width:26px;height:26px;color:var(--yellow);flex:none;margin-top:2px}
+  .tip h3{font-size:17.5px; margin-bottom:6px}
+  .tip p{color:var(--muted); margin:0; font-size:15.5px; overflow-wrap:break-word}
+  .tip code{display:block; max-width:100%; margin:10px 0; background:rgba(0,0,0,.4);
+    border:1px solid var(--line); border-radius:10px; padding:10px 13px; font-size:14px;
+    line-height:1.7; color:#ffe873; white-space:normal; overflow-wrap:anywhere}
+
+  footer{margin-top:74px; border-top:1px solid var(--line); padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    text-align:center; color:var(--muted)}
+  footer .f-title{font-family:"Sora",sans-serif; font-weight:800; color:var(--text); font-size:18px}
+  footer p{margin:6px 0 0; font-size:14.5px}
+  footer .expiry{color:var(--faint); font-size:13px; margin-top:14px}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="wrap hero-inner">
+    <span class="badge"><span class="dot"></span> Primavera do Leste/MT · Android</span>
+    <h1>Apps do <span class="g">Carlos</span><br>pra rota render <span class="b">mais</span></h1>
+    <p class="lead">Dois apps feitos pra quem entrega de verdade: ligar e mandar mensagem sem perder tempo, e enxergar todas as paradas do romaneio no mapa.</p>
+
+    <div class="hero-apps">
+      <a class="hero-chip" href="#zap-livre">
+        <span class="app-icon zap"><img src="assets/zap-livre-icon.png" alt="Ícone do Zap Livre"></span>
+        <span>Zap Livre<small>v2.6 · 6,5 MB</small></span>
+      </a>
+      <a class="hero-chip" href="#mapa-paradas">
+        <span class="app-icon mapa"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8" fill="#fff" stroke="none"/></svg></span>
+        <span>Mapa de Paradas<small>v0.15 · 2,3 MB</small></span>
+      </a>
+    </div>
+
+    <section class="keybox" aria-labelledby="key-title">
+      <h2 id="key-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3"/><path d="M16.5 6.5l3 3"/><path d="M13.8 9.2l2.4 2.4"/></svg>
+        Chave de acesso
+      </h2>
+      <p>Cada chave libera <b>baixar e usar</b> o app dela — e só ele:</p>
+      <ul class="key-rules">
+        <li><span class="key-tag zap">ZAP</span><span>Libera <b>somente o Zap Livre</b>. Não baixa nem abre o Mapa de Paradas.</span></li>
+        <li><span class="key-tag mapa">MAPA</span><span>Libera <b>somente o Mapa de Paradas</b>. Não baixa nem abre o Zap Livre.</span></li>
+      </ul>
+      <p>Digite seu nome e cole sua chave. Ela fica guardada neste aparelho, sem precisar digitar de novo. <b>Na primeira vez que abrir o app, ele pede a chave pra ativar</b> — depois disso, abre direto.</p>
+      <p><b>Vai trocar de aparelho?</b> No app antigo, use <b>“Transferir chave”</b> — isso desativa a chave lá. Depois ative com a mesma chave no aparelho novo. Se ativar em outro aparelho sem transferir, o antigo é desativado.</p>
+      <form id="key-form">
+        <div class="key-fields">
+          <label>Seu nome
+            <input id="name-input" type="text" placeholder="Ex.: Matheus" autocomplete="name" spellcheck="false">
+          </label>
+          <label>Sua chave
+            <input id="key-input" type="text" placeholder="Ex.: ZAP-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </label>
+        </div>
+        <button class="key-submit" type="submit">Liberar download</button>
+      </form>
+      <div class="key-msg" id="key-msg" role="status" aria-live="polite"></div>
+      <button class="uso-open" id="uso-open" type="button">Ver chaves e quem usou</button>
+      <p class="key-help">Não tem chave? Peça a sua com o Carlos.</p>
+    </section>
+  </div>
+</header>
+
+<main>
+  <!-- ============ CHAVES E USO ============ -->
+  <section class="uso" id="uso" hidden aria-labelledby="uso-title">
+    <div class="wrap">
+      <div class="uso-panel">
+        <div class="uso-head">
+          <div>
+            <h2 id="uso-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4.5"/></svg>
+              Chaves e uso
+            </h2>
+            <p>Todas as chaves geradas, o app que cada uma libera e quem já usou.</p>
+          </div>
+        </div>
+        <div class="uso-note">O uso mostrado aqui vem do <b>servidor</b>, juntando site e apps. O botão <b>Remover</b> desativa a chave no servidor na hora — ela para de funcionar no site e nos apps.</div>
+        <div class="uso-stats" id="uso-stats"></div>
+        <div class="uso-tools">
+          <div class="uso-filters" id="uso-filters" role="group" aria-label="Filtrar chaves">
+            <button type="button" data-filter="all" class="on">Todas</button>
+            <button type="button" data-filter="TIPO1">Tipo 1</button>
+            <button type="button" data-filter="DOIS">Tipo 2</button>
+            <button type="button" data-filter="used">Usadas</button>
+            <button type="button" data-filter="free">Sem uso</button>
+          </div>
+          <input class="uso-search" id="uso-search" type="search" placeholder="Buscar chave ou nome…" aria-label="Buscar chave ou nome">
+        </div>
+        <div class="uso-list" id="uso-list"></div>
+        <div class="uso-actions">
+          <button class="uso-show-removed" id="uso-show-removed" type="button" hidden>Mostrar removidas</button>
+          <button class="uso-clear" id="uso-clear" type="button">Limpar registro de uso deste aparelho</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ZAP LIVRE ============ -->
+  <section class="app zap-theme" id="zap-livre">
+    <div class="wrap app-grid">
+      <div class="app-copy">
+        <div class="app-head">
+          <span class="app-icon zap"><img src="assets/zap-livre-icon.png" alt="Ícone do Zap Livre"></span>
+          <div>
+            <h2>Zap Livre</h2>
+            <div class="meta"><span class="hot">v2.6</span><span>Android</span><span>6,5 MB</span></div>
+          </div>
+        </div>
+        <p>Discador de verdade com mensagem de entrega pronta. Liga pro cliente, manda o WhatsApp e segue a rota — sem ficar copiando número de um app pro outro.</p>
+        <ul class="feats">
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><div><b>Dois modos, um toque:</b> <span>Mercado Livre amarelado e Magalog azulado, cada um com sua mensagem editável.</span></div></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><div><b>Buscar contato no Salva Entrega</b> <span>dentro do próprio app, direto na tela da entrega.</span></div></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><div><b>Histórico de ligações e paradas</b> <span>pra saber quem você já chamou e onde já passou.</span></div></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><div><b>Agenda telefônica</b> <span>integrada, sem sair do app.</span></div></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><div><b>LED de internet</b> <span>pulsando verde com conexão e vermelho sem — você sabe na hora se caiu.</span></div></li>
+        </ul>
+        <a class="dl-btn green locked" id="dl-zap" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg>
+          <span>Informe sua chave</span>
+        </a>
+        <p class="dl-note" id="note-zap">Informe sua chave de acesso no topo da página para liberar o download.</p>
+      </div>
+
+      <div class="phone-zone">
+        <div>
+          <div class="phone" aria-hidden="true">
+            <div class="screen zap-screen" id="zap-screen">
+              <div class="notch"></div>
+              <div class="zs-top">
+                <span class="zs-title">Zap Livre</span>
+                <span class="led"><i></i>Com internet</span>
+              </div>
+              <div class="mode-switch">
+                <button type="button" id="mode-ml" class="on-ml" tabindex="-1">Mercado Livre</button>
+                <button type="button" id="mode-mg" tabindex="-1">Magalog</button>
+              </div>
+              <div class="zs-card">
+                <label>Mensagem de entrega</label>
+                <div class="zs-msg" id="zs-msg">Olá! Sou o entregador do Mercado Livre e estou a caminho com a sua encomenda. Pode me aguardar, por favor?</div>
+              </div>
+              <div class="zs-actions">
+                <div class="zs-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>Ligar</div>
+                <div class="zs-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Enviar</div>
+              </div>
+              <div class="zs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Buscar contato</div>
+              <div class="zs-nav">
+                <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Histórico</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/></svg>Agenda</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Ajustes</span>
+              </div>
+            </div>
+          </div>
+          <p class="phone-caption">Toque em Mercado Livre / Magalog na telinha pra ver os dois modos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAPA DE PARADAS ============ -->
+  <section class="app mapa-theme reverse" id="mapa-paradas">
+    <div class="wrap app-grid">
+      <div class="app-copy">
+        <div class="app-head">
+          <span class="app-icon mapa"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8" fill="#fff" stroke="none"/></svg></span>
+          <div>
+            <h2>Mapa de Paradas</h2>
+            <div class="meta"><span class="hot blue">v0.15</span><span>Android</span><span>Android Auto</span><span>2,3 MB</span></div>
+          </div>
+        </div>
+        <p>Importe o PDF do romaneio e veja a rota inteira no mapa, estilo Circuit: cada parada numerada, com a cor mostrando como ela está.</p>
+        <ul class="feats">
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><div><b>Importa o PDF do romaneio</b> <span>e monta as paradas sozinho, sem digitar endereço por endereço.</span></div></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><div><b>Mapa de ruas em tempo real,</b> <span>tela toda, com seu GPS acompanhando o trajeto.</span></div></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><div><b>Pinos numerados por status:</b> <span>verde entregue, amarelo em rota, vermelho pendente por insucesso.</span></div></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><div><b>Lista de paradas</b> <span>ao alcance de um toque, pra conferir a ordem da rota.</span></div></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><div><b>Funciona no Android Auto,</b> <span>direto na tela do carro.</span></div></li>
+        </ul>
+        <a class="dl-btn blue locked" id="dl-mapa" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg>
+          <span>Informe sua chave</span>
+        </a>
+        <p class="dl-note" id="note-mapa">Informe sua chave de acesso no topo da página para liberar o download.</p>
+      </div>
+
+      <div class="phone-zone">
+        <div>
+          <div class="phone">
+            <div class="screen mapa-screen">
+              <div class="notch"></div>
+              <svg class="map-svg" viewBox="0 0 300 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="300" height="620" fill="#0e1e33"/>
+                <g fill="#12283f">
+                  <rect x="-10" y="70" width="110" height="120" rx="8"/><rect x="120" y="60" width="90" height="90" rx="8"/>
+                  <rect x="230" y="80" width="90" height="140" rx="8"/><rect x="-10" y="230" width="80" height="110" rx="8"/>
+                  <rect x="95" y="190" width="110" height="100" rx="8"/><rect x="225" y="260" width="90" height="90" rx="8"/>
+                  <rect x="10" y="380" width="120" height="110" rx="8"/><rect x="155" y="330" width="80" height="130" rx="8"/>
+                  <rect x="250" y="390" width="70" height="120" rx="8"/><rect x="-10" y="530" width="140" height="100" rx="8"/>
+                  <rect x="160" y="500" width="150" height="130" rx="8"/>
+                </g>
+                <g stroke="#2a4a6e" stroke-width="13" stroke-linecap="round">
+                  <path d="M-10 210 H310"/><path d="M-10 360 H310"/><path d="M-10 510 H310"/>
+                  <path d="M108 -10 V630"/><path d="M218 -10 V630"/>
+                </g>
+                <g stroke="#3d6b9c" stroke-width="2" stroke-dasharray="10 9">
+                  <path d="M-10 210 H310"/><path d="M-10 360 H310"/><path d="M108 -10 V630"/><path d="M218 -10 V630"/>
+                </g>
+                <path d="M52 128 H163 V252 H262" fill="none" stroke="#59b8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+                <path d="M262 252 V408 H76" fill="none" stroke="#59b8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 11" opacity=".85"/>
+              </svg>
+              <div class="map-top">
+                <span class="burger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+                <div class="map-route">Rota de hoje<small>Primavera do Leste/MT · 5 paradas</small></div>
+              </div>
+              <button type="button" class="pin green" style="left:17%;top:21%" data-status="Parada 1 · Entregue" data-sub="Baixa confirmada na rota" data-color="#00c853" aria-label="Parada 1, entregue"><b>1</b></button>
+              <button type="button" class="pin green" style="left:54%;top:21%" data-status="Parada 2 · Entregue" data-sub="Baixa confirmada na rota" data-color="#00c853" aria-label="Parada 2, entregue"><b>2</b></button>
+              <button type="button" class="pin amber sel" style="left:87%;top:41%" data-status="Parada 3 · Em rota" data-sub="É a próxima do caminho" data-color="#f9a825" aria-label="Parada 3, em rota"><b>3</b></button>
+              <button type="button" class="pin amber" style="left:87%;top:66%" data-status="Parada 4 · Em rota" data-sub="Ainda falta fazer" data-color="#f9a825" aria-label="Parada 4, em rota"><b>4</b></button>
+              <button type="button" class="pin red" style="left:25%;top:66%" data-status="Parada 5 · Pendente" data-sub="Insucesso — cliente ausente" data-color="#ff5252" aria-label="Parada 5, pendente por insucesso"><b>5</b></button>
+              <span class="gps" aria-hidden="true"></span>
+              <div class="map-bottom">
+                <div class="map-status"><i id="map-dot" style="background:#f9a825"></i><div><span id="map-status-text">Parada 3 · Em rota</span><small id="map-status-sub">É a próxima do caminho</small></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="legend">
+            <span><i style="background:#00c853"></i>Entregue</span>
+            <span><i style="background:#f9a825"></i>Em rota</span>
+            <span><i style="background:#ff5252"></i>Pendente (insucesso)</span>
+          </div>
+          <p class="phone-caption">Toque nos pinos pra ver o status de cada parada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMO INSTALAR ============ -->
+  <section class="install">
+    <div class="wrap">
+      <h2>Como instalar</h2>
+      <p class="sub">É rapidinho: menos de um minuto e o app já está na tela inicial do seu Android.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Baixe o APK</h3>
+          <p>Libere com sua chave e toque no botão <b>Baixar</b> do app dela: chave <b>ZAP</b> baixa só o Zap Livre e chave <b>MAPA</b> baixa só o Mapa de Paradas. O arquivo é leve e baixa em segundos.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Permita a instalação</h3>
+          <p>Ao abrir o arquivo, o Android pode pedir permissão pra instalar de <b>fontes desconhecidas</b>. Toque em <b>Permitir</b> e depois em <b>Instalar</b>.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Pronto pra rota</h3>
+          <p>Na <b>primeira vez</b> que abrir o app, ele pede <b>a mesma chave</b> pra ativar — chave <b>ZAP</b> só abre o Zap Livre e <b>MAPA</b> só abre o Mapa. Pra trocar de aparelho, use <b>“Transferir chave”</b> no app antigo (desativa lá) e ative no novo. No <b>Zap Livre</b>, defina ele como <b>discador padrão</b> quando o app pedir.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/></svg>
+        <div>
+          <h3>O Play Protect bloqueou o Zap Livre?</h3>
+          <p>Isso acontece com app instalado por fora da Play Store. Resolva assim: <code>Configurações &gt;<wbr> Apps &gt;<wbr> Gerenciar apps &gt;<wbr> ZapLivre &gt;<wbr> ⋮ &gt;<wbr> Permitir configurações restritas</code>Depois volte ao app e defina o discador padrão normalmente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-title">Apps do Carlos</div>
+    <p>Primavera do Leste/MT · Feitos pra quem vive de entrega</p>
+    <p class="expiry">Downloads hospedados no GitHub Pages. Se um link parar de funcionar, peça o novo com o Carlos.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  // === API de chaves (tempo real) ===
+  // TROCAR AQUI quando o Worker sair: substituir SEU-SUBDOMINIO pelo
+  // subdominio real, ex.: "https://apps-carlos-api.carlos.workers.dev"
+  // Enquanto estiver o placeholder, o site usa so a validacao local.
+  var API_BASE_URL = "https://apps-carlos-api.150carlos1.workers.dev";
+  var API_TIMEOUT_MS = 4000;
+  var DIRECT_DOWNLOADS = {
+    zap: "downloads/ZapLivre-v2.6.apk",
+    mapa: "downloads/MapaParadas-v0.15.apk"
+  };
+  // Links de download cifrados: cada um só abre com chave válida.
+  var DL_BLOBS = {"zap": {"efeda27b973aff8586ac83c8035c7ac2d43db35e957e5dd446b95bb17f1a4b4c": "zZHH2oVD6hDowTDTG0cM4YGfn9Zo6INeWreb/SUOz7AHMPzCyM4GjUyU", "2e8874838476e9acf485e54ca2394f316f33acc28639c65ed4b6d9b497592ea4": "3WdnejcUNDCOmxQAyWlwHdLENRFcDTNK6RgSIhT9l5MYz58DU0XsFJUH", "df70742729e5b1c2effc07dfb2fa3f648bdaf70d3d7e29b02b8f3fb1fa88f343": "quq9axsrytpaW+bWhMhte8ZvL6nVsIryxYv4kKkZMejwNbKQzvlvvOw2"}, "mapa": {"efeda27b973aff8586ac83c8035c7ac2d43db35e957e5dd446b95bb17f1a4b4c": "zZHH2oVD6hDowTDTG0cM4YGfn9Zo6INeWqCb/Qg32LADeeuDy44Ywg3KygKS1A==", "2e8874838476e9acf485e54ca2394f316f33acc28639c65ed4b6d9b497592ea4": "3WdnejcUNDCOmxQAyWlwHdLENRFcDTNK6Q8SIjnEgJMchohCUAXyW9RZAQP7RA==", "df70742729e5b1c2effc07dfb2fa3f648bdaf70d3d7e29b02b8f3fb1fa88f343": "quq9axsrytpaW+bWhMhte8ZvL6nVsIryxZz4kIQgJuj0fKXRzblx861oDQA9Gg=="}};
+  // Só as impressões digitais (SHA-256) das chaves ficam na página — as chaves em si, não.
+  var KEY_HASHES = {
+    zap: [],
+    mapa: [],
+    both: ["efeda27b973aff8586ac83c8035c7ac2d43db35e957e5dd446b95bb17f1a4b4c","2e8874838476e9acf485e54ca2394f316f33acc28639c65ed4b6d9b497592ea4","df70742729e5b1c2effc07dfb2fa3f648bdaf70d3d7e29b02b8f3fb1fa88f343"]
+  };
+  // Lista completa das chaves, codificada.
+  // Sem a chave certa, a lista não aparece.
+  var USO_BLOBS = {"efeda27b973aff8586ac83c8035c7ac2d43db35e957e5dd446b95bb17f1a4b4c":"zZHH2oVD6hDowTDTClg/+bWT09Els8UUFt+btBtS1eBOP/rS3Np8pWyw1UGfk+/wAshJwzLXDJHSUZEytRUB+pLbivqNO6zlUG2UZrDlPqpU+39RoFwGtGGjrz7TGfoLP1A/RlkK0X2bIVSzAJXl5yIjUK/SYhqtXG22mw=="};
+  var STORE_KEY = "apps-do-carlos-chave";
+  var STORE_NAME = "apps-do-carlos-nome";
+  var STORE_USAGE = "apps-do-carlos-uso";
+  var STORE_REMOVED = "apps-do-carlos-removidas";
+  var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg>';
+  var DL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M4 20h16"/></svg>';
+  var LABELS = { zap: "Baixar Zap Livre v2.6", mapa: "Baixar Mapa de Paradas v0.15" };
+  var APP_NAMES = { zap: "Zap Livre", mapa: "Mapa de Paradas" };
+
+  var form = document.getElementById("key-form");
+  var input = document.getElementById("key-input");
+  var nameInput = document.getElementById("name-input");
+  var msg = document.getElementById("key-msg");
+  var usoSection = document.getElementById("uso");
+  var usoList = document.getElementById("uso-list");
+  var usoStats = document.getElementById("uso-stats");
+  var usoOpenBtn = document.getElementById("uso-open");
+  var usoSearch = document.getElementById("uso-search");
+
+  var currentScope = null;   // "zap" | "mapa" | "both"
+  var currentKey = "";
+  var currentHash = "";
+  var unlockedUrls = {};     // links decodificados, só dos apps que a chave libera
+  var usoKeys = null;      // lista decodificada, só enquanto a seção está aberta
+  var usoFilter = "all";
+  var usoShowRemoved = false;
+  var usoApi = null; // uso real vindo do servidor, por dica+escopo
+
+  function normalize(k){ return String(k || "").trim().toUpperCase().replace(/[‐-―]/g, "-").replace(/[^A-Z0-9-]/g, ""); }
+  function sha256(text){
+    return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+  function scopeOf(key){
+    var k = normalize(key);
+    if (!k || !window.crypto || !window.crypto.subtle) return Promise.resolve(null);
+    return sha256(k).then(function(h){
+      if (KEY_HASHES.both.indexOf(h) !== -1) return { scope: "both", hash: h };
+      if (KEY_HASHES.zap.indexOf(h) !== -1) return { scope: "zap", hash: h };
+      if (KEY_HASHES.mapa.indexOf(h) !== -1) return { scope: "mapa", hash: h };
+      return null;
+    }).catch(function(){ return null; });
+  }
+
+  // Valida primeiro na API. Retorna:
+  //  {status:"valid", scope, hash} | {status:"invalid"} | {status:"unavailable"}
+  function validateViaApi(key){
+    if (!API_BASE_URL || API_BASE_URL.indexOf("SEU-SUBDOMINIO") !== -1 || !window.fetch){
+      return Promise.resolve({ status: "unavailable" });
+    }
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, API_TIMEOUT_MS) : null;
+    return fetch(API_BASE_URL.replace(/\/$/, "") + "/v1/validate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: normalize(key), app: "site", event: "download" }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) return { status: "unavailable" };
+      return res.json().then(function(data){
+        if (!data || data.valid !== true) return { status: "invalid" };
+        var apps = Array.isArray(data.apps) ? data.apps : [];
+        var scope = apps.length >= 2 ? "both" : (apps[0] || null);
+        if (!scope) return { status: "invalid" };
+        return sha256(normalize(key)).then(function(h){
+          return { status: "valid", scope: scope, hash: h };
+        });
+      });
+    }).catch(function(){
+      if (timer) clearTimeout(timer);
+      return { status: "unavailable" };
+    });
+  }
+
+  // API primeiro; se ela estiver fora (ou placeholder), fallback local.
+  // Se a API responder que a chave e invalida, respeita a API (chave revogada).
+  function validateKey(key){
+    return validateViaApi(key).then(function(api){
+      if (api.status === "valid") return { scope: api.scope, hash: api.hash };
+      if (api.status === "invalid") return null;
+      return scopeOf(key);
+    });
+  }
+
+  function decryptBlob(key, blob, prefix){
+    if (!blob) return Promise.resolve(null);
+    var bin = window.atob(blob);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var blocks = Math.ceil(bytes.length / 32);
+    var jobs = [];
+    for (var c = 0; c < blocks; c++){
+      (function(counter){
+        jobs.push(window.crypto.subtle.digest("SHA-256",
+          new TextEncoder().encode(key + "|" + counter)).then(function(buf){
+          return { counter: counter, bytes: new Uint8Array(buf) };
+        }));
+      })(c);
+    }
+    return Promise.all(jobs).then(function(parts){
+      var stream = new Uint8Array(blocks * 32);
+      parts.forEach(function(part){ stream.set(part.bytes, part.counter * 32); });
+      var plain = new Uint8Array(bytes.length);
+      for (var j = 0; j < bytes.length; j++) plain[j] = bytes[j] ^ stream[j];
+      var text = new TextDecoder().decode(plain);
+      return text.indexOf(prefix) === 0 ? text.slice(prefix.length) : null;
+    }).catch(function(){ return null; });
+  }
+  function decryptDownloads(key, scope, hash){
+    var apps = scope === "both" ? ["zap", "mapa"] : [scope];
+    return Promise.all(apps.map(function(app){
+      return decryptBlob(key, DL_BLOBS[app][hash], "APPS-CARLOS-DL|").then(function(url){
+        return { app: app, url: url || DIRECT_DOWNLOADS[app] };
+      });
+    })).then(function(list){
+      var urls = {};
+      list.forEach(function(item){ if (item.url) urls[item.app] = item.url; });
+      return urls;
+    });
+  }
+
+  /* ----- registro de uso (só neste navegador) ----- */
+  function keyId(key){
+    var k = normalize(key);
+    return k.indexOf("-") === -1 ? "…-" + k.slice(-4)
+      : k.split("-")[0] + "-…-" + k.slice(-4);
+  }
+  function getUsage(){
+    try {
+      var raw = window.localStorage.getItem(STORE_USAGE);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function recordUse(type, app){
+    if (!currentKey) return;
+    var name = nameInput.value.trim();
+    if (!name) { try { name = window.localStorage.getItem(STORE_NAME) || ""; } catch (e) {} }
+    var list = getUsage();
+    list.push({
+      id: keyId(currentKey),
+      name: name || "Não informado",
+      app: app,
+      type: type,
+      at: new Date().toISOString()
+    });
+    if (list.length > 500) list = list.slice(list.length - 500);
+    try { window.localStorage.setItem(STORE_USAGE, JSON.stringify(list)); } catch (e) {}
+  }
+
+  /* ----- botões de download ----- */
+  function setButton(app, state){
+    var btn = document.getElementById("dl-" + app);
+    var note = document.getElementById("note-" + app);
+    var other = app === "zap" ? "mapa" : "zap";
+    if (state === "unlocked"){
+      btn.classList.remove("locked");
+      btn.removeAttribute("aria-disabled");
+      btn.setAttribute("href", unlockedUrls[app] || "#");
+      btn.innerHTML = DL_SVG + "<span>" + LABELS[app] + "</span>";
+      note.textContent = "Download liberado. Toque no botão para baixar o APK — na primeira vez que abrir o app, ele pede a mesma chave pra ativar.";
+      note.classList.add("unlocked");
+    } else if (state === "other"){
+      btn.classList.add("locked");
+      btn.setAttribute("aria-disabled", "true");
+      btn.setAttribute("href", "#");
+      btn.innerHTML = LOCK_SVG + "<span>Chave de outro app</span>";
+      note.textContent = "Sua chave é do " + APP_NAMES[other] + " — ela não libera o " + APP_NAMES[app] +
+        ". Cada chave comum libera só 1 app; peça a chave deste app com o Carlos.";
+      note.classList.remove("unlocked");
+    } else {
+      btn.classList.add("locked");
+      btn.setAttribute("aria-disabled", "true");
+      btn.setAttribute("href", "#");
+      btn.innerHTML = LOCK_SVG + "<span>Informe sua chave</span>";
+      note.textContent = "Informe seu nome e sua chave no topo da página para liberar o download.";
+      note.classList.remove("unlocked");
+    }
+  }
+  function apply(scope, urls, hash){
+    currentScope = scope;
+    currentHash = hash || "";
+    unlockedUrls = urls || {};
+    if (!scope){ setButton("zap", "locked"); setButton("mapa", "locked"); }
+    else if (scope === "both"){ setButton("zap", "unlocked"); setButton("mapa", "unlocked"); }
+    else {
+      setButton(scope, "unlocked");
+      setButton(scope === "zap" ? "mapa" : "zap", "other");
+    }
+    usoOpenBtn.classList.toggle("show", scope === "both" && !!USO_BLOBS[currentHash]);
+    if (scope !== "both" || !USO_BLOBS[currentHash]) closeUso();
+  }
+  function showMsg(ok, text){
+    msg.className = "key-msg " + (ok ? "ok" : "err");
+    msg.textContent = text;
+  }
+  function successText(scope){
+    if (scope === "both") return "Chave aceita! Download liberado logo abaixo.";
+    if (scope === "zap") return "Chave aceita! O Zap Livre está liberado logo abaixo. O Mapa de Paradas continua bloqueado: sua chave é só do Zap Livre.";
+    return "Chave aceita! O Mapa de Paradas está liberado logo abaixo. O Zap Livre continua bloqueado: sua chave é só do Mapa.";
+  }
+
+  /* ----- chaves e uso ----- */
+  function closeUso(){
+    usoKeys = null;
+    usoList.innerHTML = "";
+    usoStats.innerHTML = "";
+    usoSection.hidden = true;
+  }
+  function openUso(key, hash){
+    decryptBlob(key, USO_BLOBS[hash], "APPS-CARLOS-USO|").then(function(text){
+      if (!text) { closeUso(); return; }
+      try { usoKeys = JSON.parse(text); } catch (e) { closeUso(); return; }
+      usoSection.hidden = false;
+      renderUso();
+      fetchUsoApi();
+    });
+  }
+  function fetchUsoApi(){
+    if (!currentKey || !window.fetch) return;
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, API_TIMEOUT_MS) : null;
+    fetch(API_BASE_URL.replace(/\/$/, "") + "/v1/admin/keys", {
+      method: "GET",
+      headers: { "Authorization": "Bearer " + currentKey },
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("http " + res.status);
+      return res.json();
+    }).then(function(data){
+      var map = {};
+      (data && Array.isArray(data.keys) ? data.keys : []).forEach(function(k){
+        var id = String(k.key_hint || "").toUpperCase() + "|" + String(k.scope || "").toLowerCase();
+        if (!map[id] || Number(k.use_count || 0) > Number(map[id].use_count || 0)) map[id] = k;
+      });
+      usoApi = map;
+      renderUso();
+    }).catch(function(){
+      if (timer) clearTimeout(timer);
+      /* sem servidor agora: mantem o registro local */
+    });
+  }
+  function fmtWhen(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "—";
+    function p(n){ return ("0" + n).slice(-2); }
+    return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() +
+      " às " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function getRemoved(){
+    try {
+      var raw = window.localStorage.getItem(STORE_REMOVED);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function setRemoved(list){
+    try { window.localStorage.setItem(STORE_REMOVED, JSON.stringify(list)); } catch (e) {}
+  }
+  function renderUso(){
+    if (!usoKeys) return;
+    var usage = getUsage();
+    var byId = {};
+    usage.forEach(function(ev){
+      if (!byId[ev.id]) byId[ev.id] = [];
+      byId[ev.id].push(ev);
+    });
+    var scopeByPrefix = { TIPO1: "admin", DOIS: "both", ZAP: "zap", MAPA: "mapa" };
+    var rows = usoKeys.map(function(item){
+      var evs = byId[keyId(item.k)] || [];
+      var api = usoApi ? usoApi[normalize(item.k).slice(-4) + "|" + (scopeByPrefix[item.p] || "")] : null;
+      var apiUses = api ? Number(api.use_count || 0) : 0;
+      var names = [];
+      var downloads = 0;
+      evs.forEach(function(ev){
+        if (names.indexOf(ev.name) === -1) names.push(ev.name);
+        if (ev.type === "download") downloads++;
+      });
+      var lastLocal = evs.length ? evs[evs.length - 1].at : null;
+      var lastApi = api && api.last_used_at ? api.last_used_at : null;
+      return {
+        key: item.k, prefix: item.p, used: evs.length > 0 || apiUses > 0,
+        apiUses: apiUses,
+        removed: getRemoved().indexOf(keyId(item.k)) !== -1,
+        current: normalize(item.k) === normalize(currentKey),
+        names: names, downloads: downloads,
+        lastAt: lastApi && (!lastLocal || lastApi > lastLocal) ? lastApi : lastLocal
+      };
+    });
+    var usedCount = rows.filter(function(r){ return r.used; }).length;
+    var dlCount = rows.reduce(function(sum, r){ return sum + Math.max(r.downloads, r.apiUses || 0); }, 0);
+    usoStats.innerHTML =
+      '<div class="uso-stat"><b>' + rows.length + '</b><span>chaves geradas</span></div>' +
+      '<div class="uso-stat"><b>' + usedCount + '</b><span>chaves usadas</span></div>' +
+      '<div class="uso-stat"><b>' + (rows.length - usedCount) + '</b><span>ainda não usadas</span></div>' +
+      '<div class="uso-stat"><b>' + dlCount + '</b><span>usos registrados</span></div>';
+
+    var q = usoSearch.value.trim().toUpperCase();
+    var showRemovedBtn = document.getElementById("uso-show-removed");
+    var removedCount = rows.filter(function(r){ return r.removed; }).length;
+    showRemovedBtn.hidden = removedCount === 0;
+    showRemovedBtn.textContent = usoShowRemoved
+      ? "Ocultar removidas (" + removedCount + ")"
+      : "Mostrar removidas (" + removedCount + ")";
+    var visible = rows.filter(function(r){
+      if (r.removed && !usoShowRemoved) return false;
+      if (usoFilter === "used" && !r.used) return false;
+      if (usoFilter === "free" && r.used) return false;
+      if (["TIPO1", "DOIS", "ZAP", "MAPA"].indexOf(usoFilter) !== -1 && r.prefix !== usoFilter) return false;
+      if (q && r.key.toUpperCase().indexOf(q) === -1 &&
+          r.names.join(" ").toUpperCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    if (!visible.length){
+      usoList.innerHTML = '<div class="uso-empty">Nenhuma chave encontrada com esse filtro.</div>';
+      return;
+    }
+    var appLabel = { TIPO1: "Tipo 1", DOIS: "Tipo 2", ZAP: "Só Zap Livre", MAPA: "Só Mapa de Paradas" };
+    var appClass = { TIPO1: "adm", DOIS: "adm", ZAP: "zap", MAPA: "mapa" };
+    usoList.innerHTML = visible.map(function(r){
+      return '<div class="uso-row">' +
+        '<div class="ar-key"><small>Chave</small><code>' + esc(r.key) + '</code><br>' +
+          '<span class="ar-app ' + appClass[r.prefix] + '">' + appLabel[r.prefix] + '</span></div>' +
+        '<div><small>Status</small><span class="pill ' + (r.used ? "used" : "free") + '">' +
+          (r.used ? "Usada" : "Não usada") + '</span></div>' +
+        '<div><small>Quem usou</small><span class="ar-who">' +
+          (r.names.length ? esc(r.names.join(", ")) : (r.used ? "Site/app" : "—")) + '</span></div>' +
+        '<div><small>Último uso</small><span class="ar-when">' +
+          (r.used ? fmtWhen(r.lastAt) : "—") + '</span></div>' +
+        '<div><small>Usos</small><span class="ar-dl">' + Math.max(r.downloads, r.apiUses || 0) + '</span></div>' +
+        '<div class="ar-actions">' +
+          '<button type="button" class="ar-copy" data-copy="' + esc(r.key) + '">Copiar</button>' +
+          (r.removed
+            ? '<button type="button" class="ar-remove" data-restore="' + esc(r.key) + '">Restaurar</button>'
+            : '<button type="button" class="ar-remove" data-remove="' + esc(r.key) + '"' +
+              (r.current ? ' disabled title="Sua chave atual"' : '') + '>Remover</button>') +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+  usoList.addEventListener("click", function(ev){
+    var removeBtn = ev.target.closest ? ev.target.closest("[data-remove]") : null;
+    if (removeBtn){
+      var removeKey = removeBtn.getAttribute("data-remove");
+      if (!window.confirm("Remover esta chave?\n\n" + removeKey +
+          "\n\nEla será desativada no servidor e para de funcionar no site e nos apps.")) return;
+      removeBtn.disabled = true;
+      removeBtn.textContent = "Removendo…";
+      fetch(API_BASE_URL.replace(/\/$/, "") + "/v1/admin/keys/deactivate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json",
+                   "Authorization": "Bearer " + currentKey },
+        body: JSON.stringify({ key: removeKey })
+      }).then(function(res){
+        if (!res.ok) throw new Error("http " + res.status);
+        var removed = getRemoved();
+        if (removed.indexOf(keyId(removeKey)) === -1) removed.push(keyId(removeKey));
+        setRemoved(removed);
+        renderUso();
+      }).catch(function(){
+        removeBtn.disabled = false;
+        removeBtn.textContent = "Remover";
+        window.alert("Não consegui desativar no servidor agora. Tenta de novo com internet.");
+      });
+      return;
+    }
+    var restoreBtn = ev.target.closest ? ev.target.closest("[data-restore]") : null;
+    if (restoreBtn){
+      var restoreId = keyId(restoreBtn.getAttribute("data-restore"));
+      setRemoved(getRemoved().filter(function(id){ return id !== restoreId; }));
+      renderUso();
+      return;
+    }
+    var btn = ev.target.closest ? ev.target.closest("[data-copy]") : null;
+    if (!btn) return;
+    var key = btn.getAttribute("data-copy");
+    function done(){
+      btn.textContent = "Copiada!";
+      setTimeout(function(){ btn.textContent = "Copiar"; }, 1600);
+    }
+    if (window.navigator.clipboard && window.navigator.clipboard.writeText){
+      window.navigator.clipboard.writeText(key).then(done).catch(function(){});
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = key;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById("uso-filters").addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("[data-filter]") : null;
+    if (!btn) return;
+    usoFilter = btn.getAttribute("data-filter");
+    var all = this.querySelectorAll("[data-filter]");
+    all.forEach(function(b){ b.classList.toggle("on", b === btn); });
+    renderUso();
+  });
+  usoSearch.addEventListener("input", renderUso);
+  var clearBtn = document.getElementById("uso-clear");
+  var clearArmed = false;
+  clearBtn.addEventListener("click", function(){
+    if (!clearArmed){
+      clearArmed = true;
+      clearBtn.textContent = "Tem certeza? Toque de novo para apagar o registro deste aparelho";
+      setTimeout(function(){
+        clearArmed = false;
+        clearBtn.textContent = "Limpar registro de uso deste aparelho";
+      }, 4000);
+      return;
+    }
+    clearArmed = false;
+    clearBtn.textContent = "Limpar registro de uso deste aparelho";
+    try { window.localStorage.removeItem(STORE_USAGE); } catch (e) {}
+    renderUso();
+  });
+  document.getElementById("uso-show-removed").addEventListener("click", function(){
+    usoShowRemoved = !usoShowRemoved;
+    renderUso();
+  });
+  usoOpenBtn.addEventListener("click", function(){
+    fetchUsoApi();
+    usoSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* ----- liberar / restaurar ----- */
+  try {
+    var savedName = window.localStorage.getItem(STORE_NAME);
+    if (savedName) nameInput.value = savedName;
+    var saved = window.localStorage.getItem(STORE_KEY);
+    if (saved) validateKey(saved).then(function(found){
+      if (found){
+        currentKey = normalize(saved);
+        input.value = currentKey;
+        decryptDownloads(currentKey, found.scope, found.hash).then(function(urls){
+          apply(found.scope, urls, found.hash);
+          if (found.scope === "both" && USO_BLOBS[found.hash]) openUso(currentKey, found.hash);
+          showMsg(true, successText(found.scope) + " (chave guardada neste aparelho)");
+        });
+      }
+    });
+  } catch (e) { /* sem armazenamento: a chave vale só nesta visita */ }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!nameInput.value.trim()){
+      showMsg(false, "Digite seu nome primeiro — é assim que o Carlos sabe quem está usando a chave.");
+      nameInput.focus();
+      return;
+    }
+    if (!normalize(input.value)){
+      showMsg(false, "Digite sua chave de acesso para liberar o download.");
+      input.focus();
+      return;
+    }
+    validateKey(input.value).then(function(found){
+      if (!found){
+        currentKey = "";
+        apply(null);
+        try { window.localStorage.removeItem(STORE_KEY); } catch (e) {}
+        showMsg(false, "Essa chave não foi reconhecida. Confira se digitou certinho ou peça uma nova com o Carlos.");
+        input.focus();
+        return;
+      }
+      currentKey = normalize(input.value);
+      input.value = currentKey;
+      try {
+        window.localStorage.setItem(STORE_KEY, currentKey);
+        window.localStorage.setItem(STORE_NAME, nameInput.value.trim());
+      } catch (e) {}
+      recordUse("unlock", found.scope);
+      decryptDownloads(currentKey, found.scope, found.hash).then(function(urls){
+        apply(found.scope, urls, found.hash);
+        if (found.scope === "both" && USO_BLOBS[found.hash]) openUso(currentKey, found.hash);
+        showMsg(true, successText(found.scope));
+      });
+    });
+  });
+
+  // Download conta no registro; botão bloqueado volta ao campo da chave
+  ["zap", "mapa"].forEach(function(app){
+    document.getElementById("dl-" + app).addEventListener("click", function(ev){
+      if (this.classList.contains("locked")){
+        ev.preventDefault();
+        document.querySelector(".keybox").scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(function(){ input.focus({ preventScroll: true }); }, 450);
+      } else {
+        recordUse("download", app);
+        if (usoKeys) renderUso();
+      }
+    });
+  });
+
+  // Prévia do Zap Livre: alterna Mercado Livre / Magalog
+  var screen = document.getElementById("zap-screen");
+  var zsMsg = document.getElementById("zs-msg");
+  var btnML = document.getElementById("mode-ml");
+  var btnMG = document.getElementById("mode-mg");
+  function setMode(magalog){
+    screen.classList.toggle("magalog", magalog);
+    btnML.className = magalog ? "" : "on-ml";
+    btnMG.className = magalog ? "on-mg" : "";
+    zsMsg.textContent = magalog
+      ? "Olá! Sou o entregador da Magalog e estou chegando com a sua encomenda. Pode me aguardar, por favor?"
+      : "Olá! Sou o entregador do Mercado Livre e estou a caminho com a sua encomenda. Pode me aguardar, por favor?";
+  }
+  btnML.addEventListener("click", function(){ setMode(false); });
+  btnMG.addEventListener("click", function(){ setMode(true); });
+
+  // Prévia do Mapa: tocar no pino mostra o status
+  var pins = document.querySelectorAll(".pin");
+  var stText = document.getElementById("map-status-text");
+  var stSub = document.getElementById("map-status-sub");
+  var stDot = document.getElementById("map-dot");
+  pins.forEach(function(pin){
+    pin.addEventListener("click", function(){
+      pins.forEach(function(p){ p.classList.remove("sel"); });
+      pin.classList.add("sel");
+      stText.textContent = pin.getAttribute("data-status");
+      stSub.textContent = pin.getAttribute("data-sub");
+      stDot.style.background = pin.getAttribute("data-color");
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -321,11 +321,11 @@
     <div class="hero-apps">
       <a class="hero-chip" href="#zap-livre">
         <span class="app-icon zap"><img src="assets/zap-livre-icon.png" alt="Ícone do Zap Livre"></span>
-        <span>Zap Livre<small>v2.7 · 6,5 MB</small></span>
+        <span>Zap Livre<small>v2.9 · 6,5 MB</small></span>
       </a>
       <a class="hero-chip" href="#mapa-paradas">
         <span class="app-icon mapa"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8" fill="#fff" stroke="none"/></svg></span>
-        <span>Mapa de Paradas<small>v0.24 · 2,3 MB</small></span>
+        <span>Mapa de Paradas<small>v0.28 · 2,3 MB</small></span>
       </a>     <a class="hero-chip" href="motorista-terceirizado.html">       <span class="app-icon" style="background:linear-gradient(145deg,#f5b800,#d97706)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h13v8H1z"/><path d="M14 11h4l3 3v2h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>       <span>Motorista Terceirizado<small>Download grátis</small></span>     </a>
     </div>
 
@@ -402,7 +402,7 @@
           <span class="app-icon zap"><img src="assets/zap-livre-icon.png" alt="Ícone do Zap Livre"></span>
           <div>
             <h2>Zap Livre</h2>
-            <div class="meta"><span class="hot">v2.7</span><span>Android</span><span>6,5 MB</span></div>
+            <div class="meta"><span class="hot">v2.9</span><span>Android</span><span>6,5 MB</span></div>
           </div>
         </div>
         <p>Discador de verdade com mensagem de entrega pronta. Liga pro cliente, manda o WhatsApp e segue a rota — sem ficar copiando número de um app pro outro.</p>
@@ -464,7 +464,7 @@
           <span class="app-icon mapa"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8" fill="#fff" stroke="none"/></svg></span>
           <div>
             <h2>Mapa de Paradas</h2>
-            <div class="meta"><span class="hot blue">v0.24</span><span>Android</span><span>Android Auto</span><span>2,3 MB</span></div>
+            <div class="meta"><span class="hot blue">v0.28</span><span>Android</span><span>Android Auto</span><span>2,3 MB</span></div>
           </div>
         </div>
         <p>Importe o PDF do romaneio e veja a rota inteira no mapa, estilo Circuit: cada parada numerada, com a cor mostrando como ela está.</p>
@@ -584,8 +584,8 @@
   var API_BASE_URL = "https://apps-carlos-api.150carlos1.workers.dev";
   var API_TIMEOUT_MS = 4000;
   var DIRECT_DOWNLOADS = {
-    zap: "downloads/ZapLivre-v2.7.apk",
-    mapa: "downloads/MapaParadas-v0.24.apk"
+    zap: "downloads/ZapLivre-v2.9.apk",
+    mapa: "downloads/MapaParadas-v0.28.apk"
   };
   // Links de download cifrados: cada um só abre com chave válida.
   var DL_BLOBS = {"zap": {"efeda27b973aff8586ac83c8035c7ac2d43db35e957e5dd446b95bb17f1a4b4c": "zZHH2oVD6hDowTDTG0cM4YGfn9Zo6INeWreb/SUOz7AHMPzCyM8GjUyU", "2e8874838476e9acf485e54ca2394f316f33acc28639c65ed4b6d9b497592ea4": "3WdnejcUNDCOmxQAyWlwHdLENRFcDTNK6RgSIhT9l5MYz58DU0TsFJUH", "df70742729e5b1c2effc07dfb2fa3f648bdaf70d3d7e29b02b8f3fb1fa88f343": "quq9axsrytpaW+bWhMhte8ZvL6nVsIryxYv4kKkZMejwNbKQzvhvvOw2"}, "mapa": {"efeda27b973aff8586ac83c8035c7ac2d43db35e957e5dd446b95bb17f1a4b4c": "zZHH2oVD6hDowTDTG0cM4YGfn9Zo6INeWqCb/Qg32LADeeuDy44Ywg7NygKS1A==", "2e8874838476e9acf485e54ca2394f316f33acc28639c65ed4b6d9b497592ea4": "3WdnejcUNDCOmxQAyWlwHdLENRFcDTNK6Q8SIjnEgJMchohCUAXyW9deAQP7RA==", "df70742729e5b1c2effc07dfb2fa3f648bdaf70d3d7e29b02b8f3fb1fa88f343": "quq9axsrytpaW+bWhMhte8ZvL6nVsIryxZz4kIQgJuj0fKXRzblx865vDQA9Gg=="}};
@@ -604,7 +604,7 @@
   var STORE_REMOVED = "apps-do-carlos-removidas";
   var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg>';
   var DL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M4 20h16"/></svg>';
-  var LABELS = { zap: "Baixar Zap Livre v2.7", mapa: "Baixar Mapa de Paradas v0.24" };
+  var LABELS = { zap: "Baixar Zap Livre v2.9", mapa: "Baixar Mapa de Paradas v0.28" };
   var APP_NAMES = { zap: "Zap Livre", mapa: "Mapa de Paradas" };
 
   var form = document.getElementById("key-form");

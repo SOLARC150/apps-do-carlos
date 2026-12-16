@@ -100,7 +100,7 @@ html[data-tema="escuro"] .upd-btn-depois{background:#334155;color:#f1f5f9}
   <section class="screen active" id="login">
     <div class="card" style="text-align:center;padding:26px 18px"><div style="font-size:54px">🚚</div>
     <h2>Entrar</h2><p class="muted">Veja suas rotas, quanto tem para receber, PNRs e romaneios abertos.</p></div>
-    <label class="label">CPF, e-mail ou usuário</label><input id="username" autocomplete="username" autocapitalize="none" placeholder="CPF com ou sem pontos, e-mail ou usuário">
+    <label class="label">CPF ou e-mail</label><input id="username" autocomplete="username" autocapitalize="none" placeholder="CPF com ou sem pontos, ou e-mail">
     <label class="label">Senha</label><input id="password" type="password" autocomplete="current-password">
     <p class="erro" id="login-erro"></p>
     <button class="btn" id="login-btn" onclick="login()">Entrar</button>
@@ -140,7 +140,6 @@ html[data-tema="escuro"] .upd-btn-depois{background:#334155;color:#f1f5f9}
     <label class="label">E-mail</label><input id="pf-email" type="email" autocomplete="email">
     <label class="label">CPF (login)</label><input id="pf-cpf" inputmode="numeric" placeholder="123.456.789-00 ou só os números" oninput="mascaraCpf(this)">
     <label class="label">Chave Pix</label><input id="pf-pix" placeholder="CPF, telefone, e-mail ou chave aleatória">
-    <label class="label">Login (usuário)</label><input id="pf-username" autocomplete="username">
     <label class="label">Nova senha (deixe vazio para manter)</label><input id="pf-senha" type="password" autocomplete="new-password">
     <p class="erro" id="perfil-msg"></p>
     
@@ -317,14 +316,14 @@ async function sair(){
   logout();
 }
 function ajudaLogin(html){ const a=document.getElementById('login-ajuda'); a.innerHTML=html; a.classList.remove('hidden'); a.scrollIntoView({behavior:'smooth',block:'nearest'}); }
-function pedidoSenha(){ const u=document.getElementById('username').value.trim(); return 'Olá, esqueci minha senha do App dos Motoristas.'+(u?' Meu usuário é '+u+'.':'')+' Pode gerar um código de ativação pra mim?'; }
+function pedidoSenha(){ const u=document.getElementById('username').value.trim(); return 'Olá, esqueci minha senha do App dos Motoristas.'+(u?' Meu login é '+u+'.':'')+' Pode gerar um código de ativação pra mim?'; }
 async function copiarPedido(){
   const txt=pedidoSenha();
   try{ await navigator.clipboard.writeText(txt); ajudaLogin('✅ Pedido copiado! Cole no WhatsApp da operação:<br><br><b>'+esc(txt)+'</b>'); }
   catch(e){ ajudaLogin('Envie esta mensagem para a operação no WhatsApp:<br><br><b>'+esc(txt)+'</b>'); }
 }
 function esqueciSenha(){
-  ajudaLogin('<b>Esqueceu a senha?</b><br>1) Peça um <b>código de ativação</b> para a operação (Admin).<br>2) Entre com seu usuário e o código no lugar da senha.<br>3) O app vai pedir para você criar uma senha nova.<br><br><button type="button" class="btn btn2" style="padding:12px" onclick="falarOperacao(\'Esqueci minha senha / código de ativação\')">✉️ Pedir código pelo formulário</button>');
+  ajudaLogin('<b>Esqueceu a senha?</b><br>1) Peça um <b>código de ativação</b> para a operação (Admin).<br>2) Entre com seu e-mail ou CPF e o código no lugar da senha.<br>3) O app vai pedir para você criar uma senha nova.<br><br><button type="button" class="btn btn2" style="padding:12px" onclick="falarOperacao(\'Esqueci minha senha / código de ativação\')">✉️ Pedir código pelo formulário</button>');
 }
 const EMAIL_OPERACAO='150carlos1@gmail.com';
 function falarOperacao(assunto){
@@ -371,7 +370,7 @@ function mascaraCpf(el){const d=el.value.replace(/\D/g,'').slice(0,11);el.value=
 async function login(){
   const erro=document.getElementById('login-erro'), btn=document.getElementById('login-btn');
   let usuario=document.getElementById('username').value.trim(); const senha=document.getElementById('password').value; const dig=usuario.replace(/\D/g,''); if(dig.length===11&&/^[\d.\-\s]+$/.test(usuario)) usuario=dig;
-  if(!usuario||!senha){ erro.textContent='Preencha CPF, e-mail ou usuário e a senha.'; return; }
+  if(!usuario||!senha){ erro.textContent='Preencha CPF ou e-mail e a senha.'; return; }
   erro.textContent=''; btn.disabled=true; btn.textContent='Entrando…';
   try{
     const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),20000);
@@ -520,7 +519,7 @@ function openPnr(i){
 async function abrirPerfil(){
   const p = await api('/api/perfil');
   for (const [id,v] of [['pf-nome',p.nome],['pf-sobrenome',p.sobrenome],['pf-telefone',p.telefone],
-                        ['pf-email',p.email],['pf-pix',p.pix],['pf-username',p.username]])
+                        ['pf-email',p.email],['pf-pix',p.pix]])
     document.getElementById(id).value = v || '';
   document.getElementById('pf-cpf').value=''; document.getElementById('pf-cpf').placeholder=p.cpfCadastrado?'CPF já cadastrado — preencha só para trocar':'Preencha para logar pelo CPF';
   document.getElementById('pf-senha').value='';
@@ -533,7 +532,6 @@ async function salvarPerfil(){
     telefone:document.getElementById('pf-telefone').value,
     email:document.getElementById('pf-email').value,
     pix:document.getElementById('pf-pix').value, cpf:document.getElementById('pf-cpf').value || undefined,
-    username:document.getElementById('pf-username').value,
     novaSenha:document.getElementById('pf-senha').value || undefined };
   const r = await fetch(API_BASE+'/api/perfil',{method:'PUT',
     headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
@@ -570,7 +568,7 @@ async function abrirAdmin(){
     </div>
     <p class="muted">Quinzena: ${quinzenaLabel(quinzenaSel)}</p><h3>Motoristas e valores</h3>
     ${a.motoristas.map(m=>`<div class="card"><div class="row"><h3>${esc(m.nome)}</h3><b>${brl(m.aReceber)}</b></div>
-      <p class="muted">${esc(m.username)} • ${m.rotas} rotas • ${m.nfs} NFs${m.busca?' • busca '+brl(m.busca):''} • Pix: ${esc(m.pix||'não cadastrado')}${m.mustChangePassword?' • ⚠️ aguardando ativação/troca de senha':''}<br>Login: usuário ${esc(m.username)} • e-mail ${esc(m.email||'não cadastrado')} • CPF ${m.cpfCadastrado?'cadastrado ✓':'não cadastrado'}</p><button class="btn secondary" onclick="gerarCodigo('${esc(m.username)}','${esc(m.nome)}')">🔑 Gerar código de ativação</button> <button class="btn secondary" onclick='editarConta(${JSON.stringify(m).replace(/'/g,"&#39;")})'>✏️ Editar conta</button></div>`).join('')}
+      <p class="muted">${m.rotas} rotas • ${m.nfs} NFs${m.busca?' • busca '+brl(m.busca):''} • Pix: ${esc(m.pix||'não cadastrado')}${m.mustChangePassword?' • ⚠️ aguardando ativação/troca de senha':''}<br>Login: e-mail ${esc(m.email||'não cadastrado')} • CPF ${m.cpfCadastrado?'cadastrado ✓':'não cadastrado'}</p><button class="btn secondary" onclick="gerarCodigo('${esc(m.username)}','${esc(m.nome)}')">🔑 Gerar código de ativação</button> <button class="btn secondary" onclick='editarConta(${JSON.stringify(m).replace(/'/g,"&#39;")})'>✏️ Editar conta</button></div>`).join('')}
     <h3>Rotas recentes</h3>
     ${a.rotas.map(r=>`<div class="card"><div class="row"><h3>Rota ${esc(r.id)}</h3><span class="pill ${pillStatus(r.status)}">${esc(r.status)}</span></div>
       <p class="muted">${esc(r.motorista)} • ${esc(r.data)} • ${r.pacotes} pacotes • ${r.nfs} NFs • ${r.entregues} entregues • ${r.emRota} em rota • ${r.insucessos} insucesso(s)</p>
@@ -591,7 +589,7 @@ async function gerarCodigo(username,nome){
 let contaEditando=null;
 function editarConta(m){
   contaEditando=m;
-  document.getElementById('ec-quem').textContent='Conta de '+m.nome+' (usuário '+m.username+')';
+  document.getElementById('ec-quem').textContent='Conta de '+m.nome;
   const set=(id,v)=>document.getElementById(id).value=v??'';
   set('ec-nome',m.primeiroNome||m.nome);set('ec-sobrenome',m.sobrenome);set('ec-telefone',m.telefone||m.whatsapp);
   set('ec-email',m.email);set('ec-cpf','');document.getElementById('ec-cpf').placeholder=m.cpfCadastrado?'CPF já cadastrado — preencha só para trocar':'123.456.789-00 ou só os números';
@@ -621,7 +619,7 @@ async function cadastrarLoginDados(username,nome){
   const r=await fetch(API_BASE+'/api/admin/login-dados',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({username,email:email.trim()||undefined,cpf:cpf.trim()||undefined})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok) return alert(d.error||'Não consegui cadastrar.');
-  alert('Login de '+d.nome+' atualizado: e-mail '+(d.email||'—')+', CPF '+(d.cpfCadastrado?'cadastrado ✓':'não cadastrado')+'. Ele já pode entrar com CPF (com ou sem pontos), e-mail ou usuário.');
+  alert('Login de '+d.nome+' atualizado: e-mail '+(d.email||'—')+', CPF '+(d.cpfCadastrado?'cadastrado ✓':'não cadastrado')+'. Ele já pode entrar com CPF (com ou sem pontos) ou e-mail.');
   abrirAdmin();
 }
 /* ===== Atualização do app (v1.13) =====
@@ -642,7 +640,7 @@ async function cadastrarLoginDados(username,nome){
    dia civil local, com "Atualizar" e "Mais tarde". Depois de 3 dias vira
    obrigatório: sem "Mais tarde", sem fechar, só "Atualizar", e reaparece
    a cada abertura até atualizar. */
-const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.13) — manter igual ao AndroidManifest
+const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.16) — manter igual ao AndroidManifest
 const UPD_PRAZO_MS = 3 * 24 * 60 * 60 * 1000;
 
 /*UPD-LOGIC-START*/

@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>App dos Motoristas</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon.png">
@@ -287,7 +288,7 @@ function definirQuinzena(v){
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function api(path){
-  const r = await fetch(API_BASE+path,{headers:{Authorization:'Bearer '+token}});
+  const r = await fetch(API_BASE+path,{cache:'no-store',headers:{Authorization:'Bearer '+token}});
   if(r.status===401){ logout(); throw new Error('sessao'); }
   return r.json();
 }
@@ -406,12 +407,54 @@ async function redefinirSenha(){
 async function carregar(){
   const [dashboard,rotas,pnrs,romaneios,notificacoes,buscas] = await Promise.all([
     api('/api/dashboard'),api('/api/rotas'),api('/api/pnrs'),api('/api/romaneios'),api('/api/notificacoes'),api('/api/buscas')]);
-  D = {dashboard,rotas,pnrs,romaneios,notificacoes,buscas};
+  const novo = {dashboard,rotas,pnrs,romaneios,notificacoes,buscas};
+  const mudou = JSON.stringify(novo) !== JSON.stringify(D);
+  D = novo;
   registrarQuinzenas();
   document.getElementById('badge-user').textContent = dashboard.nome+' • Quinzena '+quinzenaLabel(quinzenaAtual());
   document.getElementById('bell-count').textContent = dashboard.notificacoesNaoLidas;
-  render();
+  if(mudou) render();
+  return mudou;
 }
+/* Atualização automática dos dados (pedido 16/12/2026: "o site não tá
+   atualizando sozinho" — antes carregar() só rodava ao entrar/abrir).
+   A cada 30s e ao voltar para a tela/internet, busca os dados de novo sem
+   recarregar a página: mantém a tela atual e a rolagem, não mexe em
+   formulário sendo preenchido e só redesenha se algo mudou. */
+let autoAtualizando=false, autoUltima=0, detalheAtual=null;
+async function atualizarDadosSozinho(){
+  if(!token || !D.dashboard || autoAtualizando || document.visibilityState!=='visible') return;
+  if(Date.now()-autoUltima < 10000) return;
+  const ativa=document.querySelector('.screen.active');
+  const tela=ativa?ativa.id:'';
+  if(['login','redefinir','perfil','editar-conta','contato'].includes(tela)) return;
+  const foco=document.activeElement;
+  if(foco && ['INPUT','TEXTAREA'].includes(foco.tagName)) return;
+  autoAtualizando=true; autoUltima=Date.now();
+  const rolagem=ativa?ativa.scrollTop:0;
+  try{
+    const mudou=await carregar();
+    if(mudou && token){
+      if(tela==='admin' && papel==='admin') await abrirAdmin();
+      else if(tela==='rota-detalhe' && detalheAtual){
+        const i=(window._rotasF||[]).findIndex(r=>String(r.id)===String(detalheAtual));
+        if(i>=0) openRoute(i); else go('rotas','Minhas rotas');
+      }else if(tela==='pnr-detalhe' && detalheAtual){
+        const i=(window._pnrsF||[]).findIndex(p=>String(p.nf)===String(detalheAtual));
+        if(i>=0) openPnr(i); else go('pnrs','PNRs');
+      }
+      const atual=document.querySelector('.screen.active');
+      if(atual && atual.id===tela) atual.scrollTop=rolagem;
+    }
+  }catch(e){ /* sem internet: tenta de novo no próximo ciclo */ }
+  finally{ autoAtualizando=false; }
+}
+setInterval(atualizarDadosSozinho,30000);
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible') atualizarDadosSozinho();
+});
+window.addEventListener('focus',atualizarDadosSozinho);
+window.addEventListener('online',()=>{ autoUltima=0; atualizarDadosSozinho(); });
 const pillStatus = s => ({'Em andamento':'amber','Concluída':'green'}[s]||'gray');
 const pnrLabel = s => ({em_aberto:'Em aberto',resolvida:'Resolvida',descontar:'Descontar'}[s]||s);
 const pnrPill = s => ({em_aberto:'amber',resolvida:'green',descontar:'red'}[s]||'gray');
@@ -476,6 +519,7 @@ function render(){
 }
 function openRoute(i){
   const r=(window._rotasF||D.rotas)[i], pct=Math.round(r.entregues/r.pacotes*100);
+  detalheAtual=r.id;
   document.getElementById('rota-body').innerHTML = `
     <button class="back" onclick="go('rotas','Minhas rotas')">‹ Voltar para rotas</button>
     <div class="row"><h2>Rota ${esc(r.id)}</h2><span class="pill ${pillStatus(r.status)}">${esc(r.status)}</span></div>
@@ -500,6 +544,7 @@ async function baixarPdf(id){
 }
 function openPnr(i){
   const p=(window._pnrsF||D.pnrs)[i];
+  detalheAtual=p.nf;
   document.getElementById('pnr-body').innerHTML = `
     <button class="back" onclick="go('pnrs','PNRs')">‹ Voltar para PNRs</button>
     <div class="row"><h2>PNR • NF ${esc(p.nf)}</h2><span class="pill ${pnrPill(p.status)}">${pnrLabel(p.status)}</span></div>
@@ -814,4 +859,22 @@ checarAtualizacao(true);
 // web: sem service worker (evita versão velha em cache)
 document.getElementById('admin-btn').classList.toggle('hidden',papel!=='admin');
 if(token) carregar().then(()=>go('inicio','Olá, '+D.dashboard.nome)).catch(()=>mostrarRedefinir());
-</script></body></html>
+</script>
+<script>
+const WEB_VERSAO = '32006cf28ae7189b';
+async function conferirVersaoWeb(){
+  try{
+    if(document.visibilityState !== 'visible') return;
+    const foco = document.activeElement;
+    if(foco && ['INPUT','TEXTAREA'].includes(foco.tagName)) return;
+    const r = await fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) return;
+    const m = (await r.text()).match(/WEB_VERSAO = '([0-9a-f]+)'/);
+    if(m && m[1] !== WEB_VERSAO) location.reload();
+  }catch(e){}
+}
+setInterval(conferirVersaoWeb, 60000);
+document.addEventListener('visibilitychange', conferirVersaoWeb);
+window.addEventListener('focus', conferirVersaoWeb);
+</script>
+</body></html>

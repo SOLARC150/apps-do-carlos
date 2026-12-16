@@ -1,0 +1,819 @@
+<!-- Gerado por motoristas-app/web/gerar-web.py a partir de android/assets/index.html. Não editar à mão. -->
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App dos Motoristas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="description" content="App dos Motoristas — acesse com o mesmo login do aplicativo.">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f172a}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(900px 500px at 20% 0%,#1d4ed8 0,transparent 55%),radial-gradient(800px 500px at 90% 100%,#f97316 0,transparent 50%),#0f172a}
+.phone{width:min(520px,100%);height:min(880px,94vh);background:#f8fafc;border-radius:36px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);display:flex;flex-direction:column;border:10px solid #111827}
+.top{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;padding:22px 20px 18px}
+.top small{opacity:.85}.top h1{margin:4px 0 0;font-size:24px}.badges{display:flex;flex-wrap:nowrap;gap:6px;margin-top:10px}.badge{display:inline-block;background:rgba(255,255,255,.18);padding:5px 8px;border-radius:999px;font-size:min(11px,2.9vw);white-space:nowrap}
+.screen{display:none;flex:1;overflow:auto;padding:18px 18px 92px}.screen.active{display:block}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.num{font-size:28px;font-weight:800}.muted{color:#64748b;font-size:13px}.label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.pill{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.green{background:#dcfce7;color:#166534}.amber{background:#fef3c7;color:#92400e}.red{background:#fee2e2;color:#991b1b}.blue{background:#dbeafe;color:#1e40af}.gray{background:#e2e8f0;color:#334155}
+.btn{width:100%;border:0;border-radius:16px;padding:15px;background:#f97316;color:#fff;font-weight:800;font-size:16px;cursor:pointer}.btn2{background:#1d4ed8}
+select{flex:1;padding:12px;border:1px solid #cbd5e1;border-radius:14px;font-size:15px;font-weight:700;background:#fff;color:#0f172a}
+.qbar{display:flex;align-items:center;gap:10px;padding:12px 18px 0}
+html[data-tema="escuro"] select{background:#0f172a;color:#f1f5f9;border-color:#475569}
+input{width:100%;padding:15px;border:1px solid #cbd5e1;border-radius:16px;margin:8px 0 14px;font-size:16px;background:#fff}
+textarea{width:100%;padding:15px;border:1px solid #cbd5e1;border-radius:16px;margin:8px 0 14px;font-size:16px;background:#fff;font-family:inherit;resize:vertical}
+.contato-sel{width:100%;margin:8px 0 14px}
+html[data-tema="escuro"] textarea{background:#0f172a;color:#f1f5f9;border-color:#475569}
+.nav{position:relative;margin-top:-76px;height:76px;background:rgba(255,255,255,.96);border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 12px}
+.nav button{border:0;background:transparent;font-size:11px;color:#64748b;font-weight:700;cursor:pointer;border-radius:14px}.nav button span{display:block;font-size:20px;margin-bottom:2px}.nav button.on{color:#1d4ed8;background:#eff6ff}
+.hidden{display:none!important}.progress{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:#22c55e}
+h2{margin:2px 0 14px;font-size:22px}h3{margin:0 0 6px;font-size:16px}.money{font-size:34px;font-weight:900;color:#166534}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:16px;padding:12px;font-size:13px;margin-bottom:14px}
+.clickable{cursor:pointer}.chev{color:#94a3b8;font-size:22px;font-weight:800}
+.toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.iconbtn{border:0;background:rgba(255,255,255,.18);color:#fff;width:42px;height:42px;border-radius:14px;font-size:20px;cursor:pointer;position:relative}
+.iconbtn em{position:absolute;top:-5px;right:-5px;background:#f97316;color:#fff;font-style:normal;font-size:11px;font-weight:800;border-radius:999px;padding:2px 6px}
+.btn-sair{background:#dc2626!important;margin-top:12px}.iconbtn.sair{width:auto;padding:0 12px;font-size:14px;font-weight:800}
+.back{border:0;background:#e2e8f0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;margin-bottom:14px}
+.stat{text-align:center}.stat .num{font-size:30px}.erro{color:#dc2626;font-weight:700;min-height:20px}
+
+/* Acessibilidade: tema claro / noturno / sistema */
+.tema-box{display:flex;gap:8px;margin:8px 0 14px}
+.tema-box button{flex:1;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:14px;padding:12px 4px;font-weight:800;font-size:14px;cursor:pointer}
+.tema-box button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+html[data-tema="escuro"] body{background:#020617;color:#e2e8f0}
+html[data-tema="escuro"] .phone{background:#0f172a;color:#e2e8f0;border-color:#000}
+html[data-tema="escuro"] .card{background:#1e293b;border-color:#334155;box-shadow:none;color:#e2e8f0}
+html[data-tema="escuro"] .muted{color:#94a3b8}
+html[data-tema="escuro"] .label{color:#94a3b8}
+html[data-tema="escuro"] input{background:#0f172a;color:#f1f5f9;border-color:#475569}
+html[data-tema="escuro"] .nav{background:rgba(15,23,42,.97);border-top-color:#334155}
+html[data-tema="escuro"] .nav button{color:#94a3b8}
+html[data-tema="escuro"] .nav button.on{color:#93c5fd;background:#1e3a5f}
+html[data-tema="escuro"] .back{background:#334155;color:#e2e8f0}
+html[data-tema="escuro"] .note{background:#292018;border-color:#7c4a12;color:#fdba74}
+html[data-tema="escuro"] .progress{background:#334155}
+html[data-tema="escuro"] .tema-box button{background:#0f172a;color:#cbd5e1;border-color:#475569}
+html[data-tema="escuro"] .tema-box button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+html[data-tema="escuro"] hr{border-color:#334155}
+html[data-tema="escuro"] .money{color:#4ade80}
+@media(max-width:520px){.wrap{padding:0}.phone{height:100vh;border:0;border-radius:0}}
+/* Pop-up de atualização (modal próprio, não depende do confirm() do WebView) */
+.upd-overlay{position:fixed;inset:0;background:rgba(2,6,23,.72);display:flex;align-items:center;justify-content:center;padding:22px;z-index:9999}
+.upd-box{background:#fff;color:#0f172a;border-radius:22px;padding:24px 20px;width:min(400px,100%);box-shadow:0 24px 60px rgba(0,0,0,.5);text-align:center}
+html[data-tema="escuro"] .upd-box{background:#1e293b;color:#f1f5f9}
+.upd-box h2{margin:8px 0 6px}.upd-box p{margin:6px 0}
+.upd-prazo{font-weight:800;color:#b45309}
+html[data-tema="escuro"] .upd-prazo{color:#fbbf24}
+.upd-status{min-height:20px;font-size:13px;color:#64748b}
+#login{overflow:hidden;padding:14px 18px 14px}
+#login .card{padding:14px 18px!important;margin-bottom:10px}
+#login .card>div{font-size:36px!important;line-height:1.1}
+#login h2{margin:2px 0 4px}
+#login input{padding:12px 14px;margin:6px 0 10px}
+#login .erro{min-height:0;margin:0 0 6px}
+#login .erro:not(:empty){min-height:20px}
+#login .btn{padding:13px}
+#login .tema-box{margin:6px 0 10px}
+#login .tema-box button{padding:10px 4px}
+.upd-btn-depois{margin-top:10px;background:#e2e8f0;color:#0f172a}
+html[data-tema="escuro"] .upd-btn-depois{background:#334155;color:#f1f5f9}
+</style></head><body>
+<div class="wrap"><div class="phone">
+  <div class="top hidden" id="top"><div class="toprow">
+    <div><small>App dos Motoristas</small><h1 id="title">Motoristas</h1></div>
+    <div style="display:flex;gap:8px">
+      <button class="iconbtn hidden" id="admin-btn" onclick="abrirAdmin()" aria-label="Painel Admin" title="Painel Admin">🛡️</button>
+      <button class="iconbtn" onclick="abrirPerfil()" aria-label="Meus dados" title="Meus dados">👤</button>
+      <button class="iconbtn" onclick="go('notificacoes','Notificações')" aria-label="Notificações">🔔<em id="bell-count">0</em></button>
+      <button class="iconbtn sair" onclick="sair()" aria-label="Sair da conta" title="Sair">🚪 Sair</button>
+    </div>
+  </div>
+  <div class="badges"><span class="badge">Primavera do Leste/MT</span><span class="badge" id="badge-user"></span></div></div>
+
+  <div class="qbar hidden" id="quinzena-bar"><span class="label">Quinzena</span>
+    <select id="quinzena-sel" onchange="definirQuinzena(this.value)" aria-label="Escolher quinzena">
+      <option value="todas">Todas as quinzenas</option>
+    </select></div>
+
+  <section class="screen active" id="login">
+    <div class="card" style="text-align:center;padding:26px 18px"><div style="font-size:54px">🚚</div>
+    <h2>Entrar</h2><p class="muted">Veja suas rotas, quanto tem para receber, PNRs e romaneios abertos.</p></div>
+    <label class="label">CPF, e-mail ou usuário</label><input id="username" autocomplete="username" autocapitalize="none" placeholder="CPF com ou sem pontos, e-mail ou usuário">
+    <label class="label">Senha</label><input id="password" type="password" autocomplete="current-password">
+    <p class="erro" id="login-erro"></p>
+    <button class="btn" id="login-btn" onclick="login()">Entrar</button>
+    
+    <label class="label">Acessibilidade — Tema</label>
+    <div class="tema-box" role="group" aria-label="Tema do aplicativo">
+      <button type="button" data-tema-btn="sistema" onclick="definirTema('sistema')">📱 Sistema</button>
+      <button type="button" data-tema-btn="claro" onclick="definirTema('claro')">☀️ Claro</button>
+      <button type="button" data-tema-btn="escuro" onclick="definirTema('escuro')">🌙 Noturno</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" class="btn btn2" style="flex:1;padding:12px 6px;font-size:14px" onclick="esqueciSenha()">Esqueci minha senha</button>
+      <button type="button" class="btn btn2" style="flex:1;padding:12px 6px;font-size:14px" onclick="falarOperacao()">Falar com a operação</button>
+    </div>
+    <div class="note hidden" id="login-ajuda" style="margin-top:12px"></div>
+  </section>
+
+  <section class="screen" id="redefinir">
+    <div class="card" style="text-align:center;padding:26px 18px"><div style="font-size:54px">🔐</div>
+    <h2>Redefina sua senha</h2><p class="muted">Você entrou com a senha inicial. Escolha uma nova senha para continuar.</p></div>
+    <label class="label">Nova senha (mínimo 8 caracteres)</label><input id="nova-senha" type="password" autocomplete="new-password">
+    <label class="label">Repita a nova senha</label><input id="nova-senha2" type="password" autocomplete="new-password">
+    <p class="erro" id="redefinir-erro"></p>
+    <button class="btn" onclick="redefinirSenha()">Salvar nova senha e entrar</button>
+    <button class="btn btn-sair" onclick="sair()">🚪 Sair</button>
+  </section>
+
+  <section class="screen" id="inicio"><h2>Resumo da quinzena atual</h2><div id="inicio-body"></div>
+</section>
+  <section class="screen" id="perfil">
+    <button class="back" onclick="go('inicio','Início')">‹ Voltar</button>
+    <h2>Meus dados</h2>
+    <p class="muted">Preencha ou atualize seus dados. A chave Pix é usada para o pagamento.</p>
+    <label class="label">Nome</label><input id="pf-nome" autocomplete="given-name">
+    <label class="label">Sobrenome</label><input id="pf-sobrenome" autocomplete="family-name">
+    <label class="label">Telefone</label><input id="pf-telefone" inputmode="tel" autocomplete="tel" placeholder="(66) 90000-0000">
+    <label class="label">E-mail</label><input id="pf-email" type="email" autocomplete="email">
+    <label class="label">CPF (login)</label><input id="pf-cpf" inputmode="numeric" placeholder="123.456.789-00 ou só os números" oninput="mascaraCpf(this)">
+    <label class="label">Chave Pix</label><input id="pf-pix" placeholder="CPF, telefone, e-mail ou chave aleatória">
+    <label class="label">Login (usuário)</label><input id="pf-username" autocomplete="username">
+    <label class="label">Nova senha (deixe vazio para manter)</label><input id="pf-senha" type="password" autocomplete="new-password">
+    <p class="erro" id="perfil-msg"></p>
+    
+    <label class="label">Acessibilidade — Tema</label>
+    <div class="tema-box" role="group" aria-label="Tema do aplicativo">
+      <button type="button" data-tema-btn="sistema" onclick="definirTema('sistema')">📱 Sistema</button>
+      <button type="button" data-tema-btn="claro" onclick="definirTema('claro')">☀️ Claro</button>
+      <button type="button" data-tema-btn="escuro" onclick="definirTema('escuro')">🌙 Noturno</button>
+    </div>
+    <button class="btn" onclick="salvarPerfil()">Salvar meus dados</button>
+    <button class="btn btn-sair" onclick="sair()">🚪 Sair da conta</button>
+  </section>
+  <section class="screen" id="rotas"><h2>Minhas rotas</h2><div id="rotas-body"></div>
+    <div class="note">Recentes em cima. Toque numa rota para ver entregues, insucessos e em rota.</div></section>
+  <section class="screen" id="rota-detalhe"><div id="rota-body"></div></section>
+  <section class="screen" id="receber"><h2>A receber</h2><div id="receber-body"></div></section>
+  <section class="screen" id="pnrs"><h2>PNRs</h2><div id="pnrs-body"></div>
+    <div class="note">Toque numa PNR para ver nome do cliente, contato e local.</div></section>
+  <section class="screen" id="pnr-detalhe"><div id="pnr-body"></div></section>
+  <section class="screen" id="romaneios"><h2>Romaneios abertos</h2><div id="romaneios-body"></div>
+    <div class="note">Pendente = só insucesso. Em rota = ainda falta fazer.</div></section>
+  <section class="screen" id="editar-conta"><h2>✏️ Editar conta</h2>
+  <p class="muted" id="ec-quem"></p>
+  <label class="label">Nome</label><input id="ec-nome">
+  <label class="label">Sobrenome</label><input id="ec-sobrenome">
+  <label class="label">Telefone / WhatsApp</label><input id="ec-telefone" autocomplete="tel">
+  <label class="label">E-mail (login)</label><input id="ec-email" type="email" autocapitalize="none">
+  <label class="label">CPF (login)</label><input id="ec-cpf" inputmode="numeric" placeholder="123.456.789-00 ou só os números" oninput="mascaraCpf(this)">
+  <label class="label">Chave Pix</label><input id="ec-pix">
+  <label class="label">Valor por NF (R$)</label><input id="ec-valor" inputmode="decimal">
+  <label class="label">Papel</label><select id="ec-papel"><option value="motorista">Motorista</option><option value="admin">Admin</option></select>
+  <p class="erro" id="ec-msg"></p>
+  <button class="btn" onclick="salvarConta()">Salvar e sincronizar com a planilha</button>
+  <button class="btn btn2" style="margin-top:10px" onclick="abrirAdmin()">Voltar ao Painel Admin</button>
+  <div class="note" style="margin-top:12px">Ao salvar, a conta muda na hora no app e a alteração entra na fila de sincronização da planilha Controle de Pacotes e Rotas (aba Motoristas), aplicada na atualização da noite. O CPF fica guardado só como código, nunca em texto puro.</div>
+  </section>
+  <section class="screen" id="admin"><h2>🛡️ Painel Admin</h2><div id="admin-body"><p class="muted">Carregando…</p></div>
+    <div class="note">Visão da operação: motoristas, rotas, PNRs e valores. Dados da planilha Controle de Pacotes e Rotas.</div></section>
+  <section class="screen" id="notificacoes"><h2>Notificações</h2><div id="notif-body"></div>
+    <button class="btn btn2" onclick="ativarPush()">Ativar notificações no aparelho</button></section>
+
+  <section class="screen" id="contato">
+    <button class="back" onclick="voltarContato()">‹ Voltar</button>
+    <div class="card" style="text-align:center;padding:22px 18px"><div style="font-size:44px">✉️</div>
+    <h2>Falar com a operação</h2><p class="muted">Preencha o formulário e toque em enviar. A mensagem vai por e-mail para a operação e também fica registrada no app.</p></div>
+    <label class="label">Seu nome</label><input id="ct-nome" autocomplete="name" placeholder="Nome completo">
+    <label class="label">Seu telefone ou e-mail (para retorno)</label><input id="ct-contato" autocomplete="tel" placeholder="(66) 90000-0000 ou seu e-mail">
+    <label class="label">Assunto</label>
+    <select id="ct-assunto" class="contato-sel">
+      <option>Esqueci minha senha / código de ativação</option>
+      <option>Dúvida sobre pagamento</option>
+      <option>Problema com rota / romaneio</option>
+      <option>PNR</option>
+      <option>Outro assunto</option>
+    </select>
+    <label class="label">Mensagem</label>
+    <textarea id="ct-mensagem" rows="6" placeholder="Escreva sua mensagem para a operação…"></textarea>
+    <p class="erro" id="contato-msg"></p>
+    <button class="btn" id="contato-btn" onclick="enviarContato()">✉️ Enviar e-mail para a operação</button>
+    <div class="note" style="margin-top:14px">Ao enviar, o app de e-mail do seu celular abre com a mensagem pronta endereçada à operação — é só tocar em enviar lá também.</div>
+  </section>
+
+  <nav class="nav hidden" id="nav">
+    <button data-s="inicio" onclick="go('inicio','Início')"><span>🏠</span>Início</button>
+    <button data-s="rotas" onclick="go('rotas','Minhas rotas')"><span>🛣️</span>Rotas</button>
+    <button data-s="receber" onclick="go('receber','A receber')"><span>💰</span>Receber</button>
+    <button data-s="pnrs" onclick="go('pnrs','PNRs')"><span>⚠️</span>PNRs</button>
+    <button data-s="romaneios" onclick="go('romaneios','Romaneios abertos')"><span>📦</span>Abertos</button>
+  </nav>
+</div></div>
+<div class="upd-overlay hidden" id="upd-overlay" role="alertdialog" aria-modal="true" aria-labelledby="upd-titulo">
+  <div class="upd-box">
+    <div style="font-size:44px">🔄</div>
+    <h2 id="upd-titulo">Nova versão disponível</h2>
+    <p id="upd-texto"></p>
+    <p class="upd-prazo" id="upd-prazo"></p>
+    <p class="upd-status" id="upd-status"></p>
+    <button class="btn" id="upd-btn-atualizar" onclick="atualizarAgora()">⬇️ Atualizar</button>
+    <button class="btn upd-btn-depois" id="upd-btn-depois" onclick="atualizarDepois()">Mais tarde</button>
+  </div>
+</div>
+<script>
+
+// Tema: sistema (segue o aparelho), claro ou noturno — salvo no aparelho
+const mqTema = window.matchMedia('(prefers-color-scheme: dark)');
+function aplicarTema(){
+  const pref = localStorage.getItem('tema') || 'sistema';
+  const escuro = pref==='escuro' || (pref==='sistema' && mqTema.matches);
+  document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+  document.querySelectorAll('[data-tema-btn]').forEach(b=>b.classList.toggle('on', b.dataset.temaBtn===pref));
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.content = escuro ? '#0f172a' : '#1d4ed8';
+}
+function definirTema(pref){ localStorage.setItem('tema',pref); aplicarTema(); }
+if(mqTema.addEventListener) mqTema.addEventListener('change',aplicarTema);
+aplicarTema();
+
+const API_BASE = localStorage.getItem('apiBase') || 'https://app-motoristas-api.150carlos1.workers.dev';
+let token = localStorage.getItem('token') || '';
+let D = {}; let papel = localStorage.getItem('papel')||'';
+/*QUINZENA-LOGIC-START*/
+// Início: sempre só a quinzena atual (pela data de hoje), sem seletor.
+// Receber (e Rotas/PNRs/Admin): quinzena escolhida no seletor, salva no aparelho.
+function quinzenaAtualDe(hoje){
+  const y=hoje.getFullYear(), m=hoje.getMonth()+1, d=hoje.getDate();
+  return y+'-'+String(m).padStart(2,'0')+'-'+(d<=15?'01':'16');
+}
+function quinzenaAtual(){ return quinzenaAtualDe(new Date()); }
+function quinzenaInfoGerada(q){
+  const [y,m,inicio]=q.split('-').map(Number);
+  const fim=inicio===1?15:new Date(y,m,0).getDate();
+  const mm=String(m).padStart(2,'0');
+  // Pagamento: 1ª quinzena dia 15 do mês seguinte; 2ª dia 30 do mês
+  // seguinte (fevereiro: último dia).
+  const prox=new Date(y,m,1), py=prox.getFullYear(), pm=prox.getMonth()+1;
+  const pdia=inicio===1?15:Math.min(30,new Date(py,pm,0).getDate());
+  return {label:String(inicio).padStart(2,'0')+'–'+String(fim).padStart(2,'0')+'/'+mm+'/'+y,
+          pagamento:String(pdia).padStart(2,'0')+'/'+String(pm).padStart(2,'0')+'/'+py};
+}
+/*QUINZENA-LOGIC-END*/
+let quinzenaSel = localStorage.getItem('quinzenaReceber') || quinzenaAtual();
+const quinzenaInfo = {};
+function registrarQuinzenas(){
+  for(const x of [...(D.rotas||[]),...(D.pnrs||[]),...(D.buscas||[])])
+    if(x.quinzena) quinzenaInfo[x.quinzena]={label:x.quinzenaLabel||x.quinzena,pagamento:x.pagamento||'—'};
+  const atual=quinzenaAtual();
+  if(!quinzenaInfo[atual]) quinzenaInfo[atual]=quinzenaInfoGerada(atual);
+  const chaves=Object.keys(quinzenaInfo).sort().reverse();
+  if(quinzenaSel!=='todas' && !quinzenaInfo[quinzenaSel]) quinzenaSel=atual;
+  const sel=document.getElementById('quinzena-sel');
+  sel.innerHTML=chaves.map(q=>`<option value="${q}">${quinzenaInfo[q].label}${q===atual?' (atual)':''}</option>`).join('')+'<option value="todas">Todas as quinzenas</option>';
+  sel.value=quinzenaSel;
+}
+const quinzenaLabel = q => q==='todas'?'todas':(quinzenaInfo[q]?.label||quinzenaInfoGerada(q).label);
+const quinzenaPagamento = q => q==='todas'?'—':(quinzenaInfo[q]?.pagamento||quinzenaInfoGerada(q).pagamento);
+const quinzenaDe = item => item.quinzena || 'todas';
+const filtrarQuinzena = (list,q=quinzenaSel) => q==='todas' ? list : list.filter(x=>quinzenaDe(x)===q);
+function definirQuinzena(v){
+  quinzenaSel=v; localStorage.setItem('quinzenaReceber',v);
+  const sel=document.getElementById('quinzena-sel'); if(sel) sel.value=v;
+  if(D.dashboard) render();
+  if(document.getElementById('admin').classList.contains('active')) abrirAdmin();
+}
+
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(path){
+  const r = await fetch(API_BASE+path,{headers:{Authorization:'Bearer '+token}});
+  if(r.status===401){ logout(); throw new Error('sessao'); }
+  return r.json();
+}
+function go(id,title){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('title').textContent=title;
+  document.getElementById('top').classList.remove('hidden');
+  document.getElementById('nav').classList.remove('hidden');
+  document.getElementById('quinzena-bar').classList.toggle('hidden',
+    !['receber','rotas','pnrs','admin'].includes(id));
+  document.getElementById('quinzena-sel').value=quinzenaSel;
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',
+    b.dataset.s===id||(id==='rota-detalhe'&&b.dataset.s==='rotas')||(id==='pnr-detalhe'&&b.dataset.s==='pnrs')));
+}
+function logout(){ token=''; papel=''; D={}; localStorage.removeItem('token'); localStorage.removeItem('papel'); document.getElementById('admin-btn').classList.add('hidden');
+  const pw=document.getElementById('password'); if(pw) pw.value='';
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('login').classList.add('active');
+  document.getElementById('top').classList.add('hidden');
+  document.getElementById('nav').classList.add('hidden');
+  document.getElementById('quinzena-bar').classList.add('hidden'); }
+async function sair(){
+  if(!confirm('Quer sair da sua conta?')) return;
+  try{ await fetch(API_BASE+'/api/logout',{method:'POST',headers:{Authorization:'Bearer '+token}}); }catch(e){}
+  logout();
+}
+function ajudaLogin(html){ const a=document.getElementById('login-ajuda'); a.innerHTML=html; a.classList.remove('hidden'); a.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+function pedidoSenha(){ const u=document.getElementById('username').value.trim(); return 'Olá, esqueci minha senha do App dos Motoristas.'+(u?' Meu usuário é '+u+'.':'')+' Pode gerar um código de ativação pra mim?'; }
+async function copiarPedido(){
+  const txt=pedidoSenha();
+  try{ await navigator.clipboard.writeText(txt); ajudaLogin('✅ Pedido copiado! Cole no WhatsApp da operação:<br><br><b>'+esc(txt)+'</b>'); }
+  catch(e){ ajudaLogin('Envie esta mensagem para a operação no WhatsApp:<br><br><b>'+esc(txt)+'</b>'); }
+}
+function esqueciSenha(){
+  ajudaLogin('<b>Esqueceu a senha?</b><br>1) Peça um <b>código de ativação</b> para a operação (Admin).<br>2) Entre com seu usuário e o código no lugar da senha.<br>3) O app vai pedir para você criar uma senha nova.<br><br><button type="button" class="btn btn2" style="padding:12px" onclick="falarOperacao(\'Esqueci minha senha / código de ativação\')">✉️ Pedir código pelo formulário</button>');
+}
+const EMAIL_OPERACAO='150carlos1@gmail.com';
+function falarOperacao(assunto){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+  document.getElementById('contato').classList.add('active');
+  const logado=!!token&&!!D.dashboard;
+  document.getElementById('top').classList.toggle('hidden',!logado);
+  document.getElementById('nav').classList.toggle('hidden',!logado);
+  document.getElementById('quinzena-bar').classList.add('hidden');
+  if(logado) document.getElementById('title').textContent='Falar com a operação';
+  const nome=document.getElementById('ct-nome'), contato=document.getElementById('ct-contato');
+  if(!nome.value && D.dashboard) nome.value=D.dashboard.nome||'';
+  if(!contato.value){ const u=document.getElementById('username').value.trim(); if(u) contato.value=u; }
+  if(assunto) document.getElementById('ct-assunto').value=assunto;
+  document.getElementById('contato-msg').textContent='';
+}
+function voltarContato(){
+  if(token&&D.dashboard){ go('inicio','Olá, '+D.dashboard.nome); return; }
+  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+  document.getElementById('login').classList.add('active');
+}
+async function enviarContato(){
+  const msg=document.getElementById('contato-msg'), btn=document.getElementById('contato-btn');
+  const nome=document.getElementById('ct-nome').value.trim();
+  const contato=document.getElementById('ct-contato').value.trim();
+  const assunto=document.getElementById('ct-assunto').value;
+  const mensagem=document.getElementById('ct-mensagem').value.trim();
+  if(!nome||!contato||mensagem.length<5){ msg.style.color='#dc2626'; msg.textContent='Preencha nome, telefone/e-mail e a mensagem.'; return; }
+  btn.disabled=true; btn.textContent='Enviando…'; msg.textContent='';
+  let registrado=false;
+  try{
+    const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),15000);
+    let r; try{ r=await fetch(API_BASE+'/api/contato',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,
+      body:JSON.stringify({nome,contato,assunto,mensagem})}); }finally{ clearTimeout(timer); }
+    registrado=r.ok;
+    if(!r.ok){ const d=await r.json().catch(()=>({})); msg.style.color='#dc2626'; msg.textContent=d.error||'Não consegui registrar. Abrindo o e-mail mesmo assim…'; }
+  }catch(e){ msg.style.color='#dc2626'; msg.textContent='Sem conexão para registrar. Abrindo o e-mail mesmo assim…'; }
+  const corpo='Nome: '+nome+'\nContato para retorno: '+contato+'\nAssunto: '+assunto+'\n\n'+mensagem+'\n\n— Enviado pelo App dos Motoristas';
+  if(registrado){ msg.style.color='#166534'; msg.textContent='✅ Mensagem registrada! Abrindo seu e-mail para concluir o envio…'; }
+  btn.disabled=false; btn.textContent='✉️ Enviar e-mail para a operação';
+  setTimeout(()=>{ location.href='mailto:'+EMAIL_OPERACAO+'?subject='+encodeURIComponent('[App dos Motoristas] '+assunto+' — '+nome)+'&body='+encodeURIComponent(corpo); }, registrado?600:1200);
+}
+function mascaraCpf(el){const d=el.value.replace(/\D/g,'').slice(0,11);el.value=d.length>9?d.slice(0,3)+'.'+d.slice(3,6)+'.'+d.slice(6,9)+'-'+d.slice(9):d.length>6?d.slice(0,3)+'.'+d.slice(3,6)+'.'+d.slice(6):d.length>3?d.slice(0,3)+'.'+d.slice(3):d;}
+async function login(){
+  const erro=document.getElementById('login-erro'), btn=document.getElementById('login-btn');
+  let usuario=document.getElementById('username').value.trim(); const senha=document.getElementById('password').value; const dig=usuario.replace(/\D/g,''); if(dig.length===11&&/^[\d.\-\s]+$/.test(usuario)) usuario=dig;
+  if(!usuario||!senha){ erro.textContent='Preencha CPF, e-mail ou usuário e a senha.'; return; }
+  erro.textContent=''; btn.disabled=true; btn.textContent='Entrando…';
+  try{
+    const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),20000);
+    let r; try{ r=await fetch(API_BASE+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,
+      body:JSON.stringify({username:usuario,password:senha})}); }finally{ clearTimeout(timer); }
+    const data=await r.json().catch(()=>({}));
+    if(!r.ok){ erro.textContent=data.error||('Erro ao entrar ('+r.status+'). Tente de novo.'); return; }
+    token=data.token; localStorage.setItem('token',token); papel=data.papel||''; localStorage.setItem('papel',papel); document.getElementById('admin-btn').classList.toggle('hidden',papel!=='admin');
+    if(data.mustChangePassword){ mostrarRedefinir(); return; }
+    btn.textContent='Carregando…';
+    await carregar(); go('inicio','Olá, '+D.dashboard.nome); checarAtualizacao(true);
+  }catch(e){
+    erro.textContent=(e&&e.name==='AbortError')?'Demorou demais para responder. Confira a internet e tente de novo.':'Sem conexão com o servidor. Confira a internet e tente de novo.';
+  }finally{ btn.disabled=false; btn.textContent='Entrar'; }
+}
+function mostrarRedefinir(){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+  document.getElementById('redefinir').classList.add('active');
+  document.getElementById('top').classList.add('hidden');
+  document.getElementById('nav').classList.add('hidden');
+  document.getElementById('quinzena-bar').classList.add('hidden');
+}
+async function redefinirSenha(){
+  const a=document.getElementById('nova-senha').value, b=document.getElementById('nova-senha2').value;
+  const erro=document.getElementById('redefinir-erro');
+  if(a.length<8){ erro.textContent='A senha precisa de pelo menos 8 caracteres.'; return; }
+  if(a!==b){ erro.textContent='As senhas não conferem.'; return; }
+  const r=await fetch(API_BASE+'/api/perfil',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({novaSenha:a})});
+  const data=await r.json();
+  if(!r.ok){ erro.textContent=data.error||'Erro ao salvar'; return; }
+  await carregar(); go('inicio','Olá, '+D.dashboard.nome); checarAtualizacao(true);
+}
+async function carregar(){
+  const [dashboard,rotas,pnrs,romaneios,notificacoes,buscas] = await Promise.all([
+    api('/api/dashboard'),api('/api/rotas'),api('/api/pnrs'),api('/api/romaneios'),api('/api/notificacoes'),api('/api/buscas')]);
+  D = {dashboard,rotas,pnrs,romaneios,notificacoes,buscas};
+  registrarQuinzenas();
+  document.getElementById('badge-user').textContent = dashboard.nome+' • Quinzena '+quinzenaLabel(quinzenaAtual());
+  document.getElementById('bell-count').textContent = dashboard.notificacoesNaoLidas;
+  render();
+}
+const pillStatus = s => ({'Em andamento':'amber','Concluída':'green'}[s]||'gray');
+const pnrLabel = s => ({em_aberto:'Em aberto',resolvida:'Resolvida',descontar:'Descontar'}[s]||s);
+const pnrPill = s => ({em_aberto:'amber',resolvida:'green',descontar:'red'}[s]||'gray');
+function resumoQuinzena(q){
+  const d={...D.dashboard};
+  const rotas=filtrarQuinzena(D.rotas,q), pnrs=filtrarQuinzena(D.pnrs,q);
+  d.nfs=rotas.reduce((a,r)=>a+r.nfs,0);
+  d.bruto=rotas.reduce((a,r)=>a+(r.valor??r.nfs*d.valorNf),0);
+  d.busca=filtrarQuinzena(D.buscas||[],q).reduce((a,b)=>a+b.valor,0);
+  d.descontoPnr=pnrs.filter(p=>p.status==='descontar').reduce((a,p)=>a+p.valor,0);
+  d.totalReceber=d.bruto+d.busca-d.descontoPnr;
+  d.rotasFeitas=rotas.length;
+  d.pnrsAbertas=pnrs.filter(p=>p.status==='em_aberto').length;
+  d.quinzena=quinzenaLabel(q); d.pagamento=quinzenaPagamento(q);
+  return d;
+}
+function render(){
+  const atual=quinzenaAtual();
+  const d=resumoQuinzena(atual);          // Início: só a quinzena atual
+  const r=resumoQuinzena(quinzenaSel);    // Receber: quinzena escolhida
+  const rotasF=filtrarQuinzena(D.rotas), pnrsF=filtrarQuinzena(D.pnrs);
+  window._rotasF=rotasF; window._pnrsF=pnrsF;
+  document.getElementById('badge-user').textContent=d.nome+' • Quinzena '+d.quinzena;
+  document.getElementById('inicio-body').innerHTML = `
+    <div class="card"><div class="label">Você tem para receber</div><div class="money">${brl(d.totalReceber)}</div>
+    <div class="muted">Pagamento previsto: ${esc(d.pagamento)} • quinzena ${esc(d.quinzena)}</div></div>
+    <div class="grid">
+      <div class="card"><div class="label">Rotas feitas</div><div class="num">${d.rotasFeitas}</div><div class="muted">nesta quinzena</div></div>
+      <div class="card"><div class="label">NFs a pagar</div><div class="num">${d.nfs}</div><div class="muted">x ${brl(d.valorNf)}</div></div>
+      <div class="card"><div class="label">Romaneios abertos</div><div class="num">${d.romaneiosAbertos}</div></div>
+      <div class="card"><div class="label">PNRs em aberto</div><div class="num">${d.pnrsAbertas}</div></div>
+    </div>`;
+  document.getElementById('rotas-body').innerHTML = rotasF.length ? rotasF.map((r,i)=>`
+    <div class="card clickable" onclick="openRoute(${i})"><div class="row"><h3>Rota ${esc(r.id)}</h3>
+    <span class="pill ${pillStatus(r.status)}">${esc(r.status)}</span></div>
+    <p class="muted">${esc(r.data)} • ${r.pacotes} pacotes • ${r.nfs} NFs</p>
+    <div class="row"><span>Valor</span><b>${brl(r.valor)}</b><span class="chev">›</span></div></div>`).join('') : '<div class="card"><p class="muted">Nenhuma rota nesta quinzena.</p></div>';
+  document.getElementById('receber-body').innerHTML = `
+    <div class="card"><div class="label">A receber • quinzena ${esc(r.quinzena)}</div><div class="money">${brl(r.totalReceber)}</div>
+    <p class="muted">Pagamento previsto: ${esc(r.pagamento)} • via Pix cadastrado</p>
+    <p class="muted">Escolha outra quinzena no seletor acima para ver os valores dela.</p></div>
+    <div class="card">
+      <div class="row"><span>${r.rotasFeitas} rotas • ${r.nfs} NFs x ${brl(r.valorNf)}</span><b>${brl(r.bruto)}</b></div><hr>
+      ${r.busca?`<div class="row"><span>Busca da carga</span><b>${brl(r.busca)}</b></div><hr>`:''}
+      <div class="row"><span>Desconto PNR</span><b style="color:#dc2626">- ${brl(r.descontoPnr)}</b></div><hr>
+      <div class="row"><span><b>Total</b></span><b>${brl(r.totalReceber)}</b></div></div>`;
+  document.getElementById('pnrs-body').innerHTML = pnrsF.length ? pnrsF.map((p,i)=>`
+    <div class="card clickable" onclick="openPnr(${i})"><div class="row"><h3>PNR • NF ${esc(p.nf)}</h3>
+    <span class="pill ${pnrPill(p.status)}">${pnrLabel(p.status)}</span></div>
+    <p class="muted">Rota ${esc(p.rota)} • ${esc(p.data)}</p>
+    <div class="row"><span>Valor</span><b>${brl(p.valor)}</b><span class="chev">›</span></div>
+    <p class="muted">${esc(p.obs)}</p></div>`).join('') : '<div class="card"><p class="muted">Nenhuma PNR nesta quinzena.</p></div>';
+  document.getElementById('romaneios-body').innerHTML = D.romaneios.length ? D.romaneios.map(r=>`
+    <div class="card"><div class="row"><h3>Romaneio ${esc(r.id)}</h3>
+    <span class="pill ${r.pendentes?'amber':'blue'}">${r.pendentes?'Pendente':'Em rota'}</span></div>
+    <p class="muted">${r.entregas} entregas • ${r.entregues} entregues • ${r.emRota} em rota • ${r.pendentes} pendente por insucesso</p>
+    <div class="progress"><i style="width:${Math.round(r.entregues/r.entregas*100)}%"></i></div>
+    ${r.obs?`<p class="muted">${esc(r.obs)}</p>`:''}</div>`).join('') : '<div class="card"><p class="muted">Nenhum romaneio aberto na última conferência.</p></div>';
+  document.getElementById('notif-body').innerHTML = D.notificacoes.map(n=>`
+    <div class="card"><div class="row"><h3>${esc(n.titulo)}</h3>${n.lida?'':'<span class="pill blue">Novo</span>'}</div>
+    <p class="muted">${esc(n.texto)}</p></div>`).join('');
+}
+function openRoute(i){
+  const r=(window._rotasF||D.rotas)[i], pct=Math.round(r.entregues/r.pacotes*100);
+  document.getElementById('rota-body').innerHTML = `
+    <button class="back" onclick="go('rotas','Minhas rotas')">‹ Voltar para rotas</button>
+    <div class="row"><h2>Rota ${esc(r.id)}</h2><span class="pill ${pillStatus(r.status)}">${esc(r.status)}</span></div>
+    <p class="muted">${esc(r.data)} • ${r.pacotes} pacotes • ${r.nfs} NFs</p>
+    <button class="btn btn2" style="margin-bottom:14px" onclick="baixarPdf('${esc(r.id)}')">⬇️ Baixar PDF do romaneio</button>
+    <div class="grid">
+      <div class="card stat"><div class="label">NFs</div><div class="num">${r.nfs}</div><div class="muted">Valor: ${brl(r.valor)}</div></div>
+      <div class="card stat"><div class="label">Pacotes feitos / entregues</div><div class="num">${r.entregues}</div><div class="muted">de ${r.pacotes} pacotes</div></div>
+      <div class="card stat"><div class="label">Em rota</div><div class="num">${r.emRota}</div><div class="muted">ainda falta fazer</div></div>
+      <div class="card stat"><div class="label">Insucessos</div><div class="num">${r.insucessos}</div><div class="muted">pendente por insucesso</div></div>
+    </div>
+    <div class="card"><div class="row"><h3>Progresso da rota</h3><b>${pct}%</b></div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <p class="muted">${r.entregues} entregues • ${r.emRota} em rota • ${r.insucessos} insucesso(s)</p></div>`;
+  go('rota-detalhe','Detalhe da rota');
+}
+async function baixarPdf(id){
+  const r = await fetch(API_BASE+'/api/rotas/'+id+'/pdf',{headers:{Authorization:'Bearer '+token}});
+  const blob = await r.blob();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'romaneio-'+id+'.pdf'; a.click(); URL.revokeObjectURL(a.href);
+}
+function openPnr(i){
+  const p=(window._pnrsF||D.pnrs)[i];
+  document.getElementById('pnr-body').innerHTML = `
+    <button class="back" onclick="go('pnrs','PNRs')">‹ Voltar para PNRs</button>
+    <div class="row"><h2>PNR • NF ${esc(p.nf)}</h2><span class="pill ${pnrPill(p.status)}">${pnrLabel(p.status)}</span></div>
+    <p class="muted">Rota ${esc(p.rota)} • ${esc(p.data)}</p>
+    <div class="card"><div class="label">Nome do cliente</div><h3 style="font-size:20px;margin:6px 0">${esc(p.nome)}</h3>
+    <div class="label">Contato</div><p style="margin:6px 0 14px;font-weight:700">${esc(p.contato)}</p>
+    <div class="label">Local</div><p style="margin:6px 0">${esc(p.local)}</p></div>
+    <div class="grid">
+      <div class="card stat"><div class="label">NF</div><div class="num" style="font-size:22px">${esc(p.nf)}</div></div>
+      <div class="card stat"><div class="label">Remessa</div><div class="num" style="font-size:22px">${esc(p.remessa)}</div></div>
+      <div class="card stat"><div class="label">Valor</div><div class="num" style="font-size:22px">${brl(p.valor)}</div></div>
+      <div class="card stat"><div class="label">Status</div><div class="num" style="font-size:20px">${pnrLabel(p.status)}</div></div>
+    </div>
+    <div class="card"><p class="muted" style="margin:0">${esc(p.obs)}</p></div>`;
+  go('pnr-detalhe','Detalhe da PNR');
+}
+async function abrirPerfil(){
+  const p = await api('/api/perfil');
+  for (const [id,v] of [['pf-nome',p.nome],['pf-sobrenome',p.sobrenome],['pf-telefone',p.telefone],
+                        ['pf-email',p.email],['pf-pix',p.pix],['pf-username',p.username]])
+    document.getElementById(id).value = v || '';
+  document.getElementById('pf-cpf').value=''; document.getElementById('pf-cpf').placeholder=p.cpfCadastrado?'CPF já cadastrado — preencha só para trocar':'Preencha para logar pelo CPF';
+  document.getElementById('pf-senha').value='';
+  document.getElementById('perfil-msg').textContent='';
+  go('perfil','Meus dados');
+}
+async function salvarPerfil(){
+  const payload = { nome:document.getElementById('pf-nome').value,
+    sobrenome:document.getElementById('pf-sobrenome').value,
+    telefone:document.getElementById('pf-telefone').value,
+    email:document.getElementById('pf-email').value,
+    pix:document.getElementById('pf-pix').value, cpf:document.getElementById('pf-cpf').value || undefined,
+    username:document.getElementById('pf-username').value,
+    novaSenha:document.getElementById('pf-senha').value || undefined };
+  const r = await fetch(API_BASE+'/api/perfil',{method:'PUT',
+    headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+    body:JSON.stringify(payload)});
+  const data = await r.json();
+  const msg = document.getElementById('perfil-msg');
+  if(!r.ok){ msg.style.color='#dc2626'; msg.textContent=data.error||'Erro ao salvar'; return; }
+  msg.style.color='#166534'; msg.textContent='Dados salvos ✓';
+  await carregar();
+}
+async function ativarPush(){
+  if(!('Notification' in window)) return alert('Este aparelho não suporta notificações web.');
+  const perm = await Notification.requestPermission();
+  if(perm==='granted') new Notification('App dos Motoristas',{body:'Notificações ativadas neste aparelho.'});
+}
+
+async function abrirAdmin(){
+  if(papel!=='admin'){ alert('Acesso restrito ao Admin.'); return; }
+  go('admin','Painel Admin');
+  const a0 = await api('/api/admin/resumo');
+  const a={...a0, rotas:filtrarQuinzena(a0.rotas), pnrs:filtrarQuinzena(a0.pnrs)};
+  a.buscas=filtrarQuinzena(a0.buscas||[]);
+  a.totalPagar=a.rotas.reduce((x,r)=>x+(r.valor||0),0)+a.buscas.reduce((x,b)=>x+b.valor,0)-a.pnrs.filter(x=>x.status==='descontar').reduce((x,y)=>x+y.valor,0);
+  a.motoristas=a0.motoristas.map(m=>{const rs=a.rotas.filter(r=>r.motorista===m.nome);
+    const desc=a.pnrs.filter(x=>x.motorista===m.nome&&x.status==='descontar').reduce((x,y)=>x+y.valor,0);
+    const busca=a.buscas.filter(b=>b.motorista===m.nome).reduce((x,b)=>x+b.valor,0);
+    return {...m,rotas:rs.length,nfs:rs.reduce((x,r)=>x+r.nfs,0),busca,aReceber:rs.reduce((x,r)=>x+(r.valor||0),0)+busca-desc};});
+  document.getElementById('admin-body').innerHTML = `
+    <div class="grid">
+      <div class="card"><div class="label">Motoristas</div><div class="num">${a.motoristas.length}</div></div>
+      <div class="card"><div class="label">Total a pagar</div><div class="num" style="font-size:22px">${brl(a.totalPagar)}</div></div>
+      <div class="card"><div class="label">Rotas</div><div class="num">${a.rotas.length}</div><div class="muted">${a.rotas.reduce((x,r)=>x+r.nfs,0)} NFs</div></div>
+      <div class="card"><div class="label">PNRs em aberto</div><div class="num">${a.pnrs.filter(x=>x.status==='em_aberto').length}</div><div class="muted">${brl(a.pnrs.filter(x=>x.status==='em_aberto').reduce((x,y)=>x+y.valor,0))}</div></div>
+    </div>
+    <p class="muted">Quinzena: ${quinzenaLabel(quinzenaSel)}</p><h3>Motoristas e valores</h3>
+    ${a.motoristas.map(m=>`<div class="card"><div class="row"><h3>${esc(m.nome)}</h3><b>${brl(m.aReceber)}</b></div>
+      <p class="muted">${esc(m.username)} • ${m.rotas} rotas • ${m.nfs} NFs${m.busca?' • busca '+brl(m.busca):''} • Pix: ${esc(m.pix||'não cadastrado')}${m.mustChangePassword?' • ⚠️ aguardando ativação/troca de senha':''}<br>Login: usuário ${esc(m.username)} • e-mail ${esc(m.email||'não cadastrado')} • CPF ${m.cpfCadastrado?'cadastrado ✓':'não cadastrado'}</p><button class="btn secondary" onclick="gerarCodigo('${esc(m.username)}','${esc(m.nome)}')">🔑 Gerar código de ativação</button> <button class="btn secondary" onclick='editarConta(${JSON.stringify(m).replace(/'/g,"&#39;")})'>✏️ Editar conta</button></div>`).join('')}
+    <h3>Rotas recentes</h3>
+    ${a.rotas.map(r=>`<div class="card"><div class="row"><h3>Rota ${esc(r.id)}</h3><span class="pill ${pillStatus(r.status)}">${esc(r.status)}</span></div>
+      <p class="muted">${esc(r.motorista)} • ${esc(r.data)} • ${r.pacotes} pacotes • ${r.nfs} NFs • ${r.entregues} entregues • ${r.emRota} em rota • ${r.insucessos} insucesso(s)</p>
+      <div class="row"><span>Valor</span><b>${brl(r.valor)}</b></div></div>`).join('')}
+    <h3>PNRs</h3>
+    ${a.pnrs.map(x=>`<div class="card"><div class="row"><h3>PNR • NF ${esc(x.nf)}</h3><span class="pill ${pnrPill(x.status)}">${pnrLabel(x.status)}</span></div>
+      <p class="muted">${esc(x.motorista)} • ${esc(x.nome)} • ${esc(x.contato)}<br>${esc(x.local)}</p>
+      <div class="row"><span>Valor</span><b>${brl(x.valor)}</b></div></div>`).join('')}`;
+}
+async function gerarCodigo(username,nome){
+  if(!confirm('Gerar um código novo para '+nome+'? O código/senha anterior para de funcionar e ele terá que definir uma senha nova.')) return;
+  const r=await fetch(API_BASE+'/api/admin/codigo-ativacao',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({username})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) return alert(d.error||'Não consegui gerar o código.');
+  try{ await navigator.clipboard.writeText(d.codigo); }catch(e){}
+  alert('Código de ativação de '+d.nome+': '+d.codigo+'\n\nEnvie só para ele. No primeiro login ele define a senha dele.');
+}
+let contaEditando=null;
+function editarConta(m){
+  contaEditando=m;
+  document.getElementById('ec-quem').textContent='Conta de '+m.nome+' (usuário '+m.username+')';
+  const set=(id,v)=>document.getElementById(id).value=v??'';
+  set('ec-nome',m.primeiroNome||m.nome);set('ec-sobrenome',m.sobrenome);set('ec-telefone',m.telefone||m.whatsapp);
+  set('ec-email',m.email);set('ec-cpf','');document.getElementById('ec-cpf').placeholder=m.cpfCadastrado?'CPF já cadastrado — preencha só para trocar':'123.456.789-00 ou só os números';
+  set('ec-pix',m.pix);set('ec-valor',m.valorNf);set('ec-papel',m.papel||'motorista');
+  document.getElementById('ec-msg').textContent='';
+  go('editar-conta','Editar conta');
+}
+async function salvarConta(){
+  if(!contaEditando) return;
+  const g=id=>document.getElementById(id).value;
+  const payload={username:contaEditando.username,nome:g('ec-nome'),sobrenome:g('ec-sobrenome'),
+    telefone:g('ec-telefone'),whatsapp:g('ec-telefone'),email:g('ec-email'),cpf:g('ec-cpf')||undefined,
+    pix:g('ec-pix'),valorNf:g('ec-valor'),papel:g('ec-papel')};
+  const r=await fetch(API_BASE+'/api/admin/editar-conta',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(payload)});
+  const d=await r.json().catch(()=>({}));
+  const msg=document.getElementById('ec-msg');
+  if(!r.ok){msg.style.color='#dc2626';msg.textContent=d.error||'Não consegui salvar.';return;}
+  msg.style.color='#166534';
+  msg.textContent=d.alterados&&d.alterados.length?('Conta de '+d.nome+' salva ✓ Alterado: '+d.alterados.join(', ')+'. Entrou na fila de sincronização da planilha.'):'Nada mudou.';
+}
+async function cadastrarLoginDados(username,nome){
+  const email=prompt('E-mail de login de '+nome+' (deixe vazio para não mexer):','');
+  if(email===null) return;
+  const cpf=prompt('CPF de login de '+nome+' — com pontos/traço ou só números (vazio = não mexer):','');
+  if(cpf===null) return;
+  if(!email.trim()&&!cpf.replace(/\D/g,'')) return alert('Nada informado.');
+  const r=await fetch(API_BASE+'/api/admin/login-dados',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({username,email:email.trim()||undefined,cpf:cpf.trim()||undefined})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) return alert(d.error||'Não consegui cadastrar.');
+  alert('Login de '+d.nome+' atualizado: e-mail '+(d.email||'—')+', CPF '+(d.cpfCadastrado?'cadastrado ✓':'não cadastrado')+'. Ele já pode entrar com CPF (com ou sem pontos), e-mail ou usuário.');
+  abrirAdmin();
+}
+/* ===== Atualização do app (v1.13) =====
+   Diagnóstico 16/12/2026 (pop-up da v1.9 não apareceu): a checagem antiga
+   rodava UMA vez, só na abertura fria do app, com erro engolido em silêncio
+   (catch vazio) e sem repetir. Se o app já estava aberto/em segundo plano
+   quando a versão foi lançada, se estava sem internet na abertura ou se o
+   manifesto ainda não tinha propagado, nada aparecia até matar e reabrir.
+   E quem já estava na v1.9 (versionCode 10) ou na v1.10 de teste (11)
+   corretamente não recebe pop-up da v1.9 pública (10) — não é downgrade.
+   Correções: checa ao abrir, ao voltar para o app (visibility/focus/online)
+   e após login; modal próprio em vez de confirm(); timeout + 1 repetição;
+   última atualização conhecida fica salva e o prazo continua mesmo offline.
+
+   Regra do prazo (pedida em 16/12/2026): ao detectar uma versão nova,
+   grava o primeiro momento em que ela foi vista (por versionCode; versão
+   mais nova zera o prazo). Por 3 dias o pop-up aparece no máximo 1x por
+   dia civil local, com "Atualizar" e "Mais tarde". Depois de 3 dias vira
+   obrigatório: sem "Mais tarde", sem fechar, só "Atualizar", e reaparece
+   a cada abertura até atualizar. */
+const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.13) — manter igual ao AndroidManifest
+const UPD_PRAZO_MS = 3 * 24 * 60 * 60 * 1000;
+
+/*UPD-LOGIC-START*/
+// Lógica pura do prazo (testável por simulação, sem DOM/localStorage).
+function updDiaLocal(ts){
+  const d = new Date(ts);
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+// agora/firstSeen: timestamps ms. lastShownDay: 'AAAA-MM-DD' local ou ''.
+// Retorna {obrigatoria, mostrar, diasRestantes}.
+function updDecidir(agora, firstSeen, lastShownDay){
+  const restanteMs = (firstSeen + UPD_PRAZO_MS) - agora;
+  if(restanteMs <= 0) return {obrigatoria:true, mostrar:true, diasRestantes:0};
+  const diasRestantes = Math.ceil(restanteMs / (24*60*60*1000));
+  return {obrigatoria:false, mostrar:lastShownDay !== updDiaLocal(agora), diasRestantes};
+}
+/*UPD-LOGIC-END*/
+
+let updPendente = null;      // {vc, nome, url, notas} da atualização oferecida
+let updObrigatoria = false;
+let updUltimaChecagem = 0;
+let updChecando = false;
+
+function updLerCache(){
+  try{
+    const c = JSON.parse(localStorage.getItem('upd_conhecida') || 'null');
+    if(c && Number(c.vc) > VC_ATUAL && c.url){
+      // Cache do canal privado só vale com sessão autorizada ativa:
+      // nunca oferece essa versão a um usuário comum (ex.: após logout).
+      if(c.origem === 'privada' && !(papel === 'admin' && token)) return null;
+      return {vc:Number(c.vc), nome:c.nome||'', url:c.url, notas:c.notas||'', origem:c.origem||'publica'};
+    }
+  }catch(e){}
+  return null;
+}
+function updLimparAntigas(){
+  // Remove registros de versões já instaladas/superadas (prazo não vaza p/ outra versão).
+  try{
+    for(let i = localStorage.length - 1; i >= 0; i--){
+      const k = localStorage.key(i);
+      const m = k && k.match(/^upd_(firstSeen|lastShown)_(\d+)$/);
+      if(m && Number(m[2]) <= VC_ATUAL) localStorage.removeItem(k);
+    }
+    const c = updLerCache();
+    if(!c) localStorage.removeItem('upd_conhecida');
+  }catch(e){}
+}
+async function updFetchJson(url, headers){
+  for(let tentativa = 0; tentativa < 2; tentativa++){
+    try{
+      const ctrl = new AbortController();
+      const timer = setTimeout(()=>ctrl.abort(), 10000);
+      let r;
+      try{ r = await fetch(url, {headers:headers||{}, cache:'no-store', signal:ctrl.signal}); }
+      finally{ clearTimeout(timer); }
+      if(r.ok) return await r.json();
+      console.warn('[atualizacao] HTTP', r.status, url);
+      return null;
+    }catch(e){
+      console.warn('[atualizacao] falha ao buscar', url, e && e.name);
+      if(tentativa === 0) await new Promise(res=>setTimeout(res, 2000));
+    }
+  }
+  return null;
+}
+function updMostrar(u, decisao){
+  updPendente = u;
+  updObrigatoria = decisao.obrigatoria;
+  // Marca o dia da exibição: durante o prazo é no máximo 1x por dia civil.
+  try{ localStorage.setItem('upd_lastShown_' + u.vc, updDiaLocal(Date.now())); }catch(e){}
+  document.getElementById('upd-titulo').textContent =
+    decisao.obrigatoria ? 'Atualização obrigatória' : 'Nova versão disponível';
+  document.getElementById('upd-texto').textContent =
+    'A versão ' + (u.nome || u.vc) + ' do App dos Motoristas já está disponível.' +
+    (u.notas ? ' ' + u.notas : '');
+  document.getElementById('upd-prazo').textContent = decisao.obrigatoria
+    ? 'O prazo para atualizar acabou. Atualize para continuar usando o app.'
+    : 'Você tem ' + decisao.diasRestantes + (decisao.diasRestantes === 1 ? ' dia' : ' dias') +
+      ' para atualizar. Depois disso, a atualização será obrigatória.';
+  document.getElementById('upd-status').textContent = '';
+  const btn = document.getElementById('upd-btn-atualizar');
+  btn.disabled = false; btn.textContent = '⬇️ Atualizar';
+  document.getElementById('upd-btn-depois').classList.toggle('hidden', decisao.obrigatoria);
+  document.getElementById('upd-overlay').classList.remove('hidden');
+  if(decisao.obrigatoria){
+    // Botão Voltar do Android não fecha o pop-up obrigatório.
+    try{ history.pushState({updObrigatoria:true}, ''); }catch(e){}
+  }
+}
+window.addEventListener('popstate', ()=>{
+  if(updObrigatoria && !document.getElementById('upd-overlay').classList.contains('hidden')){
+    try{ history.pushState({updObrigatoria:true}, ''); }catch(e){}
+  }
+});
+function atualizarDepois(){
+  if(updObrigatoria) return; // obrigatório não fecha
+  document.getElementById('upd-overlay').classList.add('hidden');
+}
+function atualizarAgora(){
+  if(!updPendente || !updPendente.url) return;
+  const btn = document.getElementById('upd-btn-atualizar');
+  btn.disabled = true; btn.textContent = 'Baixando…';
+  document.getElementById('upd-status').textContent =
+    'Baixando a atualização. Quando terminar, o Android abre a instalação. ' +
+    'Se não abrir, toque em Atualizar de novo.';
+  // Download/instalação nativos (MainActivity intercepta a URL .apk).
+  location.href = updPendente.url;
+  // Libera tentar de novo (ex.: download falhou) sem fechar o pop-up.
+  setTimeout(()=>{ btn.disabled = false; btn.textContent = '⬇️ Atualizar'; }, 4000);
+}
+async function checarAtualizacao(forcar){
+  const agora = Date.now();
+  if(updChecando) return;
+  if(!forcar && agora - updUltimaChecagem < 20000) return; // anti-spam ao alternar de app
+  updChecando = true; updUltimaChecagem = agora;
+  try{
+    updLimparAntigas();
+    const publica = await updFetchJson(
+      'https://solarc150.github.io/apps-do-carlos/atualizacao-motoristas.json?t=' + Date.now());
+    // Canal privado: só é consultado com sessão autorizada; os demais
+    // usuários nem fazem a chamada e nunca veem esse canal.
+    let teste = null;
+    if(papel === 'admin' && token){
+      teste = await updFetchJson(API_BASE + '/api/test-update?t=' + Date.now(),
+        {Authorization:'Bearer ' + token});
+    }
+    const candidatas = [];
+    if(publica && Number(publica.versionCode) > VC_ATUAL && publica.url)
+      candidatas.push({vc:Number(publica.versionCode), nome:publica.versionName||'',
+                       url:publica.url, notas:publica.notas||'', origem:'publica'});
+    if(teste && Number(teste.latest_version_code) > VC_ATUAL && teste.update_url)
+      candidatas.push({vc:Number(teste.latest_version_code), nome:teste.latest_version_name||'',
+                       url:teste.update_url, notas:teste.message||'', origem:'privada'});
+    let u = candidatas.sort((a,b)=>b.vc-a.vc)[0] || null;
+    if(u){
+      try{ localStorage.setItem('upd_conhecida', JSON.stringify(u)); }catch(e){}
+    }else{
+      // Sem novidade na rede (ou offline): usa a última conhecida, para o
+      // prazo/obrigatoriedade continuarem valendo mesmo sem internet.
+      u = updLerCache();
+      if(!u) return;
+    }
+    // Primeiro momento em que ESTA versionCode foi vista (persistente).
+    let firstSeen = 0;
+    try{ firstSeen = Number(localStorage.getItem('upd_firstSeen_' + u.vc)) || 0; }catch(e){}
+    if(!firstSeen){
+      firstSeen = Date.now();
+      try{ localStorage.setItem('upd_firstSeen_' + u.vc, String(firstSeen)); }catch(e){}
+    }
+    let lastShown = '';
+    try{ lastShown = localStorage.getItem('upd_lastShown_' + u.vc) || ''; }catch(e){}
+    const decisao = updDecidir(Date.now(), firstSeen, lastShown);
+    const overlayAberto = !document.getElementById('upd-overlay').classList.contains('hidden');
+    if(overlayAberto && updPendente && updPendente.vc >= u.vc && !decisao.obrigatoria) return;
+    if(decisao.mostrar || overlayAberto) updMostrar(u, decisao);
+  }catch(e){
+    console.warn('[atualizacao] erro inesperado', e);
+  }finally{
+    updChecando = false;
+  }
+}
+// Checa ao abrir e toda vez que o app volta para a frente / a internet volta
+// (antes era só na abertura fria: app já aberto nunca via a versão nova).
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState === 'visible') checarAtualizacao();
+});
+window.addEventListener('focus', ()=>checarAtualizacao());
+window.addEventListener('online', ()=>checarAtualizacao(true));
+checarAtualizacao(true);
+
+// web: sem service worker (evita versão velha em cache)
+document.getElementById('admin-btn').classList.toggle('hidden',papel!=='admin');
+if(token) carregar().then(()=>go('inicio','Olá, '+D.dashboard.nome)).catch(()=>mostrarRedefinir());
+</script></body></html>

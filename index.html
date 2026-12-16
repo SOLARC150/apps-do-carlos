@@ -373,7 +373,7 @@
             <p>Todas as chaves geradas, o app que cada uma libera e quem já usou.</p>
           </div>
         </div>
-        <div class="uso-note">O uso mostrado aqui é o registrado <b>neste navegador/aparelho</b>. O botão <b>Remover</b> desativa a chave no servidor na hora — ela para de funcionar no site e nos apps.</div>
+        <div class="uso-note">O uso mostrado aqui vem do <b>servidor</b>, juntando site e apps. O botão <b>Remover</b> desativa a chave no servidor na hora — ela para de funcionar no site e nos apps.</div>
         <div class="uso-stats" id="uso-stats"></div>
         <div class="uso-tools">
           <div class="uso-filters" id="uso-filters" role="group" aria-label="Filtrar chaves">
@@ -625,6 +625,7 @@
   var usoKeys = null;      // lista decodificada, só enquanto a seção está aberta
   var usoFilter = "all";
   var usoShowRemoved = false;
+  var usoApi = null; // uso real vindo do servidor, por dica+escopo
 
   function normalize(k){ return String(k || "").trim().toUpperCase().replace(/[‐-―]/g, "-").replace(/[^A-Z0-9-]/g, ""); }
   function sha256(text){
@@ -815,6 +816,32 @@
       try { usoKeys = JSON.parse(text); } catch (e) { closeUso(); return; }
       usoSection.hidden = false;
       renderUso();
+      fetchUsoApi();
+    });
+  }
+  function fetchUsoApi(){
+    if (!currentKey || !window.fetch) return;
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, API_TIMEOUT_MS) : null;
+    fetch(API_BASE_URL.replace(/\/$/, "") + "/v1/admin/keys", {
+      method: "GET",
+      headers: { "Authorization": "Bearer " + currentKey },
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("http " + res.status);
+      return res.json();
+    }).then(function(data){
+      var map = {};
+      (data && Array.isArray(data.keys) ? data.keys : []).forEach(function(k){
+        var id = String(k.key_hint || "").toUpperCase() + "|" + String(k.scope || "").toLowerCase();
+        if (!map[id] || Number(k.use_count || 0) > Number(map[id].use_count || 0)) map[id] = k;
+      });
+      usoApi = map;
+      renderUso();
+    }).catch(function(){
+      if (timer) clearTimeout(timer);
+      /* sem servidor agora: mantem o registro local */
     });
   }
   function fmtWhen(iso){
@@ -847,29 +874,35 @@
       if (!byId[ev.id]) byId[ev.id] = [];
       byId[ev.id].push(ev);
     });
+    var scopeByPrefix = { CARLOS: "admin", DOIS: "both", ZAP: "zap", MAPA: "mapa" };
     var rows = usoKeys.map(function(item){
       var evs = byId[keyId(item.k)] || [];
+      var api = usoApi ? usoApi[normalize(item.k).slice(-4) + "|" + (scopeByPrefix[item.p] || "")] : null;
+      var apiUses = api ? Number(api.use_count || 0) : 0;
       var names = [];
       var downloads = 0;
       evs.forEach(function(ev){
         if (names.indexOf(ev.name) === -1) names.push(ev.name);
         if (ev.type === "download") downloads++;
       });
+      var lastLocal = evs.length ? evs[evs.length - 1].at : null;
+      var lastApi = api && api.last_used_at ? api.last_used_at : null;
       return {
-        key: item.k, prefix: item.p, used: evs.length > 0,
+        key: item.k, prefix: item.p, used: evs.length > 0 || apiUses > 0,
+        apiUses: apiUses,
         removed: getRemoved().indexOf(keyId(item.k)) !== -1,
         current: normalize(item.k) === normalize(currentKey),
         names: names, downloads: downloads,
-        lastAt: evs.length ? evs[evs.length - 1].at : null
+        lastAt: lastApi && (!lastLocal || lastApi > lastLocal) ? lastApi : lastLocal
       };
     });
     var usedCount = rows.filter(function(r){ return r.used; }).length;
-    var dlCount = rows.reduce(function(sum, r){ return sum + r.downloads; }, 0);
+    var dlCount = rows.reduce(function(sum, r){ return sum + Math.max(r.downloads, r.apiUses || 0); }, 0);
     usoStats.innerHTML =
       '<div class="uso-stat"><b>' + rows.length + '</b><span>chaves geradas</span></div>' +
-      '<div class="uso-stat"><b>' + usedCount + '</b><span>usadas neste aparelho</span></div>' +
-      '<div class="uso-stat"><b>' + (rows.length - usedCount) + '</b><span>ainda não usadas aqui</span></div>' +
-      '<div class="uso-stat"><b>' + dlCount + '</b><span>downloads neste aparelho</span></div>';
+      '<div class="uso-stat"><b>' + usedCount + '</b><span>chaves usadas</span></div>' +
+      '<div class="uso-stat"><b>' + (rows.length - usedCount) + '</b><span>ainda não usadas</span></div>' +
+      '<div class="uso-stat"><b>' + dlCount + '</b><span>usos registrados</span></div>';
 
     var q = usoSearch.value.trim().toUpperCase();
     var showRemovedBtn = document.getElementById("uso-show-removed");
@@ -900,10 +933,10 @@
         '<div><small>Status</small><span class="pill ' + (r.used ? "used" : "free") + '">' +
           (r.used ? "Usada" : "Não usada") + '</span></div>' +
         '<div><small>Quem usou</small><span class="ar-who">' +
-          (r.used ? esc(r.names.join(", ")) : "—") + '</span></div>' +
+          (r.names.length ? esc(r.names.join(", ")) : (r.used ? "Site/app" : "—")) + '</span></div>' +
         '<div><small>Último uso</small><span class="ar-when">' +
           (r.used ? fmtWhen(r.lastAt) : "—") + '</span></div>' +
-        '<div><small>Downloads</small><span class="ar-dl">' + r.downloads + '</span></div>' +
+        '<div><small>Usos</small><span class="ar-dl">' + Math.max(r.downloads, r.apiUses || 0) + '</span></div>' +
         '<div class="ar-actions">' +
           '<button type="button" class="ar-copy" data-copy="' + esc(r.key) + '">Copiar</button>' +
           (r.removed
@@ -996,6 +1029,7 @@
     renderUso();
   });
   usoOpenBtn.addEventListener("click", function(){
+    fetchUsoApi();
     usoSection.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 

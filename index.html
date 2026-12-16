@@ -141,13 +141,23 @@
   .ar-copy{min-height:44px; padding:0 16px; border-radius:12px; border:1px solid var(--line);
     background:var(--panel2); color:var(--text); font-weight:700; font-size:14px; white-space:nowrap}
   .ar-copy:hover{border-color:rgba(255,214,10,.6)}
+  .ar-actions{display:flex; flex-direction:column; gap:8px}
+  .ar-remove{min-height:44px; padding:0 16px; border-radius:12px; border:1px solid rgba(255,82,82,.5);
+    background:transparent; color:#ffb3b3; font-weight:700; font-size:14px; white-space:nowrap}
+  .ar-remove:hover{background:rgba(255,82,82,.12)}
+  .ar-remove:disabled{opacity:.45; cursor:not-allowed}
+  .uso-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+  .uso-actions .uso-clear{margin-top:0}
+  .uso-show-removed{min-height:44px; padding:0 16px; border-radius:12px;
+    border:1px solid var(--line); background:transparent; color:var(--muted); font-weight:700; font-size:14px}
   .uso-empty{color:var(--muted); text-align:center; padding:26px 10px; font-weight:600}
   .uso-clear{margin-top:18px; min-height:44px; padding:0 16px; border-radius:12px;
     border:1px solid rgba(255,82,82,.45); background:transparent; color:#ffb3b3; font-weight:700; font-size:14px}
   @media(max-width:900px){
     .uso-row{grid-template-columns:1fr 1fr}
     .ar-key{grid-column:1/-1}
-    .ar-copy{grid-column:1/-1; width:100%}
+    .ar-actions{grid-column:1/-1; flex-direction:row}
+    .ar-actions button{flex:1}
   }
   @media(max-width:560px){
     .uso-panel{padding:20px 16px}
@@ -361,7 +371,7 @@
             <p>Todas as chaves geradas, o app que cada uma libera e quem já usou.</p>
           </div>
         </div>
-        <div class="uso-note">Nesta versão do site, o uso fica registrado <b>só neste navegador/aparelho</b>. Chave usada em outro celular não aparece aqui até existir um servidor validando as chaves.</div>
+        <div class="uso-note">O uso mostrado aqui é o registrado <b>neste navegador/aparelho</b>. O botão <b>Remover</b> desativa a chave no servidor na hora — ela para de funcionar no site e nos apps.</div>
         <div class="uso-stats" id="uso-stats"></div>
         <div class="uso-tools">
           <div class="uso-filters" id="uso-filters" role="group" aria-label="Filtrar chaves">
@@ -371,12 +381,15 @@
             <button type="button" data-filter="ZAP">Zap Livre</button>
             <button type="button" data-filter="MAPA">Mapa</button>
             <button type="button" data-filter="used">Usadas</button>
-            <button type="button" data-filter="free">Não usadas</button>
+            <button type="button" data-filter="free">Sem uso</button>
           </div>
           <input class="uso-search" id="uso-search" type="search" placeholder="Buscar chave ou nome…" aria-label="Buscar chave ou nome">
         </div>
         <div class="uso-list" id="uso-list"></div>
-        <button class="uso-clear" id="uso-clear" type="button">Limpar registro de uso deste aparelho</button>
+        <div class="uso-actions">
+          <button class="uso-show-removed" id="uso-show-removed" type="button" hidden>Mostrar removidas</button>
+          <button class="uso-clear" id="uso-clear" type="button">Limpar registro de uso deste aparelho</button>
+        </div>
       </div>
     </div>
   </section>
@@ -564,6 +577,16 @@
 <script>
 (function(){
   "use strict";
+  // === API de chaves (tempo real) ===
+  // TROCAR AQUI quando o Worker sair: substituir SEU-SUBDOMINIO pelo
+  // subdominio real, ex.: "https://apps-carlos-api.carlos.workers.dev"
+  // Enquanto estiver o placeholder, o site usa so a validacao local.
+  var API_BASE_URL = "https://apps-carlos-api.150carlos1.workers.dev";
+  var API_TIMEOUT_MS = 4000;
+  var DIRECT_DOWNLOADS = {
+    zap: "downloads/ZapLivre-v2.3.apk",
+    mapa: "downloads/MapaParadas-v0.10.apk"
+  };
   // Links de download cifrados: cada um só abre com chave válida.
   var DL_BLOBS = {"zap":{"aaea9ffc5a2cf7aa736924d90bc52a62f55741c06c271e483233b54fe558d1da":"Sb8r7jYls4esO37dmdjBf5V/VZrgFUGBfO85M2/0KnJxZWaU0ElZZGBp","2964e50f2a2ca025cef2e7eba766e28782f63ace2682f988995711ae73c28a11":"nKwdgwWVpqWTxT9b3vt2dyQj/FBPIvvMToI1LTmpBgaRJzAIot+NalWE","9bc5d7c469ed2d6c3595cbb2ab1f26648721c4971b988548091838f650afd91e":"2LVreB4rh9VFLP5+5NzINmjhj0K+WADLdP87kZgJGDNGjQn8O79yZzKZ","0a5ce4360404cfab70ea81fbf876fc7b60ee0a52ca13c2c117afd956a0751832":"/yIt3s8OG3mqxkKTRQVZqkm10vAyWQnX5dGNu2pauYiCOgtBg6WQYe33","ad64ac5dbd3f79227f5da1e9b51dff71292dba9d1fc91a1fe95e9845268e8aa4":"JPoGo7I+FrHMRdzJwySD86T6TxaRHu6Hs94ExWW0hDqzM/mdpPDVAWJ8","1f28d0814066365f5a6721a8ebca90ede1ccf9bb2557f70e323f591318907d8b":"B/r0z2j3kzqIZaU8xErjGS9N1HbCx4WDteisD+uIkSj8BJh7H9ZyFKEk","71961e4ddab8dd51226a7df419ac026cccc42b16178e128fb5ca05803dbfcceb":"KqVF0AI/qM+bW5sU/+E+Vue6kvuxeMw1O3BMaKNrtc6wFSBeoy2OwFDv","852105de33149b81430f7812f791c116714818b7ed30e88e9dc3ae53053a522b":"sd3KS8K0+2gNfKZ4JFenDXciMdpivvCfq397YtRwuB7+muDTUTWCWDw+","9e0a05562a6adb3479fb877bd075783ae5d9b45d88eed3291b81a20480d1684d":"k1eX3yR0EgjRCMjhb2r4Fl5eJ/QWRp9zFkohwNN6mZqePqjR5UUhpvGw","8cf84da8833c5cda39ee7683c20837795b9961db3a336e040769d2f9cb3fd41c":"R5Hu1m5p4hXQKewSz+rm0Du6PfPsfrI/1aBZtFQyKYBZDBLqv7juAsMZ","fbe23106848c2b0a742c1c81d5bd93a584dc2c192173dffa4b0d97a5471d2a7f":"Tj7E20jYi5zICpki1tYwYeX/iIv0ch3ik4ZC+rMf33qu6AsvQThKZrm3","bf3920532c802757a1ffb7bbac1fdc9399da171b277871fe044a607ef78dcb33":"LIrYtwMmHnp0JzBlFzmjTy4aKNoq6pd6ZfARQFcOTbSlqPEQlaM3Kzoz","53461251c1eca1d0be425ec3b91b42e06ee8c0a5561835abffa961832c784893":"UNb4AGIroFg9PNwAsfyfpIeTLzzNGovGBxbnreI4IVbXmj4nazNLnX74","e75b3bc50dd3a120c5caeccde58eb49edb4969c9b82b5a3e86c6f365423c0e7a":"MxaShuEU0goSNRJ3zCrgObglvXrQXM8EWLF3FU9gEYK408cJckNns7Jf","0d260a3d82916591d7819447707b2a660cdefe9e1684fead3c78d001899ce60e":"vIOu47Zj0iTQiUXkX6BZLZTfDG8DgrH2Hj9MLjjmzE0XOxhoVPB3x/Uw","2e8874838476e9acf485e54ca2394f316f33acc28639c65ed4b6d9b497592ea4":"3WdnejcUNDCOmxQAyWlwHdLENRFcDTNK6RgSIhT9l5MYz58DU0DsFJUH","df70742729e5b1c2effc07dfb2fa3f648bdaf70d3d7e29b02b8f3fb1fa88f343":"quq9axsrytpaW+bWhMhte8ZvL6nVsIryxYv4kKkZMejwNbKQzvxvvOw2"},"mapa":{"aaea9ffc5a2cf7aa736924d90bc52a62f55741c06c271e483233b54fe558d1da":"Sb8r7jYls4esO37dmdjBf5V/VZrgFUGBfPg5M0LNPXJ1LHHV0wxHKyEy2bWhiA==","2964e50f2a2ca025cef2e7eba766e28782f63ace2682f988995711ae73c28a11":"nKwdgwWVpqWTxT9b3vt2dyQj/FBPIvvMTpU1LRSQEQaVbidJoZqTJRTfj6I/rA==","9bc5d7c469ed2d6c3595cbb2ab1f26648721c4971b988548091838f650afd91e":"2LVreB4rh9VFLP5+5NzINmjhj0K+WADLdOg7kbUwDzNCxB69OPpsKHPC+p42Pg==","0a5ce4360404cfab70ea81fbf876fc7b60ee0a52ca13c2c117afd956a0751832":"/yIt3s8OG3mqxkKTRQVZqkm10vAyWQnX5caNu0djroiGcxwAgOCOLqys2G1CSw==","ad64ac5dbd3f79227f5da1e9b51dff71292dba9d1fc91a1fe95e9845268e8aa4":"JPoGo7I+FrHMRdzJwySD86T6TxaRHu6Hs8kExUiNkzq3eu7cp7XLTiMnGXKP/A==","62ffead5efdab521a11aabf35187906b6a1823a7882adb8096f80c9bad1f2225":"Mm8hUGLi1V7RqbZb0kAN+7ip9pDEik5AuoEjtKt1RnmcDsuIY/kiErUtsxLRwg==","fe7bafd85221105e50d0b13a2203b39f1eecf62b0a1395a42a01df0042dd137b":"5AAIy+nkb3+XNafYcdFPcAH8g4w4RFF5/7MqxqNcD1K1Riqm8oDKxckJrpaKqA==","31dcc6a96c54e156865e6a5330ff6e54c7a9cb79849971d007f270c292d39933":"kSDLO9ahayn/yJsig8jJx1WpmuzPdU9VRZIUxoOM6cLXTYZQRp0pMjWAti1fSQ==","6d036917f76e969da9e084919fafc8addb0fdb7d4335d2deee142619491505d5":"RY4zi1CbG2erk/j9gp9mtDj/DzitL9WA4oWsVEqPgStPOcuYtwBHLj5gfP5ZQA==","19d5ae26e26d68e48958f3adbb0d8fb037c01f1278c432408c3bb942e9c6bccd":"NupC7E5hS+1ADEbEELaUDb4OFv7W+HCHHTRTiTViyUYVKa4YgG+2AK8LMIGZhA==","c1754c6e7c9bee766f4988a9141db2271243cb0b9ffe9be2ef3a540179896af4":"rwIE5GgtAbHw55FESs0cohacvQ110eqNsNg2wOGaUsw33l2dNYB1PJWYW/faNg==","708230a16eebf44257431380651cdd48aaa3b1a87a11382a372a72a9e0098572":"CQJI40zBfshVbMhIQ3IonyMOpYiZ6KyEygqHtVvFLL1dMmkfWgAEfWawxypKUw==","2eb7088439b13d537f221ccb2e8285f2ace2e1ae3d3d19f51176774c0eb8967d":"3uckx+iNf3IGfh0SbjAm4Ai21OupLA7JuDckQCfibfRPtxNYC6eVNw8Slx08wg==","2496545bcbdda98db883981b2ec12e794d301eba0af6a5bc326f44186702358e":"tJdYrqqmmvbNnB6JdZm9CaXTvMGknk1qhalgM04XNDulafbuBAg8r2iq9a1RQA==","52dd10d33ba96181a581db441296047454ce38c3106aaca35f70a3407dc1578b":"NYHgc8TQo5MnLKABosdUmarKYSeAYnNlaz1wcZB9/pajjYlnKmxh/6CpL/jTHA==","2e8874838476e9acf485e54ca2394f316f33acc28639c65ed4b6d9b497592ea4":"3WdnejcUNDCOmxQAyWlwHdLENRFcDTNK6Q8SIjnEgJMchohCUAXyW9RcAQP7RA==","df70742729e5b1c2effc07dfb2fa3f648bdaf70d3d7e29b02b8f3fb1fa88f343":"quq9axsrytpaW+bWhMhte8ZvL6nVsIryxZz4kIQgJuj0fKXRzblx861tDQA9Gg=="}};
   // Só as impressões digitais (SHA-256) das chaves ficam na página — as chaves em si, não.
@@ -578,6 +601,7 @@
   var STORE_KEY = "apps-do-carlos-chave";
   var STORE_NAME = "apps-do-carlos-nome";
   var STORE_USAGE = "apps-do-carlos-uso";
+  var STORE_REMOVED = "apps-do-carlos-removidas";
   var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg>';
   var DL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M4 20h16"/></svg>';
   var LABELS = { zap: "Baixar Zap Livre v2.3", mapa: "Baixar Mapa de Paradas v0.10" };
@@ -598,6 +622,7 @@
   var unlockedUrls = {};     // links decodificados, só dos apps que a chave libera
   var usoKeys = null;      // lista decodificada, só enquanto a seção está aberta
   var usoFilter = "all";
+  var usoShowRemoved = false;
 
   function normalize(k){ return String(k || "").trim().toUpperCase().replace(/[‐-―]/g, "-").replace(/[^A-Z0-9-]/g, ""); }
   function sha256(text){
@@ -616,6 +641,47 @@
       if (KEY_HASHES.mapa.indexOf(h) !== -1) return { scope: "mapa", hash: h };
       return null;
     }).catch(function(){ return null; });
+  }
+
+  // Valida primeiro na API. Retorna:
+  //  {status:"valid", scope, hash} | {status:"invalid"} | {status:"unavailable"}
+  function validateViaApi(key){
+    if (!API_BASE_URL || API_BASE_URL.indexOf("SEU-SUBDOMINIO") !== -1 || !window.fetch){
+      return Promise.resolve({ status: "unavailable" });
+    }
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, API_TIMEOUT_MS) : null;
+    return fetch(API_BASE_URL.replace(/\/$/, "") + "/v1/validate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: normalize(key), app: "site", event: "download" }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) return { status: "unavailable" };
+      return res.json().then(function(data){
+        if (!data || data.valid !== true) return { status: "invalid" };
+        var apps = Array.isArray(data.apps) ? data.apps : [];
+        var scope = apps.length >= 2 ? "both" : (apps[0] || null);
+        if (!scope) return { status: "invalid" };
+        return sha256(normalize(key)).then(function(h){
+          return { status: "valid", scope: scope, hash: h };
+        });
+      });
+    }).catch(function(){
+      if (timer) clearTimeout(timer);
+      return { status: "unavailable" };
+    });
+  }
+
+  // API primeiro; se ela estiver fora (ou placeholder), fallback local.
+  // Se a API responder que a chave e invalida, respeita a API (chave revogada).
+  function validateKey(key){
+    return validateViaApi(key).then(function(api){
+      if (api.status === "valid") return { scope: api.scope, hash: api.hash };
+      if (api.status === "invalid") return null;
+      return scopeOf(key);
+    });
   }
 
   function decryptBlob(key, blob, prefix){
@@ -646,7 +712,7 @@
     var apps = scope === "both" ? ["zap", "mapa"] : [scope];
     return Promise.all(apps.map(function(app){
       return decryptBlob(key, DL_BLOBS[app][hash], "APPS-CARLOS-DL|").then(function(url){
-        return { app: app, url: url };
+        return { app: app, url: url || DIRECT_DOWNLOADS[app] };
       });
     })).then(function(list){
       var urls = {};
@@ -761,6 +827,16 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
+  function getRemoved(){
+    try {
+      var raw = window.localStorage.getItem(STORE_REMOVED);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function setRemoved(list){
+    try { window.localStorage.setItem(STORE_REMOVED, JSON.stringify(list)); } catch (e) {}
+  }
   function renderUso(){
     if (!usoKeys) return;
     var usage = getUsage();
@@ -779,6 +855,8 @@
       });
       return {
         key: item.k, prefix: item.p, used: evs.length > 0,
+        removed: getRemoved().indexOf(keyId(item.k)) !== -1,
+        current: normalize(item.k) === normalize(currentKey),
         names: names, downloads: downloads,
         lastAt: evs.length ? evs[evs.length - 1].at : null
       };
@@ -792,7 +870,14 @@
       '<div class="uso-stat"><b>' + dlCount + '</b><span>downloads neste aparelho</span></div>';
 
     var q = usoSearch.value.trim().toUpperCase();
+    var showRemovedBtn = document.getElementById("uso-show-removed");
+    var removedCount = rows.filter(function(r){ return r.removed; }).length;
+    showRemovedBtn.hidden = removedCount === 0;
+    showRemovedBtn.textContent = usoShowRemoved
+      ? "Ocultar removidas (" + removedCount + ")"
+      : "Mostrar removidas (" + removedCount + ")";
     var visible = rows.filter(function(r){
+      if (r.removed && !usoShowRemoved) return false;
       if (usoFilter === "used" && !r.used) return false;
       if (usoFilter === "free" && r.used) return false;
       if (["CARLOS", "DOIS", "ZAP", "MAPA"].indexOf(usoFilter) !== -1 && r.prefix !== usoFilter) return false;
@@ -817,11 +902,49 @@
         '<div><small>Último uso</small><span class="ar-when">' +
           (r.used ? fmtWhen(r.lastAt) : "—") + '</span></div>' +
         '<div><small>Downloads</small><span class="ar-dl">' + r.downloads + '</span></div>' +
-        '<button type="button" class="ar-copy" data-copy="' + esc(r.key) + '">Copiar</button>' +
+        '<div class="ar-actions">' +
+          '<button type="button" class="ar-copy" data-copy="' + esc(r.key) + '">Copiar</button>' +
+          (r.removed
+            ? '<button type="button" class="ar-remove" data-restore="' + esc(r.key) + '">Restaurar</button>'
+            : '<button type="button" class="ar-remove" data-remove="' + esc(r.key) + '"' +
+              (r.current ? ' disabled title="Sua chave atual"' : '') + '>Remover</button>') +
+        '</div>' +
       '</div>';
     }).join("");
   }
   usoList.addEventListener("click", function(ev){
+    var removeBtn = ev.target.closest ? ev.target.closest("[data-remove]") : null;
+    if (removeBtn){
+      var removeKey = removeBtn.getAttribute("data-remove");
+      if (!window.confirm("Remover esta chave?\n\n" + removeKey +
+          "\n\nEla será desativada no servidor e para de funcionar no site e nos apps.")) return;
+      removeBtn.disabled = true;
+      removeBtn.textContent = "Removendo…";
+      fetch(API_BASE_URL.replace(/\/$/, "") + "/v1/admin/keys/deactivate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json",
+                   "Authorization": "Bearer " + currentKey },
+        body: JSON.stringify({ key: removeKey })
+      }).then(function(res){
+        if (!res.ok) throw new Error("http " + res.status);
+        var removed = getRemoved();
+        if (removed.indexOf(keyId(removeKey)) === -1) removed.push(keyId(removeKey));
+        setRemoved(removed);
+        renderUso();
+      }).catch(function(){
+        removeBtn.disabled = false;
+        removeBtn.textContent = "Remover";
+        window.alert("Não consegui desativar no servidor agora. Tenta de novo com internet.");
+      });
+      return;
+    }
+    var restoreBtn = ev.target.closest ? ev.target.closest("[data-restore]") : null;
+    if (restoreBtn){
+      var restoreId = keyId(restoreBtn.getAttribute("data-restore"));
+      setRemoved(getRemoved().filter(function(id){ return id !== restoreId; }));
+      renderUso();
+      return;
+    }
     var btn = ev.target.closest ? ev.target.closest("[data-copy]") : null;
     if (!btn) return;
     var key = btn.getAttribute("data-copy");
@@ -866,6 +989,10 @@
     try { window.localStorage.removeItem(STORE_USAGE); } catch (e) {}
     renderUso();
   });
+  document.getElementById("uso-show-removed").addEventListener("click", function(){
+    usoShowRemoved = !usoShowRemoved;
+    renderUso();
+  });
   usoOpenBtn.addEventListener("click", function(){
     usoSection.scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -875,7 +1002,7 @@
     var savedName = window.localStorage.getItem(STORE_NAME);
     if (savedName) nameInput.value = savedName;
     var saved = window.localStorage.getItem(STORE_KEY);
-    if (saved) scopeOf(saved).then(function(found){
+    if (saved) validateKey(saved).then(function(found){
       if (found){
         currentKey = normalize(saved);
         input.value = currentKey;
@@ -900,7 +1027,7 @@
       input.focus();
       return;
     }
-    scopeOf(input.value).then(function(found){
+    validateKey(input.value).then(function(found){
       if (!found){
         currentKey = "";
         apply(null);

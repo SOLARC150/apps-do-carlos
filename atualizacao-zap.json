@@ -1,8 +1,8 @@
 {
   "public": true,
-  "latest_version_code": 20,
-  "latest_version_name": "2.9",
-  "update_url": "https://solarc150.github.io/apps-do-carlos/downloads/ZapLivre-v2.9.apk",
-  "message": "Nova versão do Zap Livre disponível. Você tem 3 dias para atualizar.",
+  "latest_version_code": 28,
+  "latest_version_name": "3.7",
+  "update_url": "https://solarc150.github.io/apps-do-carlos/downloads/ZapEntregas-v3.7.apk",
+  "message": "Há uma nova atualização disponível.",
   "force_update": false
 }

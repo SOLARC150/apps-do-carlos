@@ -181,6 +181,25 @@ html[data-tema="escuro"] .blue{background:#1e3a8a;color:#bfdbfe}
 html[data-tema="escuro"] .gray{background:#334155;color:#e2e8f0}
 html[data-tema="escuro"] input:focus,html[data-tema="escuro"] textarea:focus,html[data-tema="escuro"] select:focus{box-shadow:0 0 0 4px rgba(59,130,246,.3)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Topo e barra inferior FIXOS, só o meio rola (16/12/2026) =====
+   Antes a barra inferior flutuava por cima da tela (margin negativa) e a
+   página podia rolar junto. Agora: topo, seletor de quinzena e barra de
+   baixo ocupam lugar fixo no layout (flex:none) e apenas a .screen do
+   meio rola (flex:1 + min-height:0 + overflow-y:auto). */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.wrap{height:100dvh;min-height:0}
+.phone{height:min(880px,100%);max-height:100%}
+.top,.qbar,.nav{flex:none}
+.qbar{position:relative;z-index:2}
+.screen{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:20px}
+.nav{position:relative;margin:8px 12px calc(12px + env(safe-area-inset-bottom));z-index:3}
+@media(max-width:520px){.wrap{height:100dvh}.phone{height:100dvh}}
+/* Aviso de PNR nova (toca som + notificação; toque abre as PNRs) */
+.pnr-aviso{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:10000;max-width:520px;margin:0 auto;background:linear-gradient(135deg,#b45309,#f97316);color:#fff;border:0;border-radius:20px;padding:16px 18px;text-align:left;box-shadow:0 22px 48px rgba(0,0,0,.42);cursor:pointer;font-family:inherit}
+.pnr-aviso b{display:block;font-size:18px;margin-bottom:3px}
+.pnr-aviso span{display:block;font-size:14px;line-height:1.4;opacity:.96}
+.pnr-aviso small{display:block;margin-top:8px;font-weight:800}
 </style></head><body>
 <div class="wrap"><div class="phone">
   <div class="top hidden" id="top"><div class="toprow">
@@ -313,6 +332,7 @@ html[data-tema="escuro"] input:focus,html[data-tema="escuro"] textarea:focus,htm
     <button data-s="romaneios" onclick="go('romaneios','Romaneios abertos')"><span>📦</span>Abertos</button>
   </nav>
 </div></div>
+<button class="pnr-aviso hidden" id="pnr-aviso" onclick="abrirPnrsDoAviso()" role="alert"></button>
 <div class="upd-overlay hidden" id="upd-overlay" role="alertdialog" aria-modal="true" aria-labelledby="upd-titulo">
   <div class="upd-box">
     <div style="font-size:44px">🔄</div>
@@ -533,6 +553,124 @@ async function redefinirSenha(){
   if(!r.ok){ erro.textContent=data.error||'Erro ao salvar'; return; }
   await carregar(); go('inicio','Olá, '+D.dashboard.nome); checarAtualizacao(true);
 }
+
+/* ===== PNR nova: som + vibração + notificação (16/12/2026) =====
+   Pedido do Carlos: quando uma PNR for lançada na planilha e entrar no
+   app/site, tem que tocar um som e aparecer notificação pelo app.
+   Como funciona: a importação da planilha cria a notificação da PNR no
+   banco; a tela já confere os dados a cada 5s (tempo real) e, ao ver uma
+   PNR/notificação de PNR ainda não avisada neste aparelho, toca o som,
+   vibra, mostra o aviso na tela e dispara a notificação do sistema
+   (Android pelo canal nativo; navegador pela Notification API, se a
+   pessoa tiver ativado). O que já foi avisado fica salvo no aparelho,
+   então não repete a cada conferência nem ao reabrir. Limite: com o
+   app/site fechado não há push (sem FCM); o aviso sai ao abrir. */
+let pnrAudioCtx=null;
+function desbloquearSomPnr(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    if(!pnrAudioCtx) pnrAudioCtx=new AC();
+    if(pnrAudioCtx.state==='suspended') pnrAudioCtx.resume().catch(()=>{});
+  }catch(e){}
+}
+document.addEventListener('pointerdown',desbloquearSomPnr,{passive:true});
+document.addEventListener('keydown',desbloquearSomPnr);
+function tocarSomPnr(){
+  desbloquearSomPnr();
+  try{
+    if(!pnrAudioCtx) return false;
+    const t0=pnrAudioCtx.currentTime+0.02;
+    // Três apitos curtos e bem audíveis (880/1175/880 Hz).
+    [[880,0],[1175,0.22],[880,0.44]].forEach(([freq,atraso])=>{
+      const osc=pnrAudioCtx.createOscillator(), ganho=pnrAudioCtx.createGain();
+      osc.type='sine'; osc.frequency.value=freq;
+      ganho.gain.setValueAtTime(0.0001,t0+atraso);
+      ganho.gain.exponentialRampToValueAtTime(0.5,t0+atraso+0.02);
+      ganho.gain.exponentialRampToValueAtTime(0.0001,t0+atraso+0.19);
+      osc.connect(ganho).connect(pnrAudioCtx.destination);
+      osc.start(t0+atraso); osc.stop(t0+atraso+0.21);
+    });
+    return true;
+  }catch(e){ return false; }
+}
+function chavePnr(p){ return String(p.id||('nf-'+p.nf+'-rota-'+p.rota)); }
+function pnrsJaAvisadas(){
+  try{ return new Set(JSON.parse(localStorage.getItem('pnrAvisadas')||'[]')); }
+  catch(e){ return new Set(); }
+}
+function salvarPnrsAvisadas(set){
+  try{ localStorage.setItem('pnrAvisadas',JSON.stringify([...set].slice(-200))); }catch(e){}
+}
+let pnrAvisoTimer=null;
+function mostrarAvisoPnr(novas){
+  const el=document.getElementById('pnr-aviso');
+  if(!el||!novas.length) return;
+  const p=novas[0];
+  const titulo=novas.length>1?('⚠️ '+novas.length+' PNRs novas'):'⚠️ PNR nova';
+  const detalhe=novas.length>1
+    ? 'Foram lançadas PNRs para você. Toque para ver os detalhes.'
+    : ('NF '+p.nf+(p.rota?' • Rota '+p.rota:'')+(p.valor!=null?' • '+brl(p.valor):'')+'. Toque para ver os detalhes.');
+  el.innerHTML='<b>'+esc(titulo)+'</b><span>'+esc(detalhe)+'</span><small>Toque para abrir as PNRs ›</small>';
+  el.classList.remove('hidden');
+  clearTimeout(pnrAvisoTimer);
+  pnrAvisoTimer=setTimeout(()=>el.classList.add('hidden'),30000);
+  return {titulo,detalhe};
+}
+function notificarSistemaPnr(titulo,texto){
+  // App Android: canal nativo com som/vibração do sistema.
+  try{
+    if(window.AndroidMotoristas&&window.AndroidMotoristas.notificarPnr){
+      window.AndroidMotoristas.notificarPnr(titulo,texto);
+      return;
+    }
+  }catch(e){}
+  // Site/navegador: notificação do sistema se já autorizada.
+  try{
+    if('Notification' in window&&Notification.permission==='granted'){
+      const n=new Notification(titulo,{body:texto,tag:'pnr-motoristas',renotify:true});
+      n.onclick=()=>{ try{window.focus();}catch(e){} abrirPnrsDoAviso(); n.close(); };
+    }
+  }catch(e){}
+}
+async function marcarNotificacoesPnrLidas(){
+  try{
+    await fetch(API_BASE+'/api/notificacoes/lidas',{method:'POST',
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+      body:JSON.stringify({tipo:'pnr'})});
+  }catch(e){}
+}
+function abrirPnrsDoAviso(){
+  const el=document.getElementById('pnr-aviso');
+  if(el) el.classList.add('hidden');
+  marcarNotificacoesPnrLidas();
+  go('pnrs','PNRs');
+}
+function conferirPnrNova(novo){
+  try{
+    if(!token||!novo||!Array.isArray(novo.pnrs)) return;
+    const avisadas=pnrsJaAvisadas();
+    const notifPnr=(novo.notificacoes||[]).filter(n=>/pnr/i.test(n.titulo||''));
+    // PNR que entrou (em aberto ou para descontar) e ainda não avisada,
+    // ou notificação de PNR não lida correspondente.
+    const novas=novo.pnrs.filter(p=>p.status!=='resolvida'&&!avisadas.has(chavePnr(p)));
+    if(!novas.length){
+      // Sem PNR nova: só registra as já resolvidas para nunca avisar depois.
+      let mudou=false;
+      for(const p of novo.pnrs) if(!avisadas.has(chavePnr(p))){avisadas.add(chavePnr(p));mudou=true;}
+      if(mudou) salvarPnrsAvisadas(avisadas);
+      return;
+    }
+    for(const p of novas) avisadas.add(chavePnr(p));
+    salvarPnrsAvisadas(avisadas);
+    const aviso=mostrarAvisoPnr(novas);
+    tocarSomPnr();
+    try{ if(navigator.vibrate) navigator.vibrate([250,120,250,120,400]); }catch(e){}
+    if(aviso) notificarSistemaPnr(aviso.titulo,aviso.detalhe);
+    void notifPnr;
+  }catch(e){}
+}
+
 let carregarPromise=null;
 async function carregar(){
   // Uma leitura por vez: login, troca de aba e ciclo automático não
@@ -544,6 +682,7 @@ async function carregar(){
     const novo = {dashboard,rotas,pnrs,romaneios,notificacoes,buscas};
     const mudou = JSON.stringify(novo) !== JSON.stringify(D);
     D = novo;
+    conferirPnrNova(novo);
     registrarQuinzenas();
     document.getElementById('badge-user').textContent = dashboard.nome+' • Quinzena '+quinzenaLabel(quinzenaAtual());
     document.getElementById('bell-count').textContent = dashboard.notificacoesNaoLidas;
@@ -751,9 +890,20 @@ async function salvarPerfil(){
   await carregar();
 }
 async function ativarPush(){
+  desbloquearSomPnr();
+  // App Android: pede a permissão de notificação do sistema (canal PNR).
+  try{
+    if(window.AndroidMotoristas&&window.AndroidMotoristas.pedirPermissaoNotificacao){
+      window.AndroidMotoristas.pedirPermissaoNotificacao();
+      tocarSomPnr();
+      alert('Notificações de PNR ativadas neste aparelho: quando uma PNR nova for lançada, o app toca um som e avisa aqui.');
+      return;
+    }
+  }catch(e){}
   if(!('Notification' in window)) return alert('Este aparelho não suporta notificações web.');
   const perm = await Notification.requestPermission();
-  if(perm==='granted') new Notification('App dos Motoristas',{body:'Notificações ativadas neste aparelho.'});
+  if(perm==='granted'){ tocarSomPnr(); new Notification('App dos Motoristas',{body:'Notificações ativadas: PNR nova toca som e avisa aqui.'}); }
+  else alert('Permissão de notificação não concedida. O aviso com som continua aparecendo dentro do app/site aberto.');
 }
 
 let adminAssinatura='', adminDados=null, adminPromise=null;
@@ -899,7 +1049,7 @@ async function cadastrarLoginDados(username,nome){
    dia civil local, com "Atualizar" e "Mais tarde". Depois de 3 dias vira
    obrigatório: sem "Mais tarde", sem fechar, só "Atualizar", e reaparece
    a cada abertura até atualizar. */
-const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.20) — manter igual ao AndroidManifest
+const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.21) — manter igual ao AndroidManifest
 const UPD_PRAZO_MS = 3 * 24 * 60 * 60 * 1000;
 
 /*UPD-LOGIC-START*/
@@ -1076,7 +1226,7 @@ document.getElementById('lembrar').checked=localStorage.getItem('lembrarLogin')=
 if(token) carregar().then(()=>go('inicio','Olá, '+D.dashboard.nome)).catch(()=>mostrarRedefinir());
 </script>
 <script>
-const WEB_VERSAO = '6927c18f690197ee';
+const WEB_VERSAO = 'efa8a0c67ca04e7b';
 let conferindoVersaoWeb = false;
 async function conferirVersaoWeb(){
   if(conferindoVersaoWeb || document.visibilityState !== 'visible') return;

@@ -200,6 +200,21 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .pnr-aviso b{display:block;font-size:18px;margin-bottom:3px}
 .pnr-aviso span{display:block;font-size:14px;line-height:1.4;opacity:.96}
 .pnr-aviso small{display:block;margin-top:8px;font-weight:800}
+/* Puxar para atualizar (pull-to-refresh, 16/12/2026): no topo da aba,
+   arrastar o dedo para baixo bastante e soltar busca os dados na hora,
+   sem esperar o ciclo de 5s. O indicador aparece no espaço que abre
+   entre o topo fixo e o conteúdo, que desce junto com o dedo. */
+.phone{position:relative}
+.ptr{position:absolute;left:50%;z-index:5;display:flex;align-items:center;gap:8px;background:#fff;color:#1e40af;border:1px solid #bfdbfe;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;box-shadow:0 10px 24px rgba(15,23,42,.18);opacity:0;pointer-events:none;transform:translate(-50%,-8px);white-space:nowrap}
+.ptr .ptr-seta{display:inline-block;font-size:16px;line-height:1;transition:transform .15s}
+.ptr.pronto .ptr-seta{transform:rotate(180deg)}
+.ptr .ptr-spin{display:none;width:16px;height:16px;border-radius:50%;border:3px solid #bfdbfe;border-top-color:#2563eb;animation:ptrgirar .7s linear infinite}
+.ptr.atualizando .ptr-seta{display:none}
+.ptr.atualizando .ptr-spin{display:block}
+@keyframes ptrgirar{to{transform:rotate(360deg)}}
+html[data-tema="escuro"] .ptr{background:#1c2942;color:#bfdbfe;border-color:#2b3b57}
+.screen.ptr-mexendo{transition:none}
+.screen.ptr-voltando{transition:transform .25s ease}
 </style></head><body>
 <div class="wrap"><div class="phone">
   <div class="top hidden" id="top"><div class="toprow">
@@ -331,6 +346,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
     <button data-s="pnrs" onclick="go('pnrs','PNRs')"><span>⚠️</span>PNRs</button>
     <button data-s="romaneios" onclick="go('romaneios','Romaneios abertos')"><span>📦</span>Abertos</button>
   </nav>
+  <div class="ptr" id="ptr" aria-live="polite"><span class="ptr-seta">↓</span><span class="ptr-spin"></span><span id="ptr-texto">Puxe para atualizar</span></div>
 </div></div>
 <button class="pnr-aviso hidden" id="pnr-aviso" onclick="abrirPnrsDoAviso()" role="alert"></button>
 <div class="upd-overlay hidden" id="upd-overlay" role="alertdialog" aria-modal="true" aria-labelledby="upd-titulo">
@@ -701,11 +717,11 @@ async function carregar(){
    corpos das telas e o Admin, sem reconstruir campos sendo preenchidos. */
 let autoAtualizando=false, autoUltima=0, detalheAtual=null;
 async function atualizarDadosSozinho(forcar){
-  if(!token || !D.dashboard || autoAtualizando || document.visibilityState!=='visible') return;
-  if(!forcar && Date.now()-autoUltima < 2500) return;
+  if(!token || !D.dashboard || autoAtualizando || document.visibilityState!=='visible') return false;
+  if(!forcar && Date.now()-autoUltima < 2500) return false;
   const ativa=document.querySelector('.screen.active');
   const tela=ativa?ativa.id:'';
-  if(['login','redefinir'].includes(tela)) return;
+  if(['login','redefinir'].includes(tela)) return false;
   autoAtualizando=true; autoUltima=Date.now();
   const rolagem=ativa?ativa.scrollTop:0;
   try{
@@ -725,7 +741,8 @@ async function atualizarDadosSozinho(forcar){
       const atual=document.querySelector('.screen.active');
       if(atual && atual.id===tela) atual.scrollTop=rolagem;
     }
-  }catch(e){ /* sem internet/erro passageiro: o próximo ciclo tenta de novo */ }
+    return true;
+  }catch(e){ /* sem internet/erro passageiro: o próximo ciclo tenta de novo */ return false; }
   finally{ autoAtualizando=false; }
 }
 let ultimoTempoReal=0;
@@ -745,6 +762,93 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('focus',atualizarAgoraTempoReal);
 window.addEventListener('pageshow',atualizarAgoraTempoReal);
 window.addEventListener('online',atualizarAgoraTempoReal);
+
+/* Puxar para atualizar: só no topo da aba (scrollTop 0), dedo descendo
+   bastante (>= 90px) e soltando. Telas de formulário ficam de fora para
+   não atrapalhar digitação. Atualiza a aba atual na hora (mesma leitura
+   do tempo real, que também cobre Admin e detalhes) e, no site, confere
+   se saiu tela nova publicada. */
+const PTR_TELAS=['inicio','rotas','rota-detalhe','receber','pnrs','pnr-detalhe','romaneios','admin','notificacoes'];
+const PTR_LIMITE=90;
+let ptr=null, ptrAtualizando=false;
+function ptrElementos(){ return {caixa:document.getElementById('ptr'),texto:document.getElementById('ptr-texto')}; }
+function ptrMostrar(tela,dist,pronto){
+  const {caixa,texto}=ptrElementos();
+  const descida=Math.min(dist*0.55,72);
+  caixa.style.top=(tela.offsetTop+8)+'px';
+  caixa.style.opacity=String(Math.min(1,dist/45));
+  caixa.style.transform='translate(-50%,'+(descida-8)+'px)';
+  caixa.classList.toggle('pronto',!!pronto);
+  texto.textContent=pronto?'Solte para atualizar':'Puxe para atualizar';
+  tela.classList.add('ptr-mexendo'); tela.classList.remove('ptr-voltando');
+  tela.style.transform='translateY('+descida+'px)';
+}
+function ptrEsconder(tela){
+  const {caixa}=ptrElementos();
+  caixa.classList.remove('pronto','atualizando');
+  caixa.style.opacity='0';
+  caixa.style.transform='translate(-50%,-8px)';
+  if(tela){ tela.classList.remove('ptr-mexendo'); tela.classList.add('ptr-voltando'); tela.style.transform=''; }
+}
+async function ptrAtualizar(tela){
+  ptrAtualizando=true;
+  const {caixa,texto}=ptrElementos();
+  caixa.style.top=(tela.offsetTop+8)+'px';
+  caixa.style.opacity='1';
+  caixa.style.transform='translate(-50%,10px)';
+  caixa.classList.remove('pronto'); caixa.classList.add('atualizando');
+  texto.textContent='Atualizando…';
+  tela.classList.remove('ptr-mexendo'); tela.classList.add('ptr-voltando');
+  tela.style.transform='translateY(46px)';
+  let ok=false;
+  try{
+    // Se o ciclo de 5s estiver no meio, espera ele acabar e busca de novo,
+    // para o gesto sempre trazer o dado mais novo possível.
+    for(let i=0;i<40 && autoAtualizando;i++) await new Promise(r=>setTimeout(r,200));
+    autoUltima=0;
+    ok=await atualizarDadosSozinho(true);
+    if(typeof conferirVersaoWeb==='function') conferirVersaoWeb();
+  }catch(e){ ok=false; }
+  caixa.classList.remove('atualizando');
+  texto.textContent=ok?'Atualizado ✓':'Sem conexão — tente de novo';
+  if(navigator.vibrate){ try{ navigator.vibrate(ok?30:[60,40,60]); }catch(e){} }
+  setTimeout(()=>{ ptrEsconder(tela); ptrAtualizando=false; },ok?700:1400);
+}
+document.querySelectorAll('.screen').forEach(tela=>{
+  tela.addEventListener('touchstart',e=>{
+    ptr=null;
+    if(ptrAtualizando || !token || !PTR_TELAS.includes(tela.id)) return;
+    if(e.touches.length!==1 || tela.scrollTop>0) return;
+    if(e.target.closest('input,textarea,select')) return;
+    ptr={tela,y0:e.touches[0].clientY,x0:e.touches[0].clientX,dist:0,ativo:false};
+  },{passive:true});
+  tela.addEventListener('touchmove',e=>{
+    if(!ptr || ptr.tela!==tela || e.touches.length!==1) return;
+    const dy=e.touches[0].clientY-ptr.y0, dx=e.touches[0].clientX-ptr.x0;
+    if(!ptr.ativo){
+      if(dy<12 || Math.abs(dx)>Math.abs(dy)) { if(dy<-6) ptr=null; return; }
+      if(tela.scrollTop>0){ ptr=null; return; }
+      ptr.ativo=true;
+    }
+    if(dy<=0){ ptr.dist=0; ptrMostrar(tela,0,false); return; }
+    e.preventDefault(); // segura a rolagem enquanto puxa
+    ptr.dist=dy;
+    ptrMostrar(tela,dy,dy>=PTR_LIMITE);
+  },{passive:false});
+  const soltar=()=>{
+    if(!ptr || ptr.tela!==tela) return;
+    const {dist,ativo}=ptr; ptr=null;
+    if(!ativo) return;
+    // O arrasto não pode virar toque no card/botão embaixo do dedo.
+    const bloquear=ev=>{ ev.preventDefault(); ev.stopPropagation(); };
+    document.addEventListener('click',bloquear,{capture:true,once:true});
+    setTimeout(()=>document.removeEventListener('click',bloquear,{capture:true}),400);
+    if(dist>=PTR_LIMITE) ptrAtualizar(tela);
+    else ptrEsconder(tela);
+  };
+  tela.addEventListener('touchend',soltar,{passive:true});
+  tela.addEventListener('touchcancel',soltar,{passive:true});
+});
 const pillStatus = s => ({'Em andamento':'amber','Concluída':'green'}[s]||'gray');
 const pnrLabel = s => ({em_aberto:'Em aberto',resolvida:'Resolvida',descontar:'Descontar'}[s]||s);
 const pnrPill = s => ({em_aberto:'amber',resolvida:'green',descontar:'red'}[s]||'gray');
@@ -1049,7 +1153,7 @@ async function cadastrarLoginDados(username,nome){
    dia civil local, com "Atualizar" e "Mais tarde". Depois de 3 dias vira
    obrigatório: sem "Mais tarde", sem fechar, só "Atualizar", e reaparece
    a cada abertura até atualizar. */
-const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.21) — manter igual ao AndroidManifest
+const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.22) — manter igual ao AndroidManifest
 const UPD_PRAZO_MS = 3 * 24 * 60 * 60 * 1000;
 
 /*UPD-LOGIC-START*/
@@ -1226,7 +1330,7 @@ document.getElementById('lembrar').checked=localStorage.getItem('lembrarLogin')=
 if(token) carregar().then(()=>go('inicio','Olá, '+D.dashboard.nome)).catch(()=>mostrarRedefinir());
 </script>
 <script>
-const WEB_VERSAO = 'efa8a0c67ca04e7b';
+const WEB_VERSAO = '3529e93a24041f10';
 let conferindoVersaoWeb = false;
 async function conferirVersaoWeb(){
   if(conferindoVersaoWeb || document.visibilityState !== 'visible') return;

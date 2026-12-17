@@ -559,7 +559,8 @@ function render(){
   document.getElementById('romaneios-body').innerHTML = D.romaneios.length ? D.romaneios.map(r=>`
     <div class="card"><div class="row"><h3>Romaneio ${esc(r.id)}</h3>
     <span class="pill ${r.pendentes?'amber':'blue'}">${r.pendentes?'Pendente':'Em rota'}</span></div>
-    <p class="muted">${r.entregas} entregas • ${r.entregues} entregues • ${r.emRota} em rota • ${r.pendentes} pendente por insucesso</p>
+    <p class="muted">${r.data?esc(r.data)+' • ':''}${r.entregas} entregas • ${r.entregues} entregues • ${r.emRota} em rota • ${r.pendentes} pendente por insucesso</p>
+    ${r.valor!=null?`<div class="row"><span>Valor do romaneio</span><b>${brl(r.valor)}</b></div>`:''}
     <div class="progress"><i style="width:${Math.round(r.entregues/r.entregas*100)}%"></i></div>
     ${r.obs?`<p class="muted">${esc(r.obs)}</p>`:''}</div>`).join('') : '<div class="card"><p class="muted">Nenhum romaneio aberto na última conferência.</p></div>';
   document.getElementById('notif-body').innerHTML = D.notificacoes.map(n=>`
@@ -937,7 +938,7 @@ document.getElementById('admin-btn').classList.toggle('hidden',papel!=='admin');
 if(token) carregar().then(()=>go('inicio','Olá, '+D.dashboard.nome)).catch(()=>mostrarRedefinir());
 </script>
 <script>
-const WEB_VERSAO = 'dedb2112643989b9';
+const WEB_VERSAO = 'd85095d6a03c1ba9';
 let conferindoVersaoWeb = false;
 async function conferirVersaoWeb(){
   if(conferindoVersaoWeb || document.visibilityState !== 'visible') return;

@@ -921,7 +921,7 @@ function render(){
     ${r.valor!=null?`<div class="row"><span>Valor do romaneio</span><b>${brl(r.valor)}</b></div>`:''}
     <div class="progress"><i style="width:${Math.round(r.entregues/r.entregas*100)}%"></i></div>
     ${r.obs?`<p class="muted">${esc(r.obs)}</p>`:''}
-    ${r.temPdf?`<button class="btn btn2" onclick="baixarPdf('${esc(r.id)}')">⬇️ Baixar PDF do romaneio</button>`:`<p class="muted">PDF original ainda não lançado no Drive.</p>`}</div>`).join('') : '<div class="card"><p class="muted">Nenhum romaneio aberto na última conferência.</p></div>';
+    <button class="btn btn2" onclick="baixarPdf('${esc(r.id)}')">⬇️ Baixar PDF do romaneio</button></div>`).join('') : '<div class="card"><p class="muted">Nenhum romaneio aberto na última conferência.</p></div>';
   document.getElementById('notif-body').innerHTML = D.notificacoes.map(n=>`
     <div class="card"><div class="row"><h3>${esc(n.titulo)}</h3>${n.lida?'':'<span class="pill blue">Novo</span>'}</div>
     <p class="muted">${esc(n.texto)}</p></div>`).join('');
@@ -935,7 +935,7 @@ function openRoute(i){
     <p class="muted">${esc(r.data)} • ${r.pacotes} pacotes • ${r.nfs} NFs</p>
     <div class="card"><div class="row"><span>Conta</span><b>${esc(r.conta||'—')}</b></div>
     <div class="row"><span>Motorista</span><b>${esc((D.dashboard&&D.dashboard.nome)||'—')}</b></div></div>
-    ${r.temPdf?`<button class="btn btn2" style="margin-bottom:14px" onclick="baixarPdf('${esc(r.id)}')">⬇️ Baixar PDF do romaneio</button>`:`<p class="muted" style="margin-bottom:14px">PDF original ainda não lançado no Drive.</p>`}
+    <button class="btn btn2" style="margin-bottom:14px" onclick="baixarPdf('${esc(r.id)}')">⬇️ Baixar PDF do romaneio</button>
     <div class="grid">
       <div class="card stat"><div class="label">NFs</div><div class="num">${r.nfs}</div><div class="muted">Valor: ${brl(r.valor)}</div></div>
       <div class="card stat"><div class="label">Pacotes feitos / entregues</div><div class="num">${r.entregues}</div><div class="muted">de ${r.pacotes} pacotes</div></div>
@@ -956,8 +956,15 @@ async function baixarPdf(id){
       alert(msg); return;
     }
     const blob = await r.blob();
+    const nome = 'MAGALOG - '+id+'.pdf';
+    if(window.AndroidMotoristas && AndroidMotoristas.salvarPdf){
+      const buf = new Uint8Array(await blob.arrayBuffer()); let bin='';
+      for(let i=0;i<buf.length;i+=32768) bin += String.fromCharCode.apply(null, buf.subarray(i,i+32768));
+      AndroidMotoristas.salvarPdf(nome, btoa(bin)); return;
+    }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = 'MAGALOG - '+id+'.pdf'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   }catch(e){ alert('Não consegui baixar o PDF. Confira a internet e tente de novo.'); }
 }
 function openPnr(i){
@@ -1166,7 +1173,7 @@ async function cadastrarLoginDados(username,nome){
    dia civil local, com "Atualizar" e "Mais tarde". Depois de 3 dias vira
    obrigatório: sem "Mais tarde", sem fechar, só "Atualizar", e reaparece
    a cada abertura até atualizar. */
-const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.24) — manter igual ao AndroidManifest
+const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.25) — manter igual ao AndroidManifest
 const UPD_PRAZO_MS = 3 * 24 * 60 * 60 * 1000;
 
 /*UPD-LOGIC-START*/
@@ -1343,7 +1350,7 @@ document.getElementById('lembrar').checked=localStorage.getItem('lembrarLogin')=
 if(token) carregar().then(()=>go('inicio','Olá, '+D.dashboard.nome)).catch(()=>mostrarRedefinir());
 </script>
 <script>
-const WEB_VERSAO = '914081e8b02bc1e2';
+const WEB_VERSAO = '778aa463922de6c8';
 let conferindoVersaoWeb = false;
 async function conferirVersaoWeb(){
   if(conferindoVersaoWeb || document.visibilityState !== 'visible') return;

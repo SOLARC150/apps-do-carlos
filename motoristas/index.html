@@ -562,7 +562,8 @@ function render(){
     <p class="muted">${r.data?esc(r.data)+' • ':''}${r.entregas} entregas • ${r.entregues} entregues • ${r.emRota} em rota • ${r.pendentes} pendente por insucesso</p>
     ${r.valor!=null?`<div class="row"><span>Valor do romaneio</span><b>${brl(r.valor)}</b></div>`:''}
     <div class="progress"><i style="width:${Math.round(r.entregues/r.entregas*100)}%"></i></div>
-    ${r.obs?`<p class="muted">${esc(r.obs)}</p>`:''}</div>`).join('') : '<div class="card"><p class="muted">Nenhum romaneio aberto na última conferência.</p></div>';
+    ${r.obs?`<p class="muted">${esc(r.obs)}</p>`:''}
+    ${r.temPdf?`<button class="btn btn2" onclick="baixarPdf('${esc(r.id)}')">⬇️ Baixar PDF do romaneio</button>`:`<p class="muted">PDF original ainda não lançado no Drive.</p>`}</div>`).join('') : '<div class="card"><p class="muted">Nenhum romaneio aberto na última conferência.</p></div>';
   document.getElementById('notif-body').innerHTML = D.notificacoes.map(n=>`
     <div class="card"><div class="row"><h3>${esc(n.titulo)}</h3>${n.lida?'':'<span class="pill blue">Novo</span>'}</div>
     <p class="muted">${esc(n.texto)}</p></div>`).join('');
@@ -574,7 +575,9 @@ function openRoute(i){
     <button class="back" onclick="go('rotas','Minhas rotas')">‹ Voltar para rotas</button>
     <div class="row"><h2>Rota ${esc(r.id)}</h2><span class="pill ${pillStatus(r.status)}">${esc(r.status)}</span></div>
     <p class="muted">${esc(r.data)} • ${r.pacotes} pacotes • ${r.nfs} NFs</p>
-    <button class="btn btn2" style="margin-bottom:14px" onclick="baixarPdf('${esc(r.id)}')">⬇️ Baixar PDF do romaneio</button>
+    <div class="card"><div class="row"><span>Conta</span><b>${esc(r.conta||'—')}</b></div>
+    <div class="row"><span>Motorista</span><b>${esc((D.dashboard&&D.dashboard.nome)||'—')}</b></div></div>
+    ${r.temPdf?`<button class="btn btn2" style="margin-bottom:14px" onclick="baixarPdf('${esc(r.id)}')">⬇️ Baixar PDF do romaneio</button>`:`<p class="muted" style="margin-bottom:14px">PDF original ainda não lançado no Drive.</p>`}
     <div class="grid">
       <div class="card stat"><div class="label">NFs</div><div class="num">${r.nfs}</div><div class="muted">Valor: ${brl(r.valor)}</div></div>
       <div class="card stat"><div class="label">Pacotes feitos / entregues</div><div class="num">${r.entregues}</div><div class="muted">de ${r.pacotes} pacotes</div></div>
@@ -587,10 +590,17 @@ function openRoute(i){
   go('rota-detalhe','Detalhe da rota');
 }
 async function baixarPdf(id){
-  const r = await fetch(API_BASE+'/api/rotas/'+id+'/pdf',{headers:{Authorization:'Bearer '+token}});
-  const blob = await r.blob();
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = 'romaneio-'+id+'.pdf'; a.click(); URL.revokeObjectURL(a.href);
+  try{
+    const r = await fetch(API_BASE+'/api/rotas/'+id+'/pdf',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+    if(!r.ok){
+      let msg='Não consegui baixar o PDF original do romaneio.';
+      try{ const d=await r.json(); if(d&&d.error) msg=d.error; }catch(e){}
+      alert(msg); return;
+    }
+    const blob = await r.blob();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'MAGALOG - '+id+'.pdf'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }catch(e){ alert('Não consegui baixar o PDF. Confira a internet e tente de novo.'); }
 }
 function openPnr(i){
   const p=(window._pnrsF||D.pnrs)[i];
@@ -663,7 +673,8 @@ async function abrirAdmin(preservar){
   adminAssinatura=assinatura; adminDados=a0;
   const a={...a0, rotas:filtrarQuinzena(a0.rotas), pnrs:filtrarQuinzena(a0.pnrs)};
   a.buscas=filtrarQuinzena(a0.buscas||[]);
-  a.totalPagar=a.rotas.reduce((x,r)=>x+(r.valor||0),0)+a.buscas.reduce((x,b)=>x+b.valor,0)-a.pnrs.filter(x=>x.status==='descontar').reduce((x,y)=>x+y.valor,0);
+  const rotasIndefinidas=a.rotas.filter(r=>r.userId==='indefinido'||r.motoristaUsername==='indefinido');
+  a.totalPagar=a.rotas.filter(r=>!rotasIndefinidas.includes(r)).reduce((x,r)=>x+(r.valor||0),0)+a.buscas.reduce((x,b)=>x+b.valor,0)-a.pnrs.filter(x=>x.status==='descontar').reduce((x,y)=>x+y.valor,0);
   a.motoristas=a0.motoristas.map(m=>{const rs=a.rotas.filter(r=>r.motorista===m.nome);
     const desc=a.pnrs.filter(x=>x.motorista===m.nome&&x.status==='descontar').reduce((x,y)=>x+y.valor,0);
     const busca=a.buscas.filter(b=>b.motorista===m.nome).reduce((x,b)=>x+b.valor,0);
@@ -675,13 +686,20 @@ async function abrirAdmin(preservar){
       <div class="card"><div class="label">Rotas</div><div class="num">${a.rotas.length}</div><div class="muted">${a.rotas.reduce((x,r)=>x+r.nfs,0)} NFs</div></div>
       <div class="card"><div class="label">PNRs em aberto</div><div class="num">${a.pnrs.filter(x=>x.status==='em_aberto').length}</div><div class="muted">${brl(a.pnrs.filter(x=>x.status==='em_aberto').reduce((x,y)=>x+y.valor,0))}</div></div>
     </div>
-    <p class="muted">Quinzena: ${quinzenaLabel(quinzenaSel)}</p><h3>Motoristas e valores</h3>
+    <p class="muted">Quinzena: ${quinzenaLabel(quinzenaSel)}</p>
+    ${rotasIndefinidas.length?`<div class="card"><div class="row"><h3>Motorista indefinido</h3><b>${rotasIndefinidas.length} rota(s)</b></div><p class="muted">${brl(rotasIndefinidas.reduce((x,r)=>x+(r.valor||0),0))} fora do total a pagar até definir o motorista.</p></div>`:''}
+    <h3>Motoristas e valores</h3>
     ${a.motoristas.map(m=>`<div class="card"><div class="row"><h3>${esc(m.nome)}</h3><b>${brl(m.aReceber)}</b></div>
       <p class="muted">${m.rotas} rotas • ${m.nfs} NFs${m.busca?' • busca '+brl(m.busca):''} • Pix: ${esc(m.pix||'não cadastrado')}${m.mustChangePassword?' • ⚠️ aguardando ativação/troca de senha':''}<br>Login: e-mail ${esc(m.email||'não cadastrado')} • CPF ${m.cpfCadastrado?'cadastrado ✓':'não cadastrado'}</p><button class="btn secondary" onclick="gerarCodigo('${esc(m.username)}','${esc(m.nome)}')">🔑 Gerar código de ativação</button> <button class="btn secondary" onclick='editarConta(${JSON.stringify(m).replace(/'/g,"&#39;")})'>✏️ Editar conta</button></div>`).join('')}
     <h3>Rotas recentes</h3>
     ${a.rotas.map(r=>`<div class="card"><div class="row"><h3>Rota ${esc(r.id)}</h3><span class="pill ${pillStatus(r.status)}">${esc(r.status)}</span></div>
-      <p class="muted">${esc(r.motorista)} • ${esc(r.data)} • ${r.pacotes} pacotes • ${r.nfs} NFs • ${r.entregues} entregues • ${r.emRota} em rota • ${r.insucessos} insucesso(s)</p>
-      <div class="row"><span>Valor</span><b>${brl(r.valor)}</b></div></div>`).join('')}
+      <p class="muted">${esc(r.motorista)} • Conta: ${esc(r.conta||'—')} • ${esc(r.data)} • ${r.pacotes} pacotes • ${r.nfs} NFs • ${r.entregues} entregues • ${r.emRota} em rota • ${r.insucessos} insucesso(s)</p>
+      <div class="row"><span>Valor</span><b>${brl(r.valor)}</b></div>
+      <label class="label" style="margin-top:10px">Motorista da rota</label>
+      <select class="contato-sel" onchange="trocarMotoristaRota('${esc(r.id)}','${esc(r.userId)}',this)">
+        <option value="indefinido" ${r.motoristaUsername==='indefinido'?'selected':''}>Motorista indefinido</option>
+        ${a.motoristas.map(m=>`<option value="${esc(m.username)}" ${r.motoristaUsername===m.username?'selected':''}>${esc(m.nome)}</option>`).join('')}
+      </select></div>`).join('')}
     <h3>PNRs</h3>
     ${a.pnrs.map(x=>`<div class="card"><div class="row"><h3>PNR • NF ${esc(x.nf)}</h3><span class="pill ${pnrPill(x.status)}">${pnrLabel(x.status)}</span></div>
       <p class="muted">${esc(x.motorista)} • ${esc(x.nome)} • ${esc(x.contato)}<br>${esc(x.local)}</p>
@@ -696,6 +714,23 @@ async function abrirAdmin(preservar){
     }
     return mudou;
   }finally{ adminPromise=null; }
+}
+async function trocarMotoristaRota(rotaId,userId,sel){
+  const username=sel.value;
+  sel.disabled=true;
+  try{
+    const r=await fetch(API_BASE+'/api/admin/rota-motorista',{method:'POST',
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+      body:JSON.stringify({rotaId,userId,username})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(d.error||'Não consegui trocar o motorista.');
+    adminAssinatura='';
+    await atualizarDadosSozinho(true);
+    if(document.getElementById('admin').classList.contains('active')) await abrirAdmin(true);
+  }catch(e){
+    alert(e.message||'Não consegui trocar o motorista.');
+    adminAssinatura=''; await abrirAdmin(true);
+  }
 }
 async function gerarCodigo(username,nome){
   if(!confirm('Gerar um código novo para '+nome+'? O código/senha anterior para de funcionar e ele terá que definir uma senha nova.')) return;
@@ -762,7 +797,7 @@ async function cadastrarLoginDados(username,nome){
    dia civil local, com "Atualizar" e "Mais tarde". Depois de 3 dias vira
    obrigatório: sem "Mais tarde", sem fechar, só "Atualizar", e reaparece
    a cada abertura até atualizar. */
-const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.17) — manter igual ao AndroidManifest
+const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.19) — manter igual ao AndroidManifest
 const UPD_PRAZO_MS = 3 * 24 * 60 * 60 * 1000;
 
 /*UPD-LOGIC-START*/
@@ -938,7 +973,7 @@ document.getElementById('admin-btn').classList.toggle('hidden',papel!=='admin');
 if(token) carregar().then(()=>go('inicio','Olá, '+D.dashboard.nome)).catch(()=>mostrarRedefinir());
 </script>
 <script>
-const WEB_VERSAO = 'd85095d6a03c1ba9';
+const WEB_VERSAO = '22bc67e5402d2c6f';
 let conferindoVersaoWeb = false;
 async function conferirVersaoWeb(){
   if(conferindoVersaoWeb || document.visibilityState !== 'visible') return;

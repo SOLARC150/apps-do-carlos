@@ -728,6 +728,26 @@ async function carregar(){
    internet voltar. Formulários não são apagados: a leitura atualiza os
    corpos das telas e o Admin, sem reconstruir campos sendo preenchidos. */
 let autoAtualizando=false, autoUltima=0, detalheAtual=null;
+/* Rolagem não pode voltar sozinha (correção 17/12/2026): antes, o ciclo
+   de 5s guardava a posição no INÍCIO da busca e restaurava no fim — quem
+   rolava durante a busca (Admin é a tela mais longa) era puxado de volta
+   para onde estava segundos antes. Agora a posição é lida no instante do
+   redesenho, na mesma tarefa síncrona, e só é reaplicada se o redesenho
+   tiver mexido nela; com o dedo na tela, o redesenho do Admin espera
+   soltar. */
+let dedoNaTela=false, adminPendente=null;
+document.addEventListener('touchstart',()=>{ dedoNaTela=true; },{passive:true,capture:true});
+const soltarDedo=()=>{ dedoNaTela=false;
+  if(adminPendente){ const f=adminPendente; adminPendente=null; f(); } };
+document.addEventListener('touchend',soltarDedo,{passive:true,capture:true});
+document.addEventListener('touchcancel',soltarDedo,{passive:true,capture:true});
+function redesenharSemVoltarRolagem(telaId,desenhar){
+  const tela=document.getElementById(telaId);
+  const antes=tela?tela.scrollTop:0;
+  desenhar();
+  if(tela && tela.classList.contains('active') && Math.abs(tela.scrollTop-antes)>1)
+    tela.scrollTop=antes;
+}
 async function atualizarDadosSozinho(forcar){
   if(!token || !D.dashboard || autoAtualizando || document.visibilityState!=='visible') return false;
   if(!forcar && Date.now()-autoUltima < 2500) return false;
@@ -735,7 +755,6 @@ async function atualizarDadosSozinho(forcar){
   const tela=ativa?ativa.id:'';
   if(['login','redefinir'].includes(tela)) return false;
   autoAtualizando=true; autoUltima=Date.now();
-  const rolagem=ativa?ativa.scrollTop:0;
   try{
     const mudou=await carregar();
     if(token){
@@ -750,8 +769,6 @@ async function atualizarDadosSozinho(forcar){
         const i=(window._pnrsF||[]).findIndex(p=>String(p.nf)===String(detalheAtual));
         if(i>=0) openPnr(i); else go('pnrs','PNRs');
       }
-      const atual=document.querySelector('.screen.active');
-      if(atual && atual.id===tela) atual.scrollTop=rolagem;
     }
     return true;
   }catch(e){ /* sem internet/erro passageiro: o próximo ciclo tenta de novo */ return false; }
@@ -888,6 +905,8 @@ function resumoQuinzena(q){
   return d;
 }
 function render(){
+  const telaAtiva=document.querySelector('.screen.active');
+  const rolagemAntes=telaAtiva?telaAtiva.scrollTop:0;
   const atual=quinzenaAtual();
   const d=resumoQuinzena(atual);          // Início: só a quinzena atual
   const r=resumoQuinzena(quinzenaSel);    // Receber: quinzena escolhida
@@ -936,6 +955,8 @@ function render(){
   document.getElementById('notif-body').innerHTML = D.notificacoes.map(n=>`
     <div class="card"><div class="row"><h3>${esc(n.titulo)}</h3>${n.lida?'':'<span class="pill blue">Novo</span>'}</div>
     <p class="muted">${esc(n.texto)}</p></div>`).join('');
+  if(telaAtiva && Math.abs(telaAtiva.scrollTop-rolagemAntes)>1)
+    telaAtiva.scrollTop=rolagemAntes;
 }
 function openRoute(i){
   const r=(window._rotasF||D.rotas)[i], pct=Math.round(r.entregues/r.pacotes*100);
@@ -1045,7 +1066,6 @@ let adminAssinatura='', adminDados=null, adminPromise=null;
 async function abrirAdmin(preservar){
   if(papel!=='admin'){ if(!preservar) alert('Acesso restrito ao Admin.'); return false; }
   const ativa=document.querySelector('.screen.active');
-  const rolagem=ativa&&ativa.id==='admin'?ativa.scrollTop:0;
   if(!preservar || !ativa || ativa.id!=='admin') go('admin','Painel Admin');
   if(adminPromise){
     const resultado=await adminPromise;
@@ -1069,7 +1089,7 @@ async function abrirAdmin(preservar){
     const desc=a.pnrs.filter(x=>x.motorista===m.nome&&x.status==='descontar').reduce((x,y)=>x+y.valor,0);
     const busca=a.buscas.filter(b=>b.motorista===m.nome).reduce((x,b)=>x+b.valor,0);
     return {...m,rotas:rs.length,nfs:rs.reduce((x,r)=>x+r.nfs,0),rotasEmAndamento:abertas.length,valorEmAndamento:abertas.reduce((x,r)=>x+(r.valor||0),0),busca,aReceber:rs.reduce((x,r)=>x+(r.valor||0),0)+busca-desc};});
-  document.getElementById('admin-body').innerHTML = `
+  const desenharAdmin=()=>{ document.getElementById('admin-body').innerHTML = `
     <div class="grid">
       <div class="card"><div class="label">Motoristas</div><div class="num">${a.motoristas.length}</div></div>
       <div class="card"><div class="label">Total a pagar</div><div class="num" style="font-size:22px">${brl(a.totalPagar)}</div></div>
@@ -1093,17 +1113,14 @@ async function abrirAdmin(preservar){
     <h3>PNRs</h3>
     ${a.pnrs.map(x=>`<div class="card"><div class="row"><h3>PNR • NF ${esc(x.nf)}</h3><span class="pill ${pnrPill(x.status)}">${pnrLabel(x.status)}</span></div>
       <p class="muted">${esc(x.motorista)} • ${esc(x.nome)} • ${esc(x.contato)}<br>${esc(x.local)}</p>
-      <div class="row"><span>Valor</span><b>${brl(x.valor)}</b></div></div>`).join('')}`;
+      <div class="row"><span>Valor</span><b>${brl(x.valor)}</b></div></div>`).join('')}`; };
+  if(preservar && dedoNaTela && document.getElementById('admin').classList.contains('active'))
+    adminPendente=()=>redesenharSemVoltarRolagem('admin',desenharAdmin);
+  else redesenharSemVoltarRolagem('admin',desenharAdmin);
   return true;
   })();
-  try{
-    const mudou=await adminPromise;
-    if(mudou && preservar){
-      const atual=document.getElementById('admin');
-      if(atual.classList.contains('active')) atual.scrollTop=rolagem;
-    }
-    return mudou;
-  }finally{ adminPromise=null; }
+  try{ return await adminPromise; }
+  finally{ adminPromise=null; }
 }
 async function trocarMotoristaRota(rotaId,userId,sel){
   const username=sel.value;
@@ -1187,7 +1204,7 @@ async function cadastrarLoginDados(username,nome){
    dia civil local, com "Atualizar" e "Mais tarde". Depois de 3 dias vira
    obrigatório: sem "Mais tarde", sem fechar, só "Atualizar", e reaparece
    a cada abertura até atualizar. */
-const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.26) — manter igual ao AndroidManifest
+const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.27) — manter igual ao AndroidManifest
 const UPD_PRAZO_MS = 3 * 24 * 60 * 60 * 1000;
 
 /*UPD-LOGIC-START*/
@@ -1364,7 +1381,7 @@ document.getElementById('lembrar').checked=localStorage.getItem('lembrarLogin')=
 if(token) carregar().then(()=>go('inicio','Olá, '+D.dashboard.nome)).catch(()=>mostrarRedefinir());
 </script>
 <script>
-const WEB_VERSAO = '803cda78eb29b613';
+const WEB_VERSAO = '6013e906257a3447';
 let conferindoVersaoWeb = false;
 async function conferirVersaoWeb(){
   if(conferindoVersaoWeb || document.visibilityState !== 'visible') return;

@@ -867,13 +867,22 @@ const pnrPill = s => ({em_aberto:'amber',resolvida:'green',descontar:'red'}[s]||
 function resumoQuinzena(q){
   const d={...D.dashboard};
   const rotas=filtrarQuinzena(D.rotas,q), pnrs=filtrarQuinzena(D.pnrs,q);
-  d.nfs=rotas.reduce((a,r)=>a+r.nfs,0);
-  d.bruto=rotas.reduce((a,r)=>a+(r.valor??r.nfs*d.valorNf),0);
+  // Saldo da quinzena só conta rota CONCLUÍDA (regra do Carlos,
+  // 17/12/2026): rota em andamento ainda não entra no a receber nem
+  // nas NFs a pagar — só entra quando terminar, na quinzena da
+  // conclusão. O valor em aberto é mostrado separado, fora do total.
+  const concluidas=rotas.filter(r=>r.status==='Concluída');
+  const emAndamento=rotas.filter(r=>r.status!=='Concluída');
+  d.nfs=concluidas.reduce((a,r)=>a+r.nfs,0);
+  d.bruto=concluidas.reduce((a,r)=>a+(r.valor??r.nfs*d.valorNf),0);
+  d.rotasEmAndamento=emAndamento.length;
+  d.nfsEmAndamento=emAndamento.reduce((a,r)=>a+r.nfs,0);
+  d.valorEmAndamento=emAndamento.reduce((a,r)=>a+(r.valor??r.nfs*d.valorNf),0);
   d.busca=filtrarQuinzena(D.buscas||[],q).reduce((a,b)=>a+b.valor,0);
   d.descontoPnr=pnrs.filter(p=>p.status==='descontar').reduce((a,p)=>a+p.valor,0);
   d.totalReceber=d.bruto+d.busca-d.descontoPnr;
-  d.rotasFeitas=rotas.filter(r=>r.status==='Concluída').length;
-  d.rotasTotal=rotas.length;
+  d.rotasFeitas=concluidas.length;
+  d.rotasTotal=concluidas.length;
   d.pnrsAbertas=pnrs.filter(p=>p.status==='em_aberto').length;
   d.quinzena=quinzenaLabel(q); d.pagamento=quinzenaPagamento(q);
   return d;
@@ -887,7 +896,8 @@ function render(){
   document.getElementById('badge-user').textContent=d.nome+' • Quinzena '+d.quinzena;
   document.getElementById('inicio-body').innerHTML = `
     <div class="card"><div class="label">Você tem para receber</div><div class="money">${brl(d.totalReceber)}</div>
-    <div class="muted">Pagamento previsto: ${esc(d.pagamento)} • quinzena ${esc(d.quinzena)}</div></div>
+    <div class="muted">Pagamento previsto: ${esc(d.pagamento)} • quinzena ${esc(d.quinzena)}</div>
+    ${d.valorEmAndamento?`<div class="muted">${brl(d.valorEmAndamento)} em rota ainda aberta — só entra quando concluir.</div>`:''}</div>
     <div class="grid">
       <div class="card"><div class="label">Rotas feitas</div><div class="num">${d.rotasFeitas}</div><div class="muted">nesta quinzena</div></div>
       <div class="card"><div class="label">NFs a pagar</div><div class="num">${d.nfs}</div><div class="muted">x ${brl(d.valorNf)}</div></div>
@@ -904,7 +914,8 @@ function render(){
     <p class="muted">Pagamento previsto: ${esc(r.pagamento)} • via Pix cadastrado</p>
     <p class="muted">Escolha outra quinzena no seletor acima para ver os valores dela.</p></div>
     <div class="card">
-      <div class="row"><span>${r.rotasTotal} rotas • ${r.nfs} NFs x ${brl(r.valorNf)}</span><b>${brl(r.bruto)}</b></div><hr>
+      <div class="row"><span>${r.rotasTotal} rotas concluídas • ${r.nfs} NFs x ${brl(r.valorNf)}</span><b>${brl(r.bruto)}</b></div><hr>
+      ${r.valorEmAndamento?`<div class="row"><span class="muted">Em andamento (${r.rotasEmAndamento} rota(s)) — ainda não entra</span><b class="muted">${brl(r.valorEmAndamento)}</b></div><hr>`:''}
       ${r.busca?`<div class="row"><span>Busca da carga</span><b>${brl(r.busca)}</b></div><hr>`:''}
       <div class="row"><span>Desconto PNR</span><b style="color:#dc2626">- ${brl(r.descontoPnr)}</b></div><hr>
       <div class="row"><span><b>Total</b></span><b>${brl(r.totalReceber)}</b></div></div>`;
@@ -1050,23 +1061,26 @@ async function abrirAdmin(preservar){
   const a={...a0, rotas:filtrarQuinzena(a0.rotas), pnrs:filtrarQuinzena(a0.pnrs)};
   a.buscas=filtrarQuinzena(a0.buscas||[]);
   const rotasIndefinidas=a.rotas.filter(r=>r.userId==='indefinido'||r.motoristaUsername==='indefinido');
-  a.totalPagar=a.rotas.filter(r=>!rotasIndefinidas.includes(r)).reduce((x,r)=>x+(r.valor||0),0)+a.buscas.reduce((x,b)=>x+b.valor,0)-a.pnrs.filter(x=>x.status==='descontar').reduce((x,y)=>x+y.valor,0);
-  a.motoristas=a0.motoristas.map(m=>{const rs=a.rotas.filter(r=>r.motorista===m.nome);
+  // Total a pagar e saldo de cada motorista: só rota concluída.
+  a.totalPagar=a.rotas.filter(r=>r.status==='Concluída'&&!rotasIndefinidas.includes(r)).reduce((x,r)=>x+(r.valor||0),0)+a.buscas.reduce((x,b)=>x+b.valor,0)-a.pnrs.filter(x=>x.status==='descontar').reduce((x,y)=>x+y.valor,0);
+  a.motoristas=a0.motoristas.map(m=>{const todas=a.rotas.filter(r=>r.motorista===m.nome);
+    const rs=todas.filter(r=>r.status==='Concluída');
+    const abertas=todas.filter(r=>r.status!=='Concluída');
     const desc=a.pnrs.filter(x=>x.motorista===m.nome&&x.status==='descontar').reduce((x,y)=>x+y.valor,0);
     const busca=a.buscas.filter(b=>b.motorista===m.nome).reduce((x,b)=>x+b.valor,0);
-    return {...m,rotas:rs.length,nfs:rs.reduce((x,r)=>x+r.nfs,0),busca,aReceber:rs.reduce((x,r)=>x+(r.valor||0),0)+busca-desc};});
+    return {...m,rotas:rs.length,nfs:rs.reduce((x,r)=>x+r.nfs,0),rotasEmAndamento:abertas.length,valorEmAndamento:abertas.reduce((x,r)=>x+(r.valor||0),0),busca,aReceber:rs.reduce((x,r)=>x+(r.valor||0),0)+busca-desc};});
   document.getElementById('admin-body').innerHTML = `
     <div class="grid">
       <div class="card"><div class="label">Motoristas</div><div class="num">${a.motoristas.length}</div></div>
       <div class="card"><div class="label">Total a pagar</div><div class="num" style="font-size:22px">${brl(a.totalPagar)}</div></div>
-      <div class="card"><div class="label">Rotas</div><div class="num">${a.rotas.length}</div><div class="muted">${a.rotas.reduce((x,r)=>x+r.nfs,0)} NFs</div></div>
+      <div class="card"><div class="label">Rotas</div><div class="num">${a.rotas.length}</div><div class="muted">${a.rotas.filter(r=>r.status==='Concluída').length} concluídas • ${a.rotas.filter(r=>r.status==='Concluída').reduce((x,r)=>x+r.nfs,0)} NFs a pagar</div></div>
       <div class="card"><div class="label">PNRs em aberto</div><div class="num">${a.pnrs.filter(x=>x.status==='em_aberto').length}</div><div class="muted">${brl(a.pnrs.filter(x=>x.status==='em_aberto').reduce((x,y)=>x+y.valor,0))}</div></div>
     </div>
     <p class="muted">Quinzena: ${quinzenaLabel(quinzenaSel)}</p>
     ${rotasIndefinidas.length?`<div class="card"><div class="row"><h3>Motorista indefinido</h3><b>${rotasIndefinidas.length} rota(s)</b></div><p class="muted">${brl(rotasIndefinidas.reduce((x,r)=>x+(r.valor||0),0))} fora do total a pagar até definir o motorista.</p></div>`:''}
     <h3>Motoristas e valores</h3>
     ${a.motoristas.map(m=>`<div class="card"><div class="row"><h3>${esc(m.nome)}</h3><b>${brl(m.aReceber)}</b></div>
-      <p class="muted">${m.rotas} rotas • ${m.nfs} NFs${m.busca?' • busca '+brl(m.busca):''} • Pix: ${esc(m.pix||'não cadastrado')}${m.mustChangePassword?' • ⚠️ aguardando ativação/troca de senha':''}<br>Login: e-mail ${esc(m.email||'não cadastrado')} • CPF ${m.cpfCadastrado?'cadastrado ✓':'não cadastrado'}</p><button class="btn secondary" onclick="gerarCodigo('${esc(m.username)}','${esc(m.nome)}')">🔑 Gerar código de ativação</button> <button class="btn secondary" onclick='editarConta(${JSON.stringify(m).replace(/'/g,"&#39;")})'>✏️ Editar conta</button></div>`).join('')}
+      <p class="muted">${m.rotas} rotas concluídas • ${m.nfs} NFs${m.rotasEmAndamento?' • '+m.rotasEmAndamento+' em andamento ('+brl(m.valorEmAndamento)+' ainda não entra)':''}${m.busca?' • busca '+brl(m.busca):''} • Pix: ${esc(m.pix||'não cadastrado')}${m.mustChangePassword?' • ⚠️ aguardando ativação/troca de senha':''}<br>Login: e-mail ${esc(m.email||'não cadastrado')} • CPF ${m.cpfCadastrado?'cadastrado ✓':'não cadastrado'}</p><button class="btn secondary" onclick="gerarCodigo('${esc(m.username)}','${esc(m.nome)}')">🔑 Gerar código de ativação</button> <button class="btn secondary" onclick='editarConta(${JSON.stringify(m).replace(/'/g,"&#39;")})'>✏️ Editar conta</button></div>`).join('')}
     <h3>Rotas recentes</h3>
     ${a.rotas.map(r=>`<div class="card"><div class="row"><h3>Rota ${esc(r.id)}</h3><span class="pill ${pillStatus(r.status)}">${esc(r.status)}</span></div>
       <p class="muted">${esc(r.motorista)} • Conta: ${esc(r.conta||'—')} • ${esc(r.data)} • ${r.pacotes} pacotes • ${r.nfs} NFs • ${r.entregues} entregues • ${r.emRota} em rota • ${r.insucessos} insucesso(s)</p>
@@ -1173,7 +1187,7 @@ async function cadastrarLoginDados(username,nome){
    dia civil local, com "Atualizar" e "Mais tarde". Depois de 3 dias vira
    obrigatório: sem "Mais tarde", sem fechar, só "Atualizar", e reaparece
    a cada abertura até atualizar. */
-const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.25) — manter igual ao AndroidManifest
+const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.26) — manter igual ao AndroidManifest
 const UPD_PRAZO_MS = 3 * 24 * 60 * 60 * 1000;
 
 /*UPD-LOGIC-START*/
@@ -1350,7 +1364,7 @@ document.getElementById('lembrar').checked=localStorage.getItem('lembrarLogin')=
 if(token) carregar().then(()=>go('inicio','Olá, '+D.dashboard.nome)).catch(()=>mostrarRedefinir());
 </script>
 <script>
-const WEB_VERSAO = '778aa463922de6c8';
+const WEB_VERSAO = '803cda78eb29b613';
 let conferindoVersaoWeb = false;
 async function conferirVersaoWeb(){
   if(conferindoVersaoWeb || document.visibilityState !== 'visible') return;

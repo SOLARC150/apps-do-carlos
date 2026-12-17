@@ -204,7 +204,7 @@ html[data-tema="escuro"] input:focus,html[data-tema="escuro"] textarea:focus,htm
     <h2>Entrar</h2><p class="muted">Veja suas rotas, quanto tem para receber, PNRs e romaneios abertos.</p></div>
     <label class="label">CPF ou e-mail</label><input id="username" autocomplete="username" autocapitalize="none" placeholder="CPF com ou sem pontos, ou e-mail">
     <label class="label">Senha</label><input id="password" type="password" autocomplete="current-password">
-    <label class="lembrar"><input id="lembrar" type="checkbox"> Lembrar de mim por 1 semana</label>
+    <label class="lembrar"><input id="lembrar" type="checkbox"> Lembrar de mim</label>
     <p class="erro" id="login-erro"></p>
     <button class="btn" id="login-btn" onclick="login()">Entrar</button>
     
@@ -1076,7 +1076,7 @@ document.getElementById('lembrar').checked=localStorage.getItem('lembrarLogin')=
 if(token) carregar().then(()=>go('inicio','Olá, '+D.dashboard.nome)).catch(()=>mostrarRedefinir());
 </script>
 <script>
-const WEB_VERSAO = '0305fea5834d1675';
+const WEB_VERSAO = '6927c18f690197ee';
 let conferindoVersaoWeb = false;
 async function conferirVersaoWeb(){
   if(conferindoVersaoWeb || document.visibilityState !== 'visible') return;

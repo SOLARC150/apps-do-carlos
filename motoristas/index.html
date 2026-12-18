@@ -215,11 +215,37 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 html[data-tema="escuro"] .ptr{background:#1c2942;color:#bfdbfe;border-color:#2b3b57}
 .screen.ptr-mexendo{transition:none}
 .screen.ptr-voltando{transition:transform .25s ease}
+
+/* Topo sem cortar em telas estreitas (Notificações + Admin/perfil/sino/Sair) */
+.toprow{min-width:0}
+.top-title{min-width:0;flex:1 1 auto}
+.top-title h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:8px;flex:none}
+.top-actions .iconbtn{flex:none}
+.badges{flex-wrap:wrap;max-width:100%}
+.badge{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){
+  .top{padding:18px 14px 16px}
+  .toprow{gap:8px}
+  .top small{font-size:10px;letter-spacing:.1em}
+  .top h1{font-size:21px}
+  .top-actions{gap:6px}
+  .top-actions .iconbtn{width:37px;height:37px;border-radius:12px;font-size:18px}
+  .top-actions .iconbtn.sair{width:auto;padding:0 9px;font-size:13px}
+  .badge{font-size:11px;padding:5px 8px}
+}
+@media(max-width:380px){
+  .top{padding-left:12px;padding-right:12px}
+  .top h1{font-size:19px}
+  .top-actions{gap:5px}
+  .top-actions .iconbtn{width:34px;height:34px;font-size:16px}
+  .top-actions .iconbtn.sair{padding:0 7px;font-size:12px}
+}
 </style></head><body>
 <div class="wrap"><div class="phone">
   <div class="top hidden" id="top"><div class="toprow">
-    <div><small>App dos Motoristas</small><h1 id="title">Motoristas</h1></div>
-    <div style="display:flex;gap:8px">
+    <div class="top-title"><small>App dos Motoristas</small><h1 id="title">Motoristas</h1></div>
+    <div class="top-actions">
       <button class="iconbtn hidden" id="admin-btn" onclick="abrirAdmin()" aria-label="Painel Admin" title="Painel Admin">🛡️</button>
       <button class="iconbtn" onclick="abrirPerfil()" aria-label="Meus dados" title="Meus dados">👤</button>
       <button class="iconbtn" onclick="go('notificacoes','Notificações')" aria-label="Notificações">🔔<em id="bell-count">0</em></button>
@@ -415,12 +441,13 @@ function registrarQuinzenas(){
   // o menu enquanto a pessoa estava escolhendo a quinzena.
   if(assinatura!==quinzenasAssinatura){
     quinzenasAssinatura=assinatura;
-    sel.innerHTML=chaves.map(q=>`<option value="${q}">${quinzenaInfo[q].label}${q===atual?' (atual)':''}</option>`).join('')+'<option value="todas">Todas as quinzenas</option>';
+    sel.innerHTML=chaves.map(q=>`<option value="${q}">${quinzenaInfo[q].label}${q===atual?' (atual)':''} • recebe em ${quinzenaPagamento(q)}</option>`).join('')+'<option value="todas">Todas as quinzenas</option>';
   }
   if(sel.value!==quinzenaSel) sel.value=quinzenaSel;
 }
 const quinzenaLabel = q => q==='todas'?'todas':(quinzenaInfo[q]?.label||quinzenaInfoGerada(q).label);
-const quinzenaPagamento = q => q==='todas'?'—':(quinzenaInfo[q]?.pagamento||quinzenaInfoGerada(q).pagamento);
+const quinzenaPagamento = q => { if(q==='todas') return '—'; const pg=quinzenaInfo[q]?.pagamento; return (pg && pg!=='—') ? pg : quinzenaInfoGerada(q).pagamento; };
+const quinzenaEmAndamento = q => q===quinzenaAtual();
 const quinzenaDe = item => item.quinzena || 'todas';
 const filtrarQuinzena = (list,q=quinzenaSel) => q==='todas' ? list : list.filter(x=>quinzenaDe(x)===q);
 function definirQuinzena(v){
@@ -469,7 +496,7 @@ function go(id,title){
   if(token && D.dashboard && typeof atualizarDadosSozinho==='function')
     setTimeout(()=>atualizarDadosSozinho(true),0);
 }
-function logout(){ token=''; papel=''; D={}; adminAssinatura=''; adminDados=null; localStorage.removeItem('token'); localStorage.removeItem('papel'); document.getElementById('admin-btn').classList.add('hidden');
+function logout(){ updNotificacao=null; atualizarSinoNotificacoes(); token=''; papel=''; D={}; adminAssinatura=''; adminDados=null; localStorage.removeItem('token'); localStorage.removeItem('papel'); document.getElementById('admin-btn').classList.add('hidden');
   const pw=document.getElementById('password'); if(pw) pw.value='';
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('login').classList.add('active');
@@ -713,7 +740,7 @@ async function carregar(){
     conferirPnrNova(novo);
     registrarQuinzenas();
     document.getElementById('badge-user').textContent = dashboard.nome+' • Quinzena '+quinzenaLabel(quinzenaAtual());
-    document.getElementById('bell-count').textContent = dashboard.notificacoesNaoLidas;
+    atualizarSinoNotificacoes();
     if(mudou) render();
     return mudou;
   })();
@@ -915,7 +942,7 @@ function render(){
   document.getElementById('badge-user').textContent=d.nome+' • Quinzena '+d.quinzena;
   document.getElementById('inicio-body').innerHTML = `
     <div class="card"><div class="label">Você tem para receber</div><div class="money">${brl(d.totalReceber)}</div>
-    <div class="muted">Pagamento previsto: ${esc(d.pagamento)} • quinzena ${esc(d.quinzena)}</div>
+    <div class="muted"><b>Você vai receber em ${esc(d.pagamento)}</b> • quinzena ${esc(d.quinzena)} (em andamento, data prevista)</div>
     ${d.valorEmAndamento?`<div class="muted">${brl(d.valorEmAndamento)} em rota ainda aberta — só entra quando concluir.</div>`:''}</div>
     <div class="grid">
       <div class="card"><div class="label">Rotas feitas</div><div class="num">${d.rotasFeitas}</div><div class="muted">nesta quinzena</div></div>
@@ -930,7 +957,7 @@ function render(){
     <div class="row"><span>Valor</span><b>${brl(r.valor)}</b><span class="chev">›</span></div></div>`).join('') : '<div class="card"><p class="muted">Nenhuma rota nesta quinzena.</p></div>';
   document.getElementById('receber-body').innerHTML = `
     <div class="card"><div class="label">A receber • quinzena ${esc(r.quinzena)}</div><div class="money">${brl(r.totalReceber)}</div>
-    <p class="muted">Pagamento previsto: ${esc(r.pagamento)} • via Pix cadastrado</p>
+    ${quinzenaSel==='todas'?'<p class="muted">Escolha uma quinzena no seletor acima para ver a data que vai receber.</p>':`<p class="muted"><b>Você vai receber em ${esc(r.pagamento)}</b>${quinzenaEmAndamento(quinzenaSel)?' (quinzena em andamento, data prevista)':''} • via Pix cadastrado</p>`}
     <p class="muted">Escolha outra quinzena no seletor acima para ver os valores dela.</p></div>
     <div class="card">
       <div class="row"><span>${r.rotasTotal} rotas concluídas • ${r.nfs} NFs x ${brl(r.valorNf)}</span><b>${brl(r.bruto)}</b></div><hr>
@@ -952,7 +979,7 @@ function render(){
     <div class="progress"><i style="width:${Math.round(r.entregues/r.entregas*100)}%"></i></div>
     ${r.obs?`<p class="muted">${esc(r.obs)}</p>`:''}
     <button class="btn btn2" onclick="baixarPdf('${esc(r.id)}')">⬇️ Baixar PDF do romaneio</button></div>`).join('') : '<div class="card"><p class="muted">Nenhum romaneio aberto na última conferência.</p></div>';
-  document.getElementById('notif-body').innerHTML = D.notificacoes.map(n=>`
+  document.getElementById('notif-body').innerHTML = updCardNotificacaoHtml() + D.notificacoes.map(n=>`
     <div class="card"><div class="row"><h3>${esc(n.titulo)}</h3>${n.lida?'':'<span class="pill blue">Novo</span>'}</div>
     <p class="muted">${esc(n.texto)}</p></div>`).join('');
   if(telaAtiva && Math.abs(telaAtiva.scrollTop-rolagemAntes)>1)
@@ -1096,7 +1123,7 @@ async function abrirAdmin(preservar){
       <div class="card"><div class="label">Rotas</div><div class="num">${a.rotas.length}</div><div class="muted">${a.rotas.filter(r=>r.status==='Concluída').length} concluídas • ${a.rotas.filter(r=>r.status==='Concluída').reduce((x,r)=>x+r.nfs,0)} NFs a pagar</div></div>
       <div class="card"><div class="label">PNRs em aberto</div><div class="num">${a.pnrs.filter(x=>x.status==='em_aberto').length}</div><div class="muted">${brl(a.pnrs.filter(x=>x.status==='em_aberto').reduce((x,y)=>x+y.valor,0))}</div></div>
     </div>
-    <p class="muted">Quinzena: ${quinzenaLabel(quinzenaSel)}</p>
+    <p class="muted">Quinzena: ${quinzenaLabel(quinzenaSel)}${quinzenaSel==='todas'?'':' • <b>pagamento em '+quinzenaPagamento(quinzenaSel)+'</b>'+(quinzenaEmAndamento(quinzenaSel)?' (em andamento, data prevista)':'')}</p>
     ${rotasIndefinidas.length?`<div class="card"><div class="row"><h3>Motorista indefinido</h3><b>${rotasIndefinidas.length} rota(s)</b></div><p class="muted">${brl(rotasIndefinidas.reduce((x,r)=>x+(r.valor||0),0))} fora do total a pagar até definir o motorista.</p></div>`:''}
     <h3>Motoristas e valores</h3>
     ${a.motoristas.map(m=>`<div class="card"><div class="row"><h3>${esc(m.nome)}</h3><b>${brl(m.aReceber)}</b></div>
@@ -1204,7 +1231,7 @@ async function cadastrarLoginDados(username,nome){
    dia civil local, com "Atualizar" e "Mais tarde". Depois de 3 dias vira
    obrigatório: sem "Mais tarde", sem fechar, só "Atualizar", e reaparece
    a cada abertura até atualizar. */
-const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.27) — manter igual ao AndroidManifest
+const VC_ATUAL = 999999; // web: sempre atualizada, sem pop-up de APK // versionCode desta versão (v1.30) — manter igual ao AndroidManifest
 const UPD_PRAZO_MS = 3 * 24 * 60 * 60 * 1000;
 
 /*UPD-LOGIC-START*/
@@ -1224,10 +1251,42 @@ function updDecidir(agora, firstSeen, lastShownDay){
 /*UPD-LOGIC-END*/
 
 let updPendente = null;      // {vc, nome, url, notas} da atualização oferecida
+let updNotificacao = null;   // atualização mostrada na tela Notificações (dentro do app)
 let updObrigatoria = false;
 let updUltimaChecagem = 0;
 let updChecando = false;
 
+
+/* Notificação DENTRO do app (pedido 17/12/2026): quando há atualização,
+   ela aparece no topo da tela Notificações e soma 1 no sino — sem
+   notificação do celular. Toque abre o pop-up de atualização. */
+function atualizarSinoNotificacoes(){
+  const base = (D.dashboard && Number(D.dashboard.notificacoesNaoLidas)) || 0;
+  const el = document.getElementById('bell-count');
+  if(el) el.textContent = base + (updNotificacao ? 1 : 0);
+}
+function updCardNotificacaoHtml(){
+  if(!updNotificacao) return '';
+  return `<div class="card"><div class="row"><h3>🔄 Há uma nova atualização disponível</h3><span class="pill blue">Novo</span></div>
+    <p class="muted">Toque em Atualizar para baixar e instalar a nova versão do app.</p>
+    <button class="btn" onclick="abrirAtualizacaoDaNotificacao()">⬇️ Atualizar</button></div>`;
+}
+function registrarNotificacaoAtualizacao(u){
+  const mudou = !updNotificacao || updNotificacao.vc !== u.vc;
+  updNotificacao = u;
+  atualizarSinoNotificacoes();
+  if(mudou && D.dashboard && D.notificacoes) render();
+}
+function abrirAtualizacaoDaNotificacao(){
+  if(!updNotificacao) return;
+  let firstSeen = 0;
+  try{ firstSeen = Number(localStorage.getItem('upd_firstSeen_' + updNotificacao.vc)) || 0; }catch(e){}
+  if(!firstSeen){
+    firstSeen = Date.now();
+    try{ localStorage.setItem('upd_firstSeen_' + updNotificacao.vc, String(firstSeen)); }catch(e){}
+  }
+  updMostrar(updNotificacao, updDecidir(Date.now(), firstSeen, ''));
+}
 function updLerCache(){
   try{
     const c = JSON.parse(localStorage.getItem('upd_conhecida') || 'null');
@@ -1249,7 +1308,8 @@ function updLimparAntigas(){
       if(m && Number(m[2]) <= VC_ATUAL) localStorage.removeItem(k);
     }
     const c = updLerCache();
-    if(!c) localStorage.removeItem('upd_conhecida');
+    if(!c){ localStorage.removeItem('upd_conhecida');
+      if(updNotificacao && updNotificacao.vc <= VC_ATUAL){ updNotificacao = null; atualizarSinoNotificacoes(); } }
   }catch(e){}
 }
 async function updFetchJson(url, headers){
@@ -1356,6 +1416,7 @@ async function checarAtualizacao(forcar){
     }
     let lastShown = '';
     try{ lastShown = localStorage.getItem('upd_lastShown_' + u.vc) || ''; }catch(e){}
+    registrarNotificacaoAtualizacao(u);
     const decisao = updDecidir(Date.now(), firstSeen, lastShown);
     const overlayAberto = !document.getElementById('upd-overlay').classList.contains('hidden');
     if(overlayAberto && updPendente && updPendente.vc >= u.vc && !decisao.obrigatoria) return;
@@ -1381,7 +1442,7 @@ document.getElementById('lembrar').checked=localStorage.getItem('lembrarLogin')=
 if(token) carregar().then(()=>go('inicio','Olá, '+D.dashboard.nome)).catch(()=>mostrarRedefinir());
 </script>
 <script>
-const WEB_VERSAO = '6013e906257a3447';
+const WEB_VERSAO = '26ab99dfec3183d8';
 let conferindoVersaoWeb = false;
 async function conferirVersaoWeb(){
   if(conferindoVersaoWeb || document.visibilityState !== 'visible') return;

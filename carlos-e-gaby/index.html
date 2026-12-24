@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carlos e Gaby — Nosso Natal</title>
+<meta name="description" content="Uma árvore de Natal feita para Carlos e Gaby, com fotos, presentes e uma carta.">
+<meta property="og:title" content="Carlos e Gaby — Nosso Natal">
+<meta property="og:description" content="Toque na estrela e acenda a nossa árvore.">
+<meta property="og:image" content="foto2.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#f5c86b;--gold2:#ffe3a3;--red:#c0394b;--cream:#fff6e5}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--cream);min-height:100vh;overflow-x:hidden;
+background:radial-gradient(1200px 600px at 50% -10%,#274b7a 0%,#16294d 45%,#0a1428 100%)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:3}
+.moon{position:fixed;top:26px;right:26px;width:54px;height:54px;border-radius:50%;z-index:0;
+background:radial-gradient(circle at 38% 36%,#fffbe9,#f3e2ae 70%,#e4c97e);box-shadow:0 0 44px 12px rgba(245,220,150,.35)}
+.wrap{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:34px 18px 56px;text-align:center}
+.eyebrow{letter-spacing:.34em;font-size:11px;text-transform:uppercase;color:var(--gold);opacity:.9}
+h1{font-size:44px;font-weight:normal;margin:10px 0 4px;line-height:1.08}
+h1 .amp{color:var(--gold);font-style:italic}
+.sub{font-style:italic;opacity:.88;font-size:16px}
+.hint{margin:20px auto 0;display:inline-block;padding:9px 18px;border:1px solid rgba(245,200,107,.55);
+border-radius:999px;font-size:14px;color:var(--gold2);background:rgba(10,20,40,.35);transition:opacity .6s}
+.hint.off{opacity:0}
+.treebox{position:relative;width:min(88vw,400px);margin:6px auto 0}
+.treebox svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.star{position:absolute;left:50%;top:-4%;transform:translateX(-50%);background:none;border:none;cursor:pointer;
+font-size:58px;line-height:1;color:#8a7a52;z-index:6;padding:6px;transition:color .5s,text-shadow .5s;
+animation:starpulse 2.2s ease-in-out infinite}
+@keyframes starpulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.12)}}
+body.lit .star{color:var(--gold);text-shadow:0 0 18px #ffd97a,0 0 46px #ffb84d;animation:none}
+.light{position:absolute;width:9px;height:9px;border-radius:50%;z-index:4;opacity:.18;background:#cfd8e6;
+transform:translate(-50%,-50%);transition:opacity .4s}
+body.lit .light{animation:twinkle 1.1s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35;box-shadow:0 0 4px 1px currentColor}to{opacity:1;box-shadow:0 0 13px 4px currentColor}}
+.orn{position:absolute;z-index:5;width:19%;aspect-ratio:1;border-radius:50%;border:3px solid var(--gold);
+overflow:hidden;cursor:pointer;padding:0;background:#123;transform:translate(-50%,-50%);
+box-shadow:0 6px 16px rgba(0,0,0,.5);transition:transform .25s}
+.orn:active{transform:translate(-50%,-50%) scale(1.1)}
+.orn img{width:100%;height:100%;object-fit:cover;display:block}
+.orn::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:10px;height:8px;
+background:linear-gradient(#ffe3a3,#c99b45);border-radius:2px;z-index:2}
+.ground{height:26px;margin:-8px auto 0;width:min(96vw,460px);border-radius:50%;
+background:radial-gradient(ellipse at center,rgba(255,255,255,.92),rgba(220,232,250,.25) 65%,transparent 72%)}
+.gifts{display:flex;justify-content:center;gap:20px;margin-top:16px}
+.gift{background:none;border:none;cursor:pointer;font-size:56px;line-height:1;padding:4px;
+filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));transition:transform .25s}
+.gift:active{transform:scale(1.14) rotate(-4deg)}
+.gift.opened{opacity:.55;filter:grayscale(.4) drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.giftlabel{font-size:13px;font-style:italic;opacity:.85;margin-top:4px}
+.counter{margin:38px auto 0;padding:22px 16px;border:1px solid rgba(245,200,107,.4);border-radius:18px;
+background:rgba(10,20,40,.42);backdrop-filter:blur(3px)}
+.counter h2{font-size:19px;font-weight:normal;color:var(--gold2)}
+.counter .since{font-size:13px;opacity:.8;margin-top:4px;font-style:italic}
+.nums{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.num{min-width:66px;padding:10px 4px;border-radius:12px;background:rgba(255,246,229,.08);
+border:1px solid rgba(255,246,229,.16)}
+.num b{display:block;font-size:27px;font-weight:normal;color:#fff}
+.num span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.first{margin-top:16px;font-size:16px;font-style:italic;color:var(--gold2)}
+.letterbtn{margin-top:34px;background:linear-gradient(180deg,#ffe3a3,#eebd63);color:#4a3205;border:none;
+font-family:inherit;font-size:18px;padding:15px 30px;border-radius:999px;cursor:pointer;
+box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.letterbtn:active{transform:scale(.97)}
+footer{margin-top:44px;font-size:13px;opacity:.65;font-style:italic}
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+background:rgba(5,10,22,.82);padding:20px}
+.modal.show{display:flex}
+.card{background:linear-gradient(180deg,#fffaf0,#fdf0d5);color:#43331a;border-radius:20px;max-width:430px;
+width:100%;max-height:88vh;overflow:auto;padding:22px;position:relative;text-align:center;
+box-shadow:0 24px 60px rgba(0,0,0,.55);animation:pop .28s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.card img{width:100%;border-radius:14px;display:block}
+.card .phrase{margin-top:16px;font-size:19px;font-style:italic;line-height:1.45}
+.card h3{font-size:24px;font-weight:normal;color:#8c5a12;margin-bottom:10px}
+.card p{font-size:17px;line-height:1.65;text-align:left}
+.card p+p{margin-top:12px}
+.card .sign{text-align:right;font-style:italic;margin-top:18px;font-size:19px}
+.close{position:absolute;top:8px;right:12px;background:none;border:none;font-size:28px;cursor:pointer;
+color:#8c5a12;line-height:1;padding:6px;z-index:2}
+.env{font-size:64px;line-height:1;margin:6px 0 10px}
+@media(max-width:380px){h1{font-size:36px}.num{min-width:58px}.num b{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="moon"></div>
+<canvas id="snow"></canvas>
+<main class="wrap">
+  <p class="eyebrow">Feliz Natal</p>
+  <h1>Carlos <span class="amp">&amp;</span> Gaby</h1>
+  <p class="sub">Uma árvore só nossa, pendurada de lembranças.</p>
+  <p class="hint" id="hint">Toque na estrela para acender a árvore</p>
+
+  <div class="treebox" id="treebox">
+    <button class="star" id="star" aria-label="Acender a árvore">★</button>
+    <svg viewBox="0 0 400 470" aria-hidden="true">
+      <defs>
+        <linearGradient id="pine" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2e7d4f"/><stop offset="1" stop-color="#14532d"/>
+        </linearGradient>
+      </defs>
+      <rect x="186" y="420" width="28" height="42" rx="4" fill="#6b4423"/>
+      <path d="M200 28 L268 150 Q200 128 132 150 Z" fill="url(#pine)"/>
+      <path d="M200 105 L298 248 Q200 220 102 248 Z" fill="url(#pine)"/>
+      <path d="M200 195 L330 352 Q200 318 70 352 Z" fill="url(#pine)"/>
+      <path d="M200 290 L356 448 Q200 408 44 448 Z" fill="url(#pine)"/>
+      <path d="M150 138 Q200 158 250 138" stroke="#f5c86b" stroke-width="3" fill="none" opacity=".65"/>
+      <path d="M122 232 Q200 258 278 232" stroke="#f5c86b" stroke-width="3" fill="none" opacity=".65"/>
+      <path d="M92 334 Q200 366 308 334" stroke="#f5c86b" stroke-width="3" fill="none" opacity=".65"/>
+    </svg>
+    <!-- bolas e pisca-piscas entram via JS -->
+  </div>
+  <div class="ground"></div>
+
+  <div class="gifts" id="gifts"></div>
+  <p class="giftlabel">Tem presente embaixo da árvore. Toque para abrir.</p>
+
+  <section class="counter">
+    <h2>Juntos há</h2>
+    <p class="since">desde 17 de julho de 2026</p>
+    <div class="nums">
+      <div class="num"><b id="d">0</b><span>dias</span></div>
+      <div class="num"><b id="h">0</b><span>horas</span></div>
+      <div class="num"><b id="m">0</b><span>min</span></div>
+      <div class="num"><b id="s">0</b><span>seg</span></div>
+    </div>
+    <p class="first">E este é o nosso primeiro Natal juntos.</p>
+  </section>
+
+  <button class="letterbtn" id="letterbtn">✉ Abrir a carta da estrela</button>
+  <footer>Feito com carinho, para você guardar e abrir em todo Natal.</footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <button class="close" id="close" aria-label="Fechar">×</button>
+    <div id="cardbody"></div>
+  </div>
+</div>
+
+<script>
+var photos=[
+ {src:'foto1.jpg',pos:'35% 32%',phrase:'Qualquer mesa vira festa quando você senta do meu lado.'},
+ {src:'foto2.jpg',pos:'50% 26%',phrase:'Flores murcham, mas o que eu sinto por você só cresce.'},
+ {src:'foto3.jpg',pos:'50% 50%',phrase:'17/07: o dia em que a minha história ganhou o melhor capítulo.'},
+ {src:'foto4.jpg',pos:'50% 38%',phrase:'Meu lugar favorito no mundo é grudado em você.'},
+ {src:'foto5.jpg',pos:'50% 44%',phrase:'Que Deus continue abençoando o nosso caminho, lado a lado.'},
+ {src:'foto6.jpg',pos:'50% 38%',phrase:'Com você, até o caminho mais simples vira passeio.'}
+];
+var spots=[[50,24],[34,38],[66,38],[28,56],[52,54],[74,58]];
+var treebox=document.getElementById('treebox');
+photos.forEach(function(p,i){
+  var b=document.createElement('button');
+  b.className='orn';b.style.left=spots[i][0]+'%';b.style.top=spots[i][1]+'%';
+  b.setAttribute('aria-label','Abrir foto '+(i+1));
+  b.innerHTML='<img src="'+p.src+'" alt="Carlos e Gaby" style="object-position:'+p.pos+'">';
+  b.onclick=function(){openCard('<img src="'+p.src+'" alt="Carlos e Gaby"><p class="phrase">'+p.phrase+'</p>');};
+  treebox.appendChild(b);
+});
+/* pisca-piscas */
+var colors=['#ffd97a','#ff8fa3','#8fd0ff','#b6f09c','#ffb84d'];
+for(var i=0;i<42;i++){
+  var t=Math.random(),y=14+t*76,half=6+t*40,x=50+(Math.random()*2-1)*half;
+  var l=document.createElement('span');l.className='light';
+  l.style.left=x+'%';l.style.top=y+'%';
+  l.style.background=colors[i%colors.length];l.style.color=colors[i%colors.length];
+  l.style.animationDelay=(Math.random()*1.1)+'s';
+  treebox.appendChild(l);
+}
+document.getElementById('star').onclick=function(){
+  document.body.classList.add('lit');
+  document.getElementById('hint').classList.add('off');
+};
+/* presentes */
+var gifts=[
+ {icon:'🎁',title:'Vale um jantar',text:'Vale um jantar a dois, no lugar que você escolher, sem celular na mesa e com sobremesa. É só cobrar quando quiser.'},
+ {icon:'🎀',title:'Uma promessa',text:'Prometo continuar escolhendo você todos os dias, nos dias bons e nos dias corridos também. E prometo muitos Natais ao seu lado.'},
+ {icon:'💝',title:'Um bilhete',text:'Só para dizer, no meio da correria: você é a melhor parte dos meus dias. Obrigado por existir na minha vida.'}
+];
+var giftsEl=document.getElementById('gifts');
+gifts.forEach(function(g){
+  var b=document.createElement('button');b.className='gift';b.textContent=g.icon;
+  b.setAttribute('aria-label','Abrir presente: '+g.title);
+  b.onclick=function(){b.classList.add('opened');
+    openCard('<div class="env">'+g.icon+'</div><h3>'+g.title+'</h3><p>'+g.text+'</p>');};
+  giftsEl.appendChild(b);
+});
+/* carta */
+document.getElementById('letterbtn').onclick=function(){
+  openCard('<div class="env">✉️</div><h3>Para você, Gaby</h3>'+
+  '<p>Este é o nosso primeiro Natal juntos, e eu quis guardar ele de um jeito que a gente possa abrir de novo todo ano: com as nossas fotos penduradas na árvore e o tempo contando a nosso favor.</p>'+
+  '<p>Obrigado por cada dia desde 17 de julho, pelo seu sorriso, pela sua companhia e por fazer a vida ficar mais leve. Que este Natal seja só o primeiro de muitos, e que em todos eles eu possa olhar para o lado e encontrar você.</p>'+
+  '<p>Feliz Natal, meu amor.</p><p class="sign">Com todo o meu carinho,<br>Carlos</p>');
+};
+/* modal */
+var modal=document.getElementById('modal'),cardbody=document.getElementById('cardbody');
+function openCard(html){cardbody.innerHTML=html;modal.classList.add('show');}
+function closeCard(){modal.classList.remove('show');cardbody.innerHTML='';}
+document.getElementById('close').onclick=closeCard;
+modal.addEventListener('click',function(e){if(e.target===modal)closeCard();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCard();});
+/* contador desde 17/07/2026 */
+var start=new Date(2026,6,17,0,0,0).getTime();
+function tick(){
+  var diff=Math.max(0,Date.now()-start),sec=Math.floor(diff/1000);
+  document.getElementById('d').textContent=Math.floor(sec/86400);
+  document.getElementById('h').textContent=Math.floor(sec%86400/3600);
+  document.getElementById('m').textContent=Math.floor(sec%3600/60);
+  document.getElementById('s').textContent=sec%60;
+}
+tick();setInterval(tick,1000);
+/* neve */
+var cv=document.getElementById('snow'),ctx=cv.getContext('2d'),flakes=[];
+function resize(){cv.width=innerWidth;cv.height=innerHeight;}
+resize();addEventListener('resize',resize);
+for(var j=0;j<110;j++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+  r:1+Math.random()*2.6,s:.4+Math.random()*1.1,ph:Math.random()*6.28});
+(function snow(){
+  ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(255,255,255,.9)';
+  flakes.forEach(function(f){
+    f.y+=f.s;f.ph+=.01;f.x+=Math.sin(f.ph)*.5;
+    if(f.y>cv.height+4){f.y=-4;f.x=Math.random()*cv.width;}
+    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill();
+  });
+  requestAnimationFrame(snow);
+})();
+</script>
+</body>
+</html>

@@ -121,7 +121,7 @@ max-width:430px;width:100%;max-height:90vh;overflow:auto;padding:18px 18px 22px;
 box-shadow:0 24px 60px rgba(0,0,0,.55);animation:pop .42s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop{from{transform:scale(.85) translateY(24px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
 #guide.flying .gcard{opacity:0;transform:scale(.92);transition:opacity .3s,transform .3s}
-.gcard img{width:100%;height:min(46vh,380px);object-fit:cover;border-radius:16px;display:block}
+.gcard img{width:100%;height:min(52vh,440px);object-fit:contain;background:#10182e;border-radius:16px;display:block}
 .gcard .gphrase{margin-top:16px;font-size:20px;font-style:italic;line-height:1.45}
 .gcard .gprog{margin-top:14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8c5a12}
 .gdots{display:flex;justify-content:center;gap:7px;margin-top:9px}
@@ -470,7 +470,7 @@ else{ctx.fillStyle='rgba(255,255,255,.8)';flakes.forEach(function(f){ctx.beginPa
   }
   function finalCard(){
     if(done)return;
-    gcard.innerHTML='<div class="gfinal">🎄✨</div><h3>Feliz nosso primeiro Natal, Gaby</h3>'+
+    gcard.innerHTML='<div class="gfinal">🎄✨</div><h3>Feliz nosso primeiro Natal, meu amor</h3>'+
       '<p class="gtext">A árvore ficou completa, com todas as nossas lembranças penduradas. '+
       'Agora abre os presentes embaixo dela e lê a carta da estrela.</p>'+
       '<button class="gbtn" id="gbtn" type="button">Ver a árvore toda ❤️</button>';

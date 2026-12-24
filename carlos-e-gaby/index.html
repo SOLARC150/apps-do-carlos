@@ -153,13 +153,42 @@ background:linear-gradient(180deg,#eebd63,#dfa94e);clip-path:polygon(0 0,100% 0,
 animation:flapopen 1s .25s cubic-bezier(.3,.8,.3,1) both;z-index:2}
 @keyframes flapopen{from{transform:rotateX(0)}to{transform:rotateX(178deg)}}
 .lettertext{animation:rise .9s 1.15s both}
+
+/* ---------- abertura em sequência ---------- */
+#stars,#snow,.moon{transition:opacity 1.4s ease}
+body.introboot .wrap,body.introboot #stars,body.introboot #snow,body.introboot .moon{opacity:0}
+.wrap{transition:opacity .4s ease}
+body.intro .wrap{pointer-events:none}
+.pre{opacity:0!important;pointer-events:none!important}
+.fadeup{transition:opacity .75s ease,translate .75s cubic-bezier(.2,.8,.25,1)}
+.fadeup.pre{translate:0 22px}
+.treebox svg .layer{transform-box:fill-box;transform-origin:50% 100%;
+transition:transform .85s cubic-bezier(.2,.9,.3,1),opacity .6s ease}
+.treebox svg .layer.pre{transform:scaleY(0)}
+.treebox svg .garland{transition:opacity .8s ease}
+.star{transition:color .5s,text-shadow .5s,opacity .5s,scale .6s cubic-bezier(.2,1.8,.4,1)}
+.star.pre{scale:0}
+.orn.pre{scale:0}
+.orn.spot{scale:1.28;z-index:9;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 30px 8px rgba(245,200,107,.8)}
+.gift{transition:transform .25s,scale .55s cubic-bezier(.2,1.8,.4,1)}
+.gift.pre{scale:0}
+#skip{position:fixed;top:16px;left:16px;z-index:30;background:rgba(10,20,40,.55);color:var(--gold2);
+border:1px solid rgba(245,200,107,.55);border-radius:999px;padding:8px 16px;font-family:inherit;
+font-size:14px;cursor:pointer;transition:opacity .5s}
+#skip.hide{opacity:0;pointer-events:none}
+#caption{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);z-index:30;
+max-width:min(88vw,440px);text-align:center;padding:12px 20px;border-radius:16px;font-style:italic;
+font-size:17px;line-height:1.4;color:var(--cream);background:rgba(10,20,40,.78);
+border:1px solid rgba(245,200,107,.5);opacity:0;pointer-events:none;
+transition:opacity .45s ease,transform .45s ease}
+#caption.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:380px){h1{font-size:36px}.num{min-width:58px}.num b{font-size:23px}}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
-<body>
+<body class="introboot">
 <div id="stars"></div>
 <div class="moon" id="moon"></div>
 <canvas id="snow"></canvas>
@@ -210,6 +239,8 @@ animation:flapopen 1s .25s cubic-bezier(.3,.8,.3,1) both;z-index:2}
   <footer>Feito com carinho, para você guardar e abrir em todo Natal.</footer>
 </main>
 
+<button id="skip" type="button">Pular ›</button>
+<div id="caption"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="card">
     <button class="close" id="close" aria-label="Fechar">×</button>
@@ -390,6 +421,83 @@ function snow(ts){
 }
 if(!reduced)requestAnimationFrame(snow);
 else{ctx.fillStyle='rgba(255,255,255,.8)';flakes.forEach(function(f){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill();});}
+
+/* ---------- abertura em sequência: um por um até a árvore toda ---------- */
+(function(){
+  var caption=document.getElementById('caption'),skip=document.getElementById('skip');
+  var timers=[],done=false;
+  function q(sel){return document.querySelector(sel);}
+  function qa(sel){return Array.prototype.slice.call(document.querySelectorAll(sel));}
+  var layers=qa('.treebox svg path').filter(function(el){return !el.classList.contains('garland');});
+  layers.forEach(function(el){el.classList.add('layer');});
+  var garlands=qa('.treebox svg .garland');
+  var orns=qa('.orn'),giftBtns=qa('.gift');
+  var fadeups=[q('.eyebrow'),q('h1'),q('.sub'),q('.ground'),q('.giftlabel'),
+    q('.counter'),q('.letterbtn'),q('footer')];
+  var all=fadeups.concat(layers,garlands,orns,giftBtns,[starBtn]);
+  fadeups.forEach(function(el){el.classList.add('fadeup');});
+  all.forEach(function(el){el.classList.add('pre');});
+  document.getElementById('hint').classList.add('pre');
+  document.body.classList.add('intro');
+  document.body.classList.remove('introboot');
+  function show(el){el.classList.remove('pre');}
+  function say(txt){caption.textContent=txt;caption.classList.add('show');}
+  function hush(){caption.classList.remove('show');}
+  function at(t,fn){timers.push(setTimeout(fn,t));}
+  function finish(){
+    if(done)return;done=true;
+    timers.forEach(clearTimeout);
+    all.forEach(show);
+    document.body.classList.remove('intro');
+    document.body.classList.add('lit');
+    document.getElementById('hint').classList.add('off');
+    hush();skip.classList.add('hide');
+  }
+  skip.onclick=finish;
+  if(reduced){finish();return;}
+  /* céu e título */
+  at(200,function(){show(q('.eyebrow'));});
+  at(550,function(){show(q('h1'));});
+  at(950,function(){show(q('.sub'));say('Uma árvore só nossa...');});
+  /* árvore cresce de baixo para cima, camada por camada */
+  var order=layers.slice().reverse();
+  order.forEach(function(el,i){at(1350+i*330,function(){show(el);});});
+  at(1350+order.length*330,function(){show(q('.ground'));});
+  garlands.forEach(function(el,i){at(2750+i*200,function(){show(el);});});
+  /* estrela acende e as luzes entram em sequência */
+  at(3450,function(){
+    show(starBtn);hush();
+    document.body.classList.add('lit');
+    requestAnimationFrame(function(){var c=centerOf(starBtn);burst(c.x,c.y);});
+  });
+  /* bolas com fotos, uma por uma, com a frase de cada uma */
+  orns.forEach(function(el,i){
+    at(4200+i*700,function(){
+      show(el);el.classList.add('spot');say(photos[i].phrase);
+      var c=centerOf(el);
+      for(var k=0;k<5;k++)particle(c.x,c.y,'✦','#ffd97a',9+Math.random()*9,
+        Math.random()*120-60,Math.random()*120-80,650+Math.random()*400,Math.random()*180-90);
+      setTimeout(function(){el.classList.remove('spot');},820);
+    });
+  });
+  var afterOrns=4200+orns.length*700;
+  /* presentes um por um */
+  giftBtns.forEach(function(el,i){
+    at(afterOrns+100+i*420,function(){
+      show(el);
+      var c=centerOf(el);confetti(c.x,c.y);
+    });
+  });
+  at(afterOrns+100+giftBtns.length*420,function(){show(q('.giftlabel'));hush();});
+  /* contador, carta e a árvore toda montada */
+  at(afterOrns+1650,function(){show(q('.counter'));});
+  at(afterOrns+2100,function(){show(q('.letterbtn'));show(q('footer'));});
+  at(afterOrns+2600,function(){
+    say('Feliz nosso primeiro Natal, Gaby. Toque nas bolas, nos presentes e na carta.');
+  });
+  at(afterOrns+3800,finish);
+})();
+
 </script>
 </body>
 </html>

@@ -62,10 +62,11 @@ animation:starpulse 2.2s ease-in-out infinite}
 body.lit .star{color:var(--gold);text-shadow:0 0 16px #ffd97a,0 0 34px #ffb84d;
 animation:starspin 7s ease-in-out infinite}
 @keyframes starspin{0%,100%{transform:translateX(-50%) scale(1.08) rotate(-6deg)}50%{transform:translateX(-50%) scale(1.2) rotate(6deg)}}
-.light{position:absolute;width:8px;height:8px;border-radius:50%;z-index:4;opacity:.18;background:#cfd8e6;
-transform:translate(-50%,-50%);transition:opacity .4s}
-body.lit .light{animation:chase 1.5s ease-in-out infinite}
-@keyframes chase{0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}}
+.light{position:absolute;width:12px;height:12px;border-radius:50%;z-index:4;opacity:.35;
+transform:translate(-50%,-50%);transition:opacity .4s;pointer-events:none;
+box-shadow:0 0 6px 2px currentColor}
+body.lit .light{opacity:1;animation:chase 1.1s ease-in-out infinite}
+@keyframes chase{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.8)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.35)}}
 /* ---------- bolas com foto ---------- */
 .orn{position:absolute;z-index:5;width:19%;aspect-ratio:1;border-radius:50%;border:3px solid var(--gold);
 overflow:visible;cursor:pointer;padding:0;background:#123;transform:translate(-50%,-50%);
@@ -185,6 +186,7 @@ transition:opacity .45s ease,transform .45s ease}
 @media(max-width:380px){h1{font-size:36px}.num{min-width:58px}.num b{font-size:23px}}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ body.lit .light{opacity:1}
 }
 </style>
 </head>
@@ -328,22 +330,33 @@ photos.forEach(function(p,i){
   };
   treebox.appendChild(b);
 });
-/* pisca-piscas em sequência (chase de cima para baixo) */
-var colors=['#ffd97a','#ff8fa3','#8fd0ff','#b6f09c','#ffb84d'];
-for(var i=0;i<30;i++){
-  var t=Math.random(),y=14+t*76,half=6+t*40,x=50+(Math.random()*2-1)*half;
+/* pisca-piscas: cores vivas, núcleo branco, brilho e piscar alternado contínuo */
+var colors=['#ff4757','#ffd32a','#2ed573','#1e90ff','#ff6b81','#ffa502','#eccc68'];
+for(var i=0;i<36;i++){
+  var t=Math.random(),y=13+t*77,half=3+t*33,x=50+(Math.random()*2-1)*half;
+  var col=colors[i%colors.length];
   var l=document.createElement('span');l.className='light';
   l.style.left=x+'%';l.style.top=y+'%';
-  l.style.background=colors[i%colors.length];l.style.color=colors[i%colors.length];
-  l.style.animationDelay=((t*1.5)+(i%3)*0.12)+'s';
+  l.style.background='radial-gradient(circle at 40% 38%,#ffffff 0 22%,'+col+' 55%,'+col+' 100%)';
+  l.style.color=col;
+  /* delay negativo: já entra no meio do ciclo, piscando desde o primeiro instante;
+     grupos pares/ímpares em fases opostas para alternar de verdade */
+  l.style.animationDelay=(-((i%2)*0.55+t*0.55))+'s';
+  l.style.animationDuration=(0.9+(i%3)*0.2)+'s';
   treebox.appendChild(l);
 }
 var starBtn=document.getElementById('star');
 starBtn.onclick=function(){
-  var first=!document.body.classList.contains('lit');
-  document.body.classList.add('lit');
-  document.getElementById('hint').classList.add('off');
-  var c=centerOf(starBtn);burst(c.x,c.y);
+  var hint=document.getElementById('hint');
+  var turningOn=!document.body.classList.contains('lit');
+  document.body.classList.toggle('lit',turningOn);
+  if(turningOn){
+    hint.classList.add('off');
+    var c=centerOf(starBtn);burst(c.x,c.y);
+  }else{
+    hint.textContent='Toque na estrela para acender os pisca-piscas';
+    hint.classList.remove('off','pre');
+  }
 };
 /* presentes */
 var gifts=[

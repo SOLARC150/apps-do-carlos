@@ -13,80 +13,178 @@
 :root{--gold:#f5c86b;--gold2:#ffe3a3;--red:#c0394b;--cream:#fff6e5}
 body{font-family:Georgia,'Times New Roman',serif;color:var(--cream);min-height:100vh;overflow-x:hidden;
 background:radial-gradient(1200px 600px at 50% -10%,#274b7a 0%,#16294d 45%,#0a1428 100%)}
+/* ---------- céu: aurora, estrelas, lua, névoa ---------- */
+.aurora{position:fixed;inset:-20% -30% auto;height:55vh;pointer-events:none;z-index:0;opacity:.55;
+background:linear-gradient(100deg,transparent 10%,rgba(90,255,190,.16) 32%,rgba(120,180,255,.20) 50%,rgba(200,140,255,.14) 68%,transparent 90%);
+filter:blur(38px);transform:skewY(-6deg);animation:aurora 14s ease-in-out infinite alternate}
+.aurora.b{top:6vh;opacity:.35;animation-duration:19s;animation-delay:-6s}
+@keyframes aurora{from{transform:skewY(-6deg) translateX(-4%) scaleY(1)}to{transform:skewY(-3deg) translateX(4%) scaleY(1.25)}}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.twstar{position:absolute;border-radius:50%;background:#fff;animation:twstar 2.6s ease-in-out infinite}
+@keyframes twstar{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.25);box-shadow:0 0 8px 2px rgba(255,240,200,.8)}}
+.moon{position:fixed;top:26px;right:26px;width:54px;height:54px;border-radius:50%;z-index:1;
+background:radial-gradient(circle at 38% 36%,#fffbe9,#f3e2ae 70%,#e4c97e);
+animation:moonglow 4.5s ease-in-out infinite}
+@keyframes moonglow{0%,100%{box-shadow:0 0 40px 10px rgba(245,220,150,.32)}50%{box-shadow:0 0 64px 22px rgba(245,220,150,.55)}}
+.fog{position:fixed;left:-20%;right:-20%;bottom:-60px;height:190px;pointer-events:none;z-index:1;
+background:radial-gradient(ellipse at 30% 100%,rgba(220,235,255,.20),transparent 60%),
+radial-gradient(ellipse at 75% 100%,rgba(220,235,255,.16),transparent 60%);
+filter:blur(14px);animation:fogdrift 16s ease-in-out infinite alternate}
+@keyframes fogdrift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:3}
-.moon{position:fixed;top:26px;right:26px;width:54px;height:54px;border-radius:50%;z-index:0;
-background:radial-gradient(circle at 38% 36%,#fffbe9,#f3e2ae 70%,#e4c97e);box-shadow:0 0 44px 12px rgba(245,220,150,.35)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+.fxp{position:absolute;will-change:transform,opacity;line-height:1}
+/* ---------- entrada animada ---------- */
 .wrap{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:34px 18px 56px;text-align:center}
+.wrap>*{animation:rise .9s cubic-bezier(.2,.8,.25,1) both}
+.wrap>*:nth-child(1){animation-delay:.05s}.wrap>*:nth-child(2){animation-delay:.18s}
+.wrap>*:nth-child(3){animation-delay:.32s}.wrap>*:nth-child(4){animation-delay:.46s}
+.wrap>*:nth-child(5){animation-delay:.6s}.wrap>*:nth-child(6){animation-delay:.85s}
+.wrap>*:nth-child(7){animation-delay:1s}.wrap>*:nth-child(8){animation-delay:1.1s}
+.wrap>*:nth-child(9){animation-delay:1.25s}.wrap>*:nth-child(10){animation-delay:1.4s}
+.wrap>*:nth-child(11){animation-delay:1.55s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .eyebrow{letter-spacing:.34em;font-size:11px;text-transform:uppercase;color:var(--gold);opacity:.9}
-h1{font-size:44px;font-weight:normal;margin:10px 0 4px;line-height:1.08}
-h1 .amp{color:var(--gold);font-style:italic}
+h1{font-size:44px;font-weight:normal;margin:10px 0 4px;line-height:1.08;
+background:linear-gradient(100deg,#fff6e5 20%,#ffe3a3 42%,#f5c86b 50%,#ffe3a3 58%,#fff6e5 80%);
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:rise .9s cubic-bezier(.2,.8,.25,1) .18s both,shimmer 5s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+h1 .amp{font-style:italic}
 .sub{font-style:italic;opacity:.88;font-size:16px}
 .hint{margin:20px auto 0;display:inline-block;padding:9px 18px;border:1px solid rgba(245,200,107,.55);
-border-radius:999px;font-size:14px;color:var(--gold2);background:rgba(10,20,40,.35);transition:opacity .6s}
-.hint.off{opacity:0}
-.treebox{position:relative;width:min(88vw,400px);margin:6px auto 0}
-.treebox svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+border-radius:999px;font-size:14px;color:var(--gold2);background:rgba(10,20,40,.35);
+transition:opacity .6s;animation:hintpulse 2s ease-in-out infinite}
+@keyframes hintpulse{0%,100%{box-shadow:0 0 0 0 rgba(245,200,107,.0)}50%{box-shadow:0 0 18px 2px rgba(245,200,107,.45)}}
+.hint.off{opacity:0;animation:none}
+/* ---------- árvore ---------- */
+.treebox{position:relative;width:min(88vw,400px);margin:6px auto 0;transform-style:preserve-3d;will-change:transform}
+.treebox::before{content:"";position:absolute;inset:6% -14% 2%;border-radius:50%;z-index:0;
+background:radial-gradient(ellipse at 50% 45%,rgba(255,205,110,.16),transparent 65%);
+opacity:.35;transition:opacity 1s}
+body.lit .treebox::before{opacity:1;animation:treeglow 2.6s ease-in-out infinite}
+@keyframes treeglow{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.06);filter:brightness(1.35)}}
+.treebox svg{display:block;width:100%;height:auto;position:relative;z-index:1;
+filter:drop-shadow(0 18px 26px rgba(0,0,0,.45));transition:filter 1s}
+body.lit .treebox svg{filter:drop-shadow(0 18px 30px rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(255,190,90,.45)) brightness(1.1)}
+.garland{stroke-dasharray:5 7;animation:garlandflow 3.2s linear infinite}
+@keyframes garlandflow{to{stroke-dashoffset:-48}}
 .star{position:absolute;left:50%;top:-4%;transform:translateX(-50%);background:none;border:none;cursor:pointer;
 font-size:58px;line-height:1;color:#8a7a52;z-index:6;padding:6px;transition:color .5s,text-shadow .5s;
 animation:starpulse 2.2s ease-in-out infinite}
-@keyframes starpulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.12)}}
-body.lit .star{color:var(--gold);text-shadow:0 0 18px #ffd97a,0 0 46px #ffb84d;animation:none}
+@keyframes starpulse{0%,100%{transform:translateX(-50%) scale(1) rotate(-4deg)}50%{transform:translateX(-50%) scale(1.14) rotate(4deg)}}
+body.lit .star{color:var(--gold);text-shadow:0 0 18px #ffd97a,0 0 46px #ffb84d,0 0 90px #ff9d3c;
+animation:starspin 7s ease-in-out infinite}
+@keyframes starspin{0%,100%{transform:translateX(-50%) scale(1.08) rotate(-6deg)}50%{transform:translateX(-50%) scale(1.2) rotate(6deg)}}
 .light{position:absolute;width:9px;height:9px;border-radius:50%;z-index:4;opacity:.18;background:#cfd8e6;
 transform:translate(-50%,-50%);transition:opacity .4s}
-body.lit .light{animation:twinkle 1.1s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.35;box-shadow:0 0 4px 1px currentColor}to{opacity:1;box-shadow:0 0 13px 4px currentColor}}
+body.lit .light{animation:chase 1.5s ease-in-out infinite}
+@keyframes chase{0%,100%{opacity:.25;box-shadow:0 0 3px 0 currentColor;transform:translate(-50%,-50%) scale(.8)}
+50%{opacity:1;box-shadow:0 0 16px 6px currentColor,0 0 34px 12px currentColor;transform:translate(-50%,-50%) scale(1.35)}}
+/* ---------- bolas com foto ---------- */
 .orn{position:absolute;z-index:5;width:19%;aspect-ratio:1;border-radius:50%;border:3px solid var(--gold);
-overflow:hidden;cursor:pointer;padding:0;background:#123;transform:translate(-50%,-50%);
-box-shadow:0 6px 16px rgba(0,0,0,.5);transition:transform .25s}
-.orn:active{transform:translate(-50%,-50%) scale(1.1)}
+overflow:visible;cursor:pointer;padding:0;background:#123;transform:translate(-50%,-50%);
+box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 0 rgba(245,200,107,0);
+transition:scale .3s cubic-bezier(.2,1.6,.4,1),box-shadow .3s;
+animation:sway 4.6s ease-in-out infinite;transform-origin:50% -14%}
+@keyframes sway{0%,100%{transform:translate(-50%,-50%) rotate(-3.2deg)}50%{transform:translate(-50%,-50%) rotate(3.2deg)}}
+.orn:hover,.orn:active{scale:1.16;box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 24px 5px rgba(245,200,107,.65)}
+.orn .ph{position:absolute;inset:0;border-radius:50%;overflow:hidden}
 .orn img{width:100%;height:100%;object-fit:cover;display:block}
+.orn .ph::after{content:"";position:absolute;inset:0;border-radius:50%;
+background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.55),rgba(255,255,255,.08) 38%,transparent 55%),
+linear-gradient(115deg,transparent 42%,rgba(255,255,255,.28) 50%,transparent 58%);
+background-size:100% 100%,260% 100%;animation:ornshine 5.5s ease-in-out infinite}
+@keyframes ornshine{0%,55%{background-position:0 0,130% 0}85%,100%{background-position:0 0,-130% 0}}
 .orn::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:10px;height:8px;
 background:linear-gradient(#ffe3a3,#c99b45);border-radius:2px;z-index:2}
-.ground{height:26px;margin:-8px auto 0;width:min(96vw,460px);border-radius:50%;
+.ground{height:26px;margin:-8px auto 0;width:min(96vw,460px);border-radius:50%;position:relative;
 background:radial-gradient(ellipse at center,rgba(255,255,255,.92),rgba(220,232,250,.25) 65%,transparent 72%)}
+body.lit .ground{box-shadow:0 0 44px 8px rgba(255,205,110,.35)}
+/* ---------- presentes ---------- */
 .gifts{display:flex;justify-content:center;gap:20px;margin-top:16px}
 .gift{background:none;border:none;cursor:pointer;font-size:56px;line-height:1;padding:4px;
-filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));transition:transform .25s}
+filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));transition:transform .25s;animation:giftbob 3.4s ease-in-out infinite}
+.gift:nth-child(2){animation-delay:-1.1s}.gift:nth-child(3){animation-delay:-2.2s}
+@keyframes giftbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
 .gift:active{transform:scale(1.14) rotate(-4deg)}
-.gift.opened{opacity:.55;filter:grayscale(.4) drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.gift.opening{animation:giftopen .55s cubic-bezier(.2,1.8,.4,1)}
+@keyframes giftopen{0%{transform:scale(1)}35%{transform:scale(1.3) rotate(-9deg)}65%{transform:scale(1.18) rotate(7deg)}100%{transform:scale(1.05)}}
+.gift.opened{opacity:.55;filter:grayscale(.4) drop-shadow(0 8px 10px rgba(0,0,0,.45));animation:none}
 .giftlabel{font-size:13px;font-style:italic;opacity:.85;margin-top:4px}
+/* ---------- contador e carta ---------- */
 .counter{margin:38px auto 0;padding:22px 16px;border:1px solid rgba(245,200,107,.4);border-radius:18px;
-background:rgba(10,20,40,.42);backdrop-filter:blur(3px)}
+background:rgba(10,20,40,.42);backdrop-filter:blur(3px);
+box-shadow:0 0 0 rgba(245,200,107,0);transition:box-shadow 1s}
+body.lit .counter{box-shadow:0 0 34px rgba(245,200,107,.22)}
 .counter h2{font-size:19px;font-weight:normal;color:var(--gold2)}
 .counter .since{font-size:13px;opacity:.8;margin-top:4px;font-style:italic}
 .nums{display:flex;justify-content:center;gap:10px;margin-top:16px}
 .num{min-width:66px;padding:10px 4px;border-radius:12px;background:rgba(255,246,229,.08);
 border:1px solid rgba(255,246,229,.16)}
 .num b{display:block;font-size:27px;font-weight:normal;color:#fff}
+.num b.tick{animation:tickpop .45s ease}
+@keyframes tickpop{0%{transform:scale(1.22);color:var(--gold2)}100%{transform:scale(1)}}
 .num span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .first{margin-top:16px;font-size:16px;font-style:italic;color:var(--gold2)}
 .letterbtn{margin-top:34px;background:linear-gradient(180deg,#ffe3a3,#eebd63);color:#4a3205;border:none;
 font-family:inherit;font-size:18px;padding:15px 30px;border-radius:999px;cursor:pointer;
-box-shadow:0 10px 24px rgba(0,0,0,.4)}
+box-shadow:0 10px 24px rgba(0,0,0,.4);animation:btnpulse 2.6s ease-in-out infinite}
+@keyframes btnpulse{0%,100%{box-shadow:0 10px 24px rgba(0,0,0,.4),0 0 0 0 rgba(245,200,107,.5)}
+50%{box-shadow:0 10px 24px rgba(0,0,0,.4),0 0 0 12px rgba(245,200,107,0)}}
 .letterbtn:active{transform:scale(.97)}
 footer{margin-top:44px;font-size:13px;opacity:.65;font-style:italic}
+/* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
 background:rgba(5,10,22,.82);padding:20px}
-.modal.show{display:flex}
+.modal.show{display:flex;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
 .card{background:linear-gradient(180deg,#fffaf0,#fdf0d5);color:#43331a;border-radius:20px;max-width:430px;
 width:100%;max-height:88vh;overflow:auto;padding:22px;position:relative;text-align:center;
-box-shadow:0 24px 60px rgba(0,0,0,.55);animation:pop .28s ease}
-@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-.card img{width:100%;border-radius:14px;display:block}
-.card .phrase{margin-top:16px;font-size:19px;font-style:italic;line-height:1.45}
+box-shadow:0 24px 60px rgba(0,0,0,.55);animation:pop .38s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.85) translateY(24px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.card img{width:100%;border-radius:14px;display:block;animation:imgzoom .6s ease both}
+@keyframes imgzoom{from{transform:scale(1.06);opacity:.4}to{transform:scale(1);opacity:1}}
+.card .phrase{margin-top:16px;font-size:19px;font-style:italic;line-height:1.45;animation:rise .7s .15s both}
 .card h3{font-size:24px;font-weight:normal;color:#8c5a12;margin-bottom:10px}
 .card p{font-size:17px;line-height:1.65;text-align:left}
 .card p+p{margin-top:12px}
 .card .sign{text-align:right;font-style:italic;margin-top:18px;font-size:19px}
 .close{position:absolute;top:8px;right:12px;background:none;border:none;font-size:28px;cursor:pointer;
 color:#8c5a12;line-height:1;padding:6px;z-index:2}
-.env{font-size:64px;line-height:1;margin:6px 0 10px}
+.env{font-size:64px;line-height:1;margin:6px 0 10px;animation:envbob 1.6s ease-in-out infinite}
+@keyframes envbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+/* envelope abrindo */
+.envelope{position:relative;width:150px;height:104px;margin:14px auto 20px;perspective:600px}
+.envelope .env-body{position:absolute;inset:0;border-radius:10px;
+background:linear-gradient(180deg,#f7e3b8,#eccf92);box-shadow:0 12px 26px rgba(0,0,0,.25);overflow:hidden}
+.envelope .env-letter{position:absolute;left:10px;right:10px;top:8px;bottom:8px;border-radius:6px;
+background:#fffdf6;display:flex;align-items:center;justify-content:center;font-size:34px;
+animation:letterslide 1.5s .75s cubic-bezier(.2,.9,.3,1) both}
+@keyframes letterslide{from{transform:translateY(58%)}to{transform:translateY(-34%)}}
+.envelope .env-front{position:absolute;inset:0;border-radius:10px;
+background:linear-gradient(160deg,transparent 49%,rgba(201,155,69,.35) 50%,transparent 51%),
+linear-gradient(-160deg,transparent 49%,rgba(201,155,69,.35) 50%,transparent 51%),
+linear-gradient(180deg,transparent 55%,#e8c887 56%)}
+.envelope .env-flap{position:absolute;left:0;right:0;top:0;height:56px;transform-origin:top center;
+background:linear-gradient(180deg,#eebd63,#dfa94e);clip-path:polygon(0 0,100% 0,50% 100%);
+animation:flapopen 1s .25s cubic-bezier(.3,.8,.3,1) both;z-index:2}
+@keyframes flapopen{from{transform:rotateX(0)}to{transform:rotateX(178deg)}}
+.lettertext{animation:rise .9s 1.15s both}
 @media(max-width:380px){h1{font-size:36px}.num{min-width:58px}.num b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
-<div class="moon"></div>
+<div class="aurora"></div>
+<div class="aurora b"></div>
+<div id="stars"></div>
+<div class="moon" id="moon"></div>
+<div class="fog"></div>
 <canvas id="snow"></canvas>
+<div id="fx"></div>
 <main class="wrap">
   <p class="eyebrow">Feliz Natal</p>
   <h1>Carlos <span class="amp">&amp;</span> Gaby</h1>
@@ -106,9 +204,9 @@ color:#8c5a12;line-height:1;padding:6px;z-index:2}
       <path d="M200 105 L298 248 Q200 220 102 248 Z" fill="url(#pine)"/>
       <path d="M200 195 L330 352 Q200 318 70 352 Z" fill="url(#pine)"/>
       <path d="M200 290 L356 448 Q200 408 44 448 Z" fill="url(#pine)"/>
-      <path d="M150 138 Q200 158 250 138" stroke="#f5c86b" stroke-width="3" fill="none" opacity=".65"/>
-      <path d="M122 232 Q200 258 278 232" stroke="#f5c86b" stroke-width="3" fill="none" opacity=".65"/>
-      <path d="M92 334 Q200 366 308 334" stroke="#f5c86b" stroke-width="3" fill="none" opacity=".65"/>
+      <path class="garland" d="M150 138 Q200 158 250 138" stroke="#f5c86b" stroke-width="3" fill="none" opacity=".8"/>
+      <path class="garland" d="M122 232 Q200 258 278 232" stroke="#f5c86b" stroke-width="3" fill="none" opacity=".8"/>
+      <path class="garland" d="M92 334 Q200 366 308 334" stroke="#f5c86b" stroke-width="3" fill="none" opacity=".8"/>
     </svg>
     <!-- bolas e pisca-piscas entram via JS -->
   </div>
@@ -141,6 +239,60 @@ color:#8c5a12;line-height:1;padding:6px;z-index:2}
 </div>
 
 <script>
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* estrelas do céu */
+var starsEl=document.getElementById('stars');
+for(var si=0;si<90;si++){
+  var st=document.createElement('span');st.className='twstar';
+  var sz=(Math.random()*2+1).toFixed(1);
+  st.style.left=(Math.random()*100)+'%';st.style.top=(Math.random()*72)+'%';
+  st.style.width=sz+'px';st.style.height=sz+'px';
+  st.style.animationDelay=(Math.random()*2.6)+'s';
+  st.style.animationDuration=(1.8+Math.random()*2.4)+'s';
+  starsEl.appendChild(st);
+}
+/* partículas: faíscas, corações e confete */
+var fx=document.getElementById('fx');
+function particle(x,y,txt,color,size,dx,dy,dur,spin){
+  if(reduced)return;
+  var p=document.createElement('span');p.className='fxp';p.textContent=txt;
+  p.style.left=x+'px';p.style.top=y+'px';p.style.color=color;p.style.fontSize=size+'px';
+  fx.appendChild(p);
+  var anim=p.animate([
+    {transform:'translate(-50%,-50%) rotate(0deg) scale(1)',opacity:1},
+    {transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) rotate('+spin+'deg) scale(.4)',opacity:0}
+  ],{duration:dur,easing:'cubic-bezier(.15,.8,.35,1)'});
+  anim.onfinish=function(){if(p.parentNode)p.parentNode.removeChild(p);};
+}
+function burst(x,y){
+  var glyphs=['✦','✧','★','♥','●'];
+  var cols=['#ffd97a','#ffe3a3','#ff8fa3','#ffb84d','#fff3d6'];
+  for(var i=0;i<46;i++){
+    var ang=Math.random()*6.283,dist=60+Math.random()*190;
+    particle(x,y,glyphs[i%glyphs.length],cols[i%cols.length],10+Math.random()*16,
+      Math.cos(ang)*dist,Math.sin(ang)*dist-70,900+Math.random()*900,(Math.random()*360-180));
+  }
+  for(var j=0;j<12;j++){ /* corações subindo */
+    particle(x+(Math.random()*160-80),y+10,'♥','#ff8fa3',14+Math.random()*14,
+      Math.random()*70-35,-(180+Math.random()*220),1800+Math.random()*1200,Math.random()*50-25);
+  }
+}
+function confetti(x,y){
+  var cols=['#ffd97a','#ff8fa3','#8fd0ff','#b6f09c','#c0394b','#ffb84d'];
+  for(var i=0;i<34;i++){
+    var ang=-Math.PI/2+(Math.random()-.5)*1.9,dist=70+Math.random()*150;
+    particle(x,y,Math.random()<.5?'▮':'●',cols[i%cols.length],8+Math.random()*9,
+      Math.cos(ang)*dist,Math.sin(ang)*dist+190,1000+Math.random()*700,Math.random()*540-270);
+  }
+}
+function centerOf(el){var r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};}
+/* corações flutuando de vez em quando */
+if(!reduced)setInterval(function(){
+  particle(Math.random()*innerWidth,innerHeight+20,'♥',
+    Math.random()<.5?'rgba(255,143,163,.8)':'rgba(245,200,107,.8)',13+Math.random()*15,
+    Math.random()*90-45,-(innerHeight*.55+Math.random()*220),5200+Math.random()*2600,Math.random()*40-20);
+},4200);
+/* fotos nas bolas */
 var photos=[
  {src:'foto1.jpg',pos:'35% 32%',phrase:'Qualquer mesa vira festa quando você senta do meu lado.'},
  {src:'foto2.jpg',pos:'50% 26%',phrase:'Flores murcham, mas o que eu sinto por você só cresce.'},
@@ -154,24 +306,35 @@ var treebox=document.getElementById('treebox');
 photos.forEach(function(p,i){
   var b=document.createElement('button');
   b.className='orn';b.style.left=spots[i][0]+'%';b.style.top=spots[i][1]+'%';
+  b.style.animationDelay=(-i*0.77)+'s';
+  b.style.animationDuration=(4.1+(i%3)*0.55)+'s';
   b.setAttribute('aria-label','Abrir foto '+(i+1));
-  b.innerHTML='<img src="'+p.src+'" alt="Carlos e Gaby" style="object-position:'+p.pos+'">';
-  b.onclick=function(){openCard('<img src="'+p.src+'" alt="Carlos e Gaby"><p class="phrase">'+p.phrase+'</p>');};
+  b.innerHTML='<span class="ph"><img src="'+p.src+'" alt="Carlos e Gaby" style="object-position:'+p.pos+'"></span>';
+  b.onclick=function(){
+    var c=centerOf(b);
+    for(var k=0;k<10;k++)particle(c.x,c.y,'✦','#ffd97a',9+Math.random()*9,
+      Math.random()*130-65,Math.random()*130-85,650+Math.random()*450,Math.random()*180-90);
+    openCard('<img src="'+p.src+'" alt="Carlos e Gaby"><p class="phrase">'+p.phrase+'</p>');
+  };
   treebox.appendChild(b);
 });
-/* pisca-piscas */
+/* pisca-piscas em sequência (chase de cima para baixo) */
 var colors=['#ffd97a','#ff8fa3','#8fd0ff','#b6f09c','#ffb84d'];
-for(var i=0;i<42;i++){
+for(var i=0;i<54;i++){
   var t=Math.random(),y=14+t*76,half=6+t*40,x=50+(Math.random()*2-1)*half;
   var l=document.createElement('span');l.className='light';
   l.style.left=x+'%';l.style.top=y+'%';
   l.style.background=colors[i%colors.length];l.style.color=colors[i%colors.length];
-  l.style.animationDelay=(Math.random()*1.1)+'s';
+  l.style.animationDelay=((t*1.5)+(i%3)*0.12)+'s';
   treebox.appendChild(l);
 }
-document.getElementById('star').onclick=function(){
+var starBtn=document.getElementById('star');
+starBtn.onclick=function(){
+  var first=!document.body.classList.contains('lit');
   document.body.classList.add('lit');
   document.getElementById('hint').classList.add('off');
+  var c=centerOf(starBtn);burst(c.x,c.y);
+  if(first&&!reduced)setTimeout(function(){burst(c.x,c.y+30);},380);
 };
 /* presentes */
 var gifts=[
@@ -183,16 +346,23 @@ var giftsEl=document.getElementById('gifts');
 gifts.forEach(function(g){
   var b=document.createElement('button');b.className='gift';b.textContent=g.icon;
   b.setAttribute('aria-label','Abrir presente: '+g.title);
-  b.onclick=function(){b.classList.add('opened');
-    openCard('<div class="env">'+g.icon+'</div><h3>'+g.title+'</h3><p>'+g.text+'</p>');};
+  b.onclick=function(){
+    b.classList.add('opened','opening');
+    var c=centerOf(b);confetti(c.x,c.y);
+    setTimeout(function(){
+      openCard('<div class="env">'+g.icon+'</div><h3>'+g.title+'</h3><p>'+g.text+'</p>');
+    },reduced?0:480);
+  };
   giftsEl.appendChild(b);
 });
-/* carta */
+/* carta com envelope abrindo */
 document.getElementById('letterbtn').onclick=function(){
-  openCard('<div class="env">✉️</div><h3>Para você, Gaby</h3>'+
+  openCard('<div class="envelope"><div class="env-body"></div><div class="env-letter">💌</div>'+
+  '<div class="env-front"></div><div class="env-flap"></div></div>'+
+  '<div class="lettertext"><h3>Para você, Gaby</h3>'+
   '<p>Este é o nosso primeiro Natal juntos, e eu quis guardar ele de um jeito que a gente possa abrir de novo todo ano: com as nossas fotos penduradas na árvore e o tempo contando a nosso favor.</p>'+
   '<p>Obrigado por cada dia desde 17 de julho, pelo seu sorriso, pela sua companhia e por fazer a vida ficar mais leve. Que este Natal seja só o primeiro de muitos, e que em todos eles eu possa olhar para o lado e encontrar você.</p>'+
-  '<p>Feliz Natal, meu amor.</p><p class="sign">Com todo o meu carinho,<br>Carlos</p>');
+  '<p>Feliz Natal, meu amor.</p><p class="sign">Com todo o meu carinho,<br>Carlos</p></div>');
 };
 /* modal */
 var modal=document.getElementById('modal'),cardbody=document.getElementById('cardbody');
@@ -202,29 +372,57 @@ document.getElementById('close').onclick=closeCard;
 modal.addEventListener('click',function(e){if(e.target===modal)closeCard();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCard();});
 /* contador desde 17/07/2026 */
-var start=new Date(2026,6,17,0,0,0).getTime();
+var start=new Date(2026,6,17,0,0,0).getTime(),lastSec=-1;
 function tick(){
   var diff=Math.max(0,Date.now()-start),sec=Math.floor(diff/1000);
   document.getElementById('d').textContent=Math.floor(sec/86400);
   document.getElementById('h').textContent=Math.floor(sec%86400/3600);
   document.getElementById('m').textContent=Math.floor(sec%3600/60);
-  document.getElementById('s').textContent=sec%60;
+  var sEl=document.getElementById('s');sEl.textContent=sec%60;
+  if(sec!==lastSec&&lastSec!==-1&&!reduced){
+    sEl.classList.remove('tick');void sEl.offsetWidth;sEl.classList.add('tick');
+  }
+  lastSec=sec;
 }
 tick();setInterval(tick,1000);
-/* neve */
+/* parallax leve: inclina a árvore e move lua/estrelas */
+if(!reduced){
+  var moon=document.getElementById('moon');
+  addEventListener('pointermove',function(e){
+    var nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;
+    treebox.style.transform='perspective(900px) rotateY('+(nx*5)+'deg) rotateX('+(-ny*3)+'deg)';
+    moon.style.transform='translate('+(-nx*14)+'px,'+(-ny*10)+'px)';
+    starsEl.style.transform='translate('+(-nx*8)+'px,'+(-ny*6)+'px)';
+  },{passive:true});
+  addEventListener('scroll',function(){
+    starsEl.style.marginTop=(window.scrollY*-0.06)+'px';
+  },{passive:true});
+}
+/* neve em camadas (longe: pequena e lenta; perto: grande e rápida) */
 var cv=document.getElementById('snow'),ctx=cv.getContext('2d'),flakes=[];
 function resize(){cv.width=innerWidth;cv.height=innerHeight;}
 resize();addEventListener('resize',resize);
-for(var j=0;j<110;j++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-  r:1+Math.random()*2.6,s:.4+Math.random()*1.1,ph:Math.random()*6.28});
+var flakeCount=reduced?40:150;
+for(var j=0;j<flakeCount;j++){
+  var depth=Math.random(); /* 0 = longe, 1 = perto */
+  flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,depth:depth,
+    r:.7+depth*3.1,s:.25+depth*1.7,ph:Math.random()*6.28,sw:.2+depth*.9,
+    a:.35+depth*.6});
+}
 (function snow(){
-  ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(255,255,255,.9)';
+  ctx.clearRect(0,0,cv.width,cv.height);
   flakes.forEach(function(f){
-    f.y+=f.s;f.ph+=.01;f.x+=Math.sin(f.ph)*.5;
-    if(f.y>cv.height+4){f.y=-4;f.x=Math.random()*cv.width;}
+    f.y+=f.s;f.ph+=.008+f.depth*.012;f.x+=Math.sin(f.ph)*f.sw;
+    if(f.y>cv.height+6){f.y=-6;f.x=Math.random()*cv.width;}
+    if(f.x>cv.width+6)f.x=-6;if(f.x<-6)f.x=cv.width+6;
+    ctx.fillStyle='rgba(255,255,255,'+f.a+')';
     ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill();
+    if(f.depth>.82){ /* floco perto ganha brilho */
+      ctx.fillStyle='rgba(255,255,255,'+(f.a*.22)+')';
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r*2.4,0,6.29);ctx.fill();
+    }
   });
-  requestAnimationFrame(snow);
+  if(!reduced)requestAnimationFrame(snow);
 })();
 </script>
 </body>
